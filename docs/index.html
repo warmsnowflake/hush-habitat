@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#2d4c44" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="HushHabitat" />
+  <meta name="description" content="Peaceful home quiet-time noise monitor for kids and parents. Keep the room calm and shy animals come out to visit." />
+
+  <title>HushHabitat — Quiet-Time Animal Companion</title>
+
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Full-Screen Living Habitat Stage -->
+  <main id="stage" class="stage">
+    <canvas id="habitatCanvas" aria-label="Animated quiet-time animal habitat"></canvas>
+
+    <!-- Top Navigation Chrome -->
+    <header id="topBar" class="top-bar">
+      <div id="biomeTabs" class="biome-tabs" role="tablist" aria-label="Select Habitat"></div>
+
+      <div class="top-actions">
+        <button id="btnCollection" type="button" class="glass-pill action-pill" aria-label="Spotted Friends Field Guide">
+          <span aria-hidden="true">🐾</span>
+          <span id="spottedCountLabel" class="mono">0/48</span>
+        </button>
+        <button id="btnSettings" type="button" class="glass-pill icon-pill" aria-label="Quiet Time Settings" title="Quiet Time Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <circle cx="9" cy="6" r="2.3" fill="currentColor"></circle>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <circle cx="15" cy="12" r="2.3" fill="currentColor"></circle>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+            <circle cx="10" cy="18" r="2.3" fill="currentColor"></circle>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Center Welcome Card (Before Session Starts) -->
+    <section id="welcomeCardWrap" class="welcome-wrap">
+      <div class="welcome-card">
+        <div id="welcomeBiomeBadge" class="welcome-badge">🌅 Golden Savanna</div>
+        <h1>Shhh… these friends are shy!</h1>
+        <p class="welcome-copy">
+          Keep the room calm during homework, quiet play, or bedtime wind-down and shy creatures will tiptoe out and stay.
+        </p>
+
+        <div id="welcomePresets" class="preset-chips" aria-label="Quiet Goal Presets"></div>
+
+        <div class="start-actions">
+          <button id="btnStartMic" type="button" class="btn-primary-hero">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3Zm5-3a1 1 0 1 1 2 0 7 7 0 0 1-6 6.93V20h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-2.07A7 7 0 0 1 5 11a1 1 0 1 1 2 0 5 5 0 0 0 10 0Z"/>
+            </svg>
+            <span>Start Quiet Time</span>
+          </button>
+          <button id="btnStartDemo" type="button" class="btn-secondary-hero">
+            Try Interactive Demo
+          </button>
+        </div>
+
+        <p class="privacy-note">
+          Audio is measured moment-by-moment on your device and never recorded, saved, or sent anywhere.
+        </p>
+      </div>
+    </section>
+
+    <!-- Subtle Toast (Visitor Arrival or Weather Haze Message) -->
+    <div id="sceneToast" class="scene-toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- Bottom Session HUD (No Bouncing Noise Needle!) -->
+    <footer id="bottomBar" class="bottom-bar hidden">
+      <!-- Demo Room Slider Bar (Shown only when Demo Mode is active) -->
+      <div id="demoBar" class="demo-bar hidden">
+        <div class="demo-bar-top">
+          <span class="demo-label">🎚️ Demo Room Volume</span>
+          <span id="demoReadout" class="mono">18% (Calm Whisper)</span>
+        </div>
+        <div class="demo-bar-controls">
+          <input id="demoSlider" type="range" min="0" max="100" value="18" aria-label="Simulated room volume" />
+          <button id="btnDoorKnock" type="button" class="mini-pill">🚪 Door Knock Spike</button>
+          <button id="btnInviteNow" type="button" class="mini-pill">+ Visitor</button>
+        </div>
+      </div>
+
+      <div class="hud-row">
+        <div class="glass-pill visitor-pill">
+          <svg class="progress-ring" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2.6"></circle>
+            <circle id="spawnRingArc" cx="12" cy="12" r="9" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="56.55" stroke-dashoffset="56.55"></circle>
+          </svg>
+          <span id="visitorCountText">0 friends visiting</span>
+        </div>
+
+        <span class="tap-hint">Tap scene to hide controls</span>
+
+        <button id="btnEndSession" type="button" class="glass-pill end-pill">
+          <span class="stop-dot" aria-hidden="true"></span>
+          <span>End</span>
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Sheet 1: Parent Quiet Time Settings -->
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-sheet">
+      <div class="sheet-header">
+        <h2 id="settingsTitle">Quiet Time Settings</h2>
+        <button data-close="settingsModal" type="button" class="btn-done">Done</button>
+      </div>
+
+      <div class="sheet-body">
+        <!-- Home Volume Presets -->
+        <section class="sheet-section">
+          <h3>Quiet Goal</h3>
+          <div id="settingsPresetList" class="option-list"></div>
+
+          <div class="meter-card">
+            <div class="meter-row">
+              <span>Parent Voice Goal Line</span>
+              <span id="goalPctLabel" class="mono">40%</span>
+            </div>
+            <div class="parent-meter-track" title="Live room level vs goal line (hidden from main screen so loudness isn't a game)">
+              <div id="parentMeterFill" class="parent-meter-fill"></div>
+              <div id="parentMeterLine" class="parent-meter-line"></div>
+            </div>
+            <input id="thresholdSlider" type="range" min="12" max="85" value="40" aria-label="Voice goal threshold" />
+            <div class="meter-subrow">
+              <span id="parentMeterStatus" class="mono">Calm • Haze 0%</span>
+              <span id="micSourceLabel">Microphone Ready</span>
+            </div>
+          </div>
+          <p class="section-footnote">
+            Short sounds like a dropped book or door knock don’t count. The room has to stay over the goal for ~6 seconds (or ~1 second if very loud) before weather clouds roll in.
+          </p>
+        </section>
+
+        <!-- Too-Loud Behavior -->
+        <section class="sheet-section">
+          <h3>When It Gets Too Loud</h3>
+          <div class="option-list">
+            <button type="button" data-behavior="runAway" class="option-row behavior-option">
+              <div>
+                <div class="option-title">Shy Animals Run Away</div>
+                <div class="option-sub">One animal leaves when clouds roll in, then 1–2 more every 5 seconds</div>
+              </div>
+              <span class="check-dot"></span>
+            </button>
+            <button type="button" data-behavior="pauseScene" class="option-row behavior-option">
+              <div>
+                <div class="option-title">Gentle Pause</div>
+                <div class="option-sub">Animals hold still and wait—nobody runs away (great for bedtime &amp; toddlers)</div>
+              </div>
+              <span class="check-dot"></span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Arrival Pace -->
+        <section class="sheet-section">
+          <h3>Animal Arrival Pace</h3>
+          <select id="paceSelect" class="sheet-select" aria-label="Animal arrival pace">
+            <option value="60">Lively — Every 1 minute (Bedtime / Toddlers)</option>
+            <option value="150">Cozy — Every 2.5 minutes (Homework &amp; Play)</option>
+            <option value="300">Classic — Every 5 minutes (Original Shy Safari)</option>
+            <option value="9">Preview — Every 9 seconds (Quick Test)</option>
+          </select>
+          <p class="section-footnote">
+            The first shy friend always comes out after 10–15 quiet seconds so kids feel rewarded right away.
+          </p>
+        </section>
+
+        <!-- Calibration & Utilities -->
+        <section class="sheet-section">
+          <h3>Microphone &amp; Scene</h3>
+          <div class="utility-actions">
+            <button id="btnOpenCalibration" type="button" class="utility-btn">
+              <span>🎙️ 10-Second Room Calibration</span>
+              <span id="calBadgeText" class="utility-tag">Optional</span>
+            </button>
+            <label class="utility-toggle">
+              <span>Use Demo Room Slider Instead of Mic</span>
+              <input id="toggleDemoMode" type="checkbox" />
+            </label>
+            <button id="btnResetScene" type="button" class="utility-btn danger-text">
+              <span>↺ Reset Visitors in Current Scene</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sheet 2: 10-Second Guided Room Calibration -->
+  <div id="calibrationModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="calTitle">
+    <div class="modal-sheet compact-sheet">
+      <div class="sheet-header">
+        <h2 id="calTitle">Room Calibration</h2>
+        <button id="btnCloseCalibration" type="button" class="btn-done">Close</button>
+      </div>
+
+      <div class="sheet-body center-body">
+        <div id="calStepPill" class="cal-pill">10-Second Tuning</div>
+        <div class="cal-ring-wrap">
+          <svg width="116" height="116" viewBox="0 0 120 120" class="-rotate-90">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="8"></circle>
+            <circle id="calProgressArc" cx="60" cy="60" r="50" fill="none" stroke="#63d297" stroke-width="8" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+          </svg>
+          <div id="calCountdownText" class="cal-ring-center">🎙️</div>
+        </div>
+        <p id="calInstructionText" class="cal-copy">
+          Five seconds of silence and five seconds of normal indoor talking teach HushHabitat what your home and microphone sound like.
+        </p>
+        <div class="cal-buttons">
+          <button id="btnBeginCalibration" type="button" class="btn-accent">Start 10-Second Calibration</button>
+          <button id="btnResetCalibration" type="button" class="btn-ghost">Reset to Default</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sheet 3: Spotted Friends Field Guide -->
+  <div id="collectionModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="collectionTitle">
+    <div class="modal-sheet wide-sheet">
+      <div class="sheet-header">
+        <div>
+          <h2 id="collectionTitle">Spotted Friends</h2>
+          <p id="collectionSubheading" class="sheet-subtitle">Saved on this device across quiet sessions</p>
+        </div>
+        <button data-close="collectionModal" type="button" class="btn-done">Done</button>
+      </div>
+
+      <div class="sheet-body">
+        <div id="collectionBiomeTabs" class="sub-tabs"></div>
+        <div id="collectionGrid" class="collection-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

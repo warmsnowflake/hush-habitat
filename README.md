@@ -34,7 +34,12 @@ Instead of showing a bouncing noise meter that turns being loud into a game, Hus
 
 ---
 
-## Interactive Browser Preview
+## Live Web App & PWA (iPhone, iPad & Mac)
 
-An interactive, self-contained HTML5 Canvas & Web Audio preview matching the SwiftUI biomes and sustained-noise DSP filter is also included at `preview/index.html`.
+**Live on GitHub Pages:** https://warmsnowflake.github.io/hush-habitat/
+
+- **iPhone / iPad (Safari):** Open the link above → tap **Share** → **Add to Home Screen** for a full-screen standalone app with real on-device microphone metering and Screen Wake Lock.
+- **Mac (Safari):** Open the link above → **File → Add to Dock…** to run HushHabitat as a standalone Mac app directly from your Dock.
+- Source files live in `docs/` (`index.html`, `styles.css`, `app.js`, `manifest.webmanifest`, `sw.js`).
+
 

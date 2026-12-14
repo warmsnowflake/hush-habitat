@@ -1,0 +1,25 @@
+{
+  "name": "HushHabitat — Quiet-Time Animal Companion",
+  "short_name": "HushHabitat",
+  "description": "Peaceful home quiet-time noise monitor for kids and parents. Keep the room calm and shy animals come out to visit.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#131c18",
+  "theme_color": "#2d4c44",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

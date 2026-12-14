@@ -1,0 +1,40 @@
+# HushHabitat — Quiet-Time Animal Companion for iPhone, iPad & Mac
+
+**HushHabitat** is a native SwiftUI universal app (iOS 17+, iPadOS 17+, and macOS 14+) inspired by [Shy Safari](https://www.shysafari.com/), thoughtfully tailored for **parents and kids at home** during quiet play, homework, reading, and bedtime wind-down.
+
+Instead of showing a bouncing noise meter that turns being loud into a game, HushHabitat displays a peaceful, living scene where shy creatures gradually emerge and stay while the room stays calm.
+
+---
+
+## Highlights
+
+- **4 Layered Procedural Biomes & 48 Collectible Visitors**
+  - **Golden Savanna**: Meerkats, Zebras, Giraffes, Flamingos, Sleepy Lions & Elephants (*swirling dusty Harmattan haze when too loud*).
+  - **Coral Reef**: Clownfish, Seahorses, Green Sea Turtles, Daydream Octopuses, Giant Manta Rays & Whale Sharks (*murky silt swirl when too loud*).
+  - **Woodland Forest**: Hedgehogs, Red Foxes, Spotted Fawns, Barn Owls, Moose & Black Bears (*rolling silver woodland fog when too loud*).
+  - **Deep Space**: Wishing Stars, Voyager Probes, Ringed Giants, Ice Comets, Spacewalkers, Spiral Galaxies & Ring Nebulae (*cosmic static interference when too loud*).
+- **Core Shy Safari Sustained-Noise Mechanics**
+  - **Anti-Spike Filtering**: Brief sounds like a dropped book, cough, or door knock never scare animals away.
+  - **Sustained Threshold Curves**: Slightly over the goal requires **~6 seconds** to cloud over; much louder noise clouds over in **~1 second**; calming back down clears the weather within **~3 seconds**.
+  - **Two Too-Loud Modes**: **Shy Animals Run Away** (1 animal leaves, then 1–2 more every 5 seconds) or **Gentle Pause** (animals freeze in place and wait with zero penalty—great for younger kids and bedtime).
+  - **10-Second Guided Room Calibration**: 5 seconds of quiet room + 5 seconds of normal indoor talking tunes the dBFS floor and ceiling to your home and microphone.
+- **Privacy-First On-Device Audio**: Uses `AVAudioEngine` moment-by-moment scalar RMS measurement. Audio is never recorded, saved, or transmitted anywhere.
+- **Simulator / Demo Room Slider**: Built-in simulated loudness slider and "Door Knock Spike" test button when running in Xcode Simulator or without a microphone.
+
+---
+
+## Building & Running in Xcode
+
+1. Open `HushHabitat.xcodeproj` in **Xcode 15.4 or newer** (including Xcode 16+).
+2. Select your run destination in the Xcode toolbar:
+   - **My Mac** (native macOS app with sandboxed audio-input entitlement)
+   - **iPhone / iPad** (physical device or iOS Simulator)
+3. Under **Signing & Capabilities**, choose your Personal Team / Apple Developer Team if deploying to a physical iPhone or iPad.
+4. Press **⌘R** to build and run, or **⌘U** to run the `HushHabitatTests` unit test suite.
+
+---
+
+## Interactive Browser Preview
+
+An interactive, self-contained HTML5 Canvas & Web Audio preview matching the SwiftUI biomes and sustained-noise DSP filter is also included at `preview/index.html`.
+

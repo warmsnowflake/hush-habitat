@@ -1,0 +1,473 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AA1000012B00000100000001 /* HushHabitatApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2000012B00000100000001 /* HushHabitatApp.swift */; };
+		AA1000022B00000100000001 /* Biome.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2000022B00000100000001 /* Biome.swift */; };
+		AA1000032B00000100000001 /* SafariSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2000032B00000100000001 /* SafariSettings.swift */; };
+		AA1000042B00000100000001 /* ActiveCreature.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2000042B00000100000001 /* ActiveCreature.swift */; };
+		AA1000052B00000100000001 /* NoiseFilterStateMachine.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2000052B00000100000001 /* NoiseFilterStateMachine.swift */; };
+		AA1000062B00000100000001 /* AudioMicrophoneService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2000062B00000100000001 /* AudioMicrophoneService.swift */; };
+		AA1000072B00000100000001 /* HabitatViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2000072B00000100000001 /* HabitatViewModel.swift */; };
+		AA1000082B00000100000001 /* CreatureVectorRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2000082B00000100000001 /* CreatureVectorRenderer.swift */; };
+		AA1000092B00000100000001 /* BiomeCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2000092B00000100000001 /* BiomeCanvasView.swift */; };
+		AA10000A2B00000100000001 /* RootHabitatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA20000A2B00000100000001 /* RootHabitatView.swift */; };
+		AA10000B2B00000100000001 /* ParentControlsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA20000B2B00000100000001 /* ParentControlsSheet.swift */; };
+		AA10000C2B00000100000001 /* CalibrationWizardSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA20000C2B00000100000001 /* CalibrationWizardSheet.swift */; };
+		AA10000D2B00000100000001 /* SpottedCollectionSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA20000D2B00000100000001 /* SpottedCollectionSheet.swift */; };
+		AA10000E2B00000100000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA20000E2B00000100000001 /* Assets.xcassets */; };
+		AA10000F2B00000100000001 /* NoiseFilterStateMachineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2000102B00000100000001 /* NoiseFilterStateMachineTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		AA3000012B00000100000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA9000012B00000100000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA6000012B00000100000001;
+			remoteInfo = HushHabitat;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		AA2000002B00000100000001 /* HushHabitat.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HushHabitat.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA2000012B00000100000001 /* HushHabitatApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HushHabitatApp.swift; sourceTree = "<group>"; };
+		AA2000022B00000100000001 /* Biome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Biome.swift; sourceTree = "<group>"; };
+		AA2000032B00000100000001 /* SafariSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariSettings.swift; sourceTree = "<group>"; };
+		AA2000042B00000100000001 /* ActiveCreature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveCreature.swift; sourceTree = "<group>"; };
+		AA2000052B00000100000001 /* NoiseFilterStateMachine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoiseFilterStateMachine.swift; sourceTree = "<group>"; };
+		AA2000062B00000100000001 /* AudioMicrophoneService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioMicrophoneService.swift; sourceTree = "<group>"; };
+		AA2000072B00000100000001 /* HabitatViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitatViewModel.swift; sourceTree = "<group>"; };
+		AA2000082B00000100000001 /* CreatureVectorRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreatureVectorRenderer.swift; sourceTree = "<group>"; };
+		AA2000092B00000100000001 /* BiomeCanvasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BiomeCanvasView.swift; sourceTree = "<group>"; };
+		AA20000A2B00000100000001 /* RootHabitatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootHabitatView.swift; sourceTree = "<group>"; };
+		AA20000B2B00000100000001 /* ParentControlsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParentControlsSheet.swift; sourceTree = "<group>"; };
+		AA20000C2B00000100000001 /* CalibrationWizardSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalibrationWizardSheet.swift; sourceTree = "<group>"; };
+		AA20000D2B00000100000001 /* SpottedCollectionSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpottedCollectionSheet.swift; sourceTree = "<group>"; };
+		AA20000E2B00000100000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AA20000F2B00000100000001 /* HushHabitat.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = HushHabitat.entitlements; sourceTree = "<group>"; };
+		AA2000102B00000100000001 /* NoiseFilterStateMachineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoiseFilterStateMachineTests.swift; sourceTree = "<group>"; };
+		AA2000112B00000100000001 /* HushHabitatTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HushHabitatTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AA4000012B00000100000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA4000022B00000100000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AA5000002B00000100000001 = {
+			isa = PBXGroup;
+			children = (
+				AA5000012B00000100000001 /* HushHabitat */,
+				AA5000052B00000100000001 /* Tests */,
+				AA5000062B00000100000001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AA5000012B00000100000001 /* HushHabitat */ = {
+			isa = PBXGroup;
+			children = (
+				AA2000012B00000100000001 /* HushHabitatApp.swift */,
+				AA5000022B00000100000001 /* Models */,
+				AA5000032B00000100000001 /* Engine */,
+				AA5000042B00000100000001 /* Views */,
+				AA20000E2B00000100000001 /* Assets.xcassets */,
+				AA20000F2B00000100000001 /* HushHabitat.entitlements */,
+			);
+			path = HushHabitat;
+			sourceTree = "<group>";
+		};
+		AA5000022B00000100000001 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				AA2000022B00000100000001 /* Biome.swift */,
+				AA2000032B00000100000001 /* SafariSettings.swift */,
+				AA2000042B00000100000001 /* ActiveCreature.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		AA5000032B00000100000001 /* Engine */ = {
+			isa = PBXGroup;
+			children = (
+				AA2000052B00000100000001 /* NoiseFilterStateMachine.swift */,
+				AA2000062B00000100000001 /* AudioMicrophoneService.swift */,
+				AA2000072B00000100000001 /* HabitatViewModel.swift */,
+			);
+			path = Engine;
+			sourceTree = "<group>";
+		};
+		AA5000042B00000100000001 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				AA2000082B00000100000001 /* CreatureVectorRenderer.swift */,
+				AA2000092B00000100000001 /* BiomeCanvasView.swift */,
+				AA20000A2B00000100000001 /* RootHabitatView.swift */,
+				AA20000B2B00000100000001 /* ParentControlsSheet.swift */,
+				AA20000C2B00000100000001 /* CalibrationWizardSheet.swift */,
+				AA20000D2B00000100000001 /* SpottedCollectionSheet.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		AA5000052B00000100000001 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				AA2000102B00000100000001 /* NoiseFilterStateMachineTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		AA5000062B00000100000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AA2000002B00000100000001 /* HushHabitat.app */,
+				AA2000112B00000100000001 /* HushHabitatTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AA6000012B00000100000001 /* HushHabitat */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA8000022B00000100000001 /* Build configuration list for PBXNativeTarget "HushHabitat" */;
+			buildPhases = (
+				AA7000012B00000100000001 /* Sources */,
+				AA4000012B00000100000001 /* Frameworks */,
+				AA7000022B00000100000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HushHabitat;
+			productName = HushHabitat;
+			productReference = AA2000002B00000100000001 /* HushHabitat.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AA6000022B00000100000001 /* HushHabitatTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA8000032B00000100000001 /* Build configuration list for PBXNativeTarget "HushHabitatTests" */;
+			buildPhases = (
+				AA7000032B00000100000001 /* Sources */,
+				AA4000022B00000100000001 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AA6000032B00000100000001 /* PBXTargetDependency */,
+			);
+			name = HushHabitatTests;
+			productName = HushHabitatTests;
+			productReference = AA2000112B00000100000001 /* HushHabitatTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AA9000012B00000100000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1540;
+				LastUpgradeCheck = 1540;
+				TargetAttributes = {
+					AA6000012B00000100000001 = {
+						CreatedOnToolsVersion = 15.4;
+					};
+					AA6000022B00000100000001 = {
+						CreatedOnToolsVersion = 15.4;
+						TestTargetID = AA6000012B00000100000001;
+					};
+				};
+			};
+			buildConfigurationList = AA8000012B00000100000001 /* Build configuration list for PBXProject "HushHabitat" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = AA5000002B00000100000001;
+			productRefGroup = AA5000062B00000100000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AA6000012B00000100000001 /* HushHabitat */,
+				AA6000022B00000100000001 /* HushHabitatTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AA7000022B00000100000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA10000E2B00000100000001 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AA7000012B00000100000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA1000012B00000100000001 /* HushHabitatApp.swift in Sources */,
+				AA1000022B00000100000001 /* Biome.swift in Sources */,
+				AA1000032B00000100000001 /* SafariSettings.swift in Sources */,
+				AA1000042B00000100000001 /* ActiveCreature.swift in Sources */,
+				AA1000052B00000100000001 /* NoiseFilterStateMachine.swift in Sources */,
+				AA1000062B00000100000001 /* AudioMicrophoneService.swift in Sources */,
+				AA1000072B00000100000001 /* HabitatViewModel.swift in Sources */,
+				AA1000082B00000100000001 /* CreatureVectorRenderer.swift in Sources */,
+				AA1000092B00000100000001 /* BiomeCanvasView.swift in Sources */,
+				AA10000A2B00000100000001 /* RootHabitatView.swift in Sources */,
+				AA10000B2B00000100000001 /* ParentControlsSheet.swift in Sources */,
+				AA10000C2B00000100000001 /* CalibrationWizardSheet.swift in Sources */,
+				AA10000D2B00000100000001 /* SpottedCollectionSheet.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA7000032B00000100000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA10000F2B00000100000001 /* NoiseFilterStateMachineTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AA6000032B00000100000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA6000012B00000100000001 /* HushHabitat */;
+			targetProxy = AA3000012B00000100000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		AA8100012B00000100000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = auto;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AA8100022B00000100000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = auto;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		AA8200012B00000100000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALLOW_TARGET_PLATFORM_SPECIALIZATION = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = HushHabitat/HushHabitat.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				"ENABLE_APP_SANDBOX[sdk=macosx*]" = YES;
+				ENABLE_PREVIEWS = YES;
+				"ENABLE_RESOURCE_ACCESS_AUDIO_INPUT[sdk=macosx*]" = YES;
+				"ENABLE_USER_SELECTED_FILES[sdk=macosx*]" = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = HushHabitat;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.kids-games";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "HushHabitat measures room loudness on your device so shy animals know when it is quiet. Audio is never recorded, saved, or sent anywhere.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad[sdk=iphoneos*]" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad[sdk=iphonesimulator*]" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone[sdk=iphoneos*]" = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone[sdk=iphonesimulator*]" = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hushhabitat.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AA8200022B00000100000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALLOW_TARGET_PLATFORM_SPECIALIZATION = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = HushHabitat/HushHabitat.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				"ENABLE_APP_SANDBOX[sdk=macosx*]" = YES;
+				ENABLE_PREVIEWS = YES;
+				"ENABLE_RESOURCE_ACCESS_AUDIO_INPUT[sdk=macosx*]" = YES;
+				"ENABLE_USER_SELECTED_FILES[sdk=macosx*]" = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = HushHabitat;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.kids-games";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "HushHabitat measures room loudness on your device so shy animals know when it is quiet. Audio is never recorded, saved, or sent anywhere.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad[sdk=iphoneos*]" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad[sdk=iphonesimulator*]" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone[sdk=iphoneos*]" = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone[sdk=iphonesimulator*]" = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hushhabitat.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		AA8300012B00000100000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALLOW_TARGET_PLATFORM_SPECIALIZATION = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hushhabitat.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HushHabitat.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/HushHabitat";
+			};
+			name = Debug;
+		};
+		AA8300022B00000100000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALLOW_TARGET_PLATFORM_SPECIALIZATION = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hushhabitat.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HushHabitat.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/HushHabitat";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AA8000012B00000100000001 /* Build configuration list for PBXProject "HushHabitat" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA8100012B00000100000001 /* Debug */,
+				AA8100022B00000100000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA8000022B00000100000001 /* Build configuration list for PBXNativeTarget "HushHabitat" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA8200012B00000100000001 /* Debug */,
+				AA8200022B00000100000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA8000032B00000100000001 /* Build configuration list for PBXNativeTarget "HushHabitatTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA8300012B00000100000001 /* Debug */,
+				AA8300022B00000100000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = AA9000012B00000100000001 /* Project object */;
+}

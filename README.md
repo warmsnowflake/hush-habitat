@@ -8,11 +8,14 @@ Instead of showing a bouncing noise meter that turns being loud into a game, Hus
 
 ## Highlights
 
-- **4 Layered Procedural Biomes & 48 Collectible Visitors**
+- **7 Layered Procedural Biomes & 84 Collectible Visitors**
   - **Golden Savanna**: Meerkats, Zebras, Giraffes, Flamingos, Sleepy Lions & Elephants (*swirling dusty Harmattan haze when too loud*).
   - **Coral Reef**: Clownfish, Seahorses, Green Sea Turtles, Daydream Octopuses, Giant Manta Rays & Whale Sharks (*murky silt swirl when too loud*).
   - **Woodland Forest**: Hedgehogs, Red Foxes, Spotted Fawns, Barn Owls, Moose & Black Bears (*rolling silver woodland fog when too loud*).
   - **Deep Space**: Wishing Stars, Voyager Probes, Ringed Giants, Ice Comets, Spacewalkers, Spiral Galaxies & Ring Nebulae (*cosmic static interference when too loud*).
+  - **Prehistoric Valley**: Triceratops, Stegosaurus, Ankylosaurus, Brachiosaurus, Crested Pteranodons, Sleepy Tyrannosaurus & Quetzalcoatlus (*steamy river mist & volcanic haze when too loud*).
+  - **Mythical Realm**: Starlight Unicorns, Winged Pegasus, Fledgling Griffins, Cloud Kitsune, Radiant Phoenixes & Slumbering Star Dragons (*enchanted lavender shimmer fog when too loud*).
+  - **Christmas Village**: Jolly Snowmen, Gingerbread Friends, Scarf Penguins, Toyshop Elves, Cozy Polar Bears, Red-Nosed Reindeer & Santa's Starlight Sleigh under the Aurora Borealis (*blowing winter snow squall when too loud*).
 - **Core Shy Safari Sustained-Noise Mechanics**
   - **Anti-Spike Filtering**: Brief sounds like a dropped book, cough, or door knock never scare animals away.
   - **Sustained Threshold Curves**: Slightly over the goal requires **~6 seconds** to cloud over; much louder noise clouds over in **~1 second**; calming back down clears the weather within **~3 seconds**.

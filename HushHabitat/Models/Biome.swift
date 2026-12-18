@@ -30,33 +30,48 @@ enum CreatureRarity: String, Codable, CaseIterable, Identifiable {
 // MARK: - Creature Placement Zone
 
 enum HabitatZone: String, Codable {
-    case ground      // Lower meadow / savanna grass / seabed
-    case midWater    // Mid-height swim / tall giraffe / tree branch
-    case skyOrCanopy // Upper canopy / soaring bird / deep space orbit
+    case ground      // Lower meadow / savanna grass / seabed / snowdrift
+    case midWater    // Mid-height swim / tall giraffe / brachiosaurus / tree branch
+    case skyOrCanopy // Upper canopy / soaring bird / pterosaur / Santa's sleigh / deep space
 }
 
 // MARK: - Creature Visual Archetype (for custom vector Canvas drawing)
 
 enum CreatureArchetype: String, Codable {
-    // Savanna
+    // 1. Savanna (12)
     case meerkat, zebra, gazelle, ostrich, warthog, guineaFowl
     case giraffe, hippo, flamingo, pangolin
     case elephant, lion
 
-    // Coral Reef
+    // 2. Coral Reef (12)
     case clownfish, blueTang, seahorse, starfish, reefCrab, butterflyfish
     case seaTurtle, octopus, pufferfish, lionfish
     case mantaRay, whaleShark
 
-    // Woodland Forest
+    // 3. Woodland Forest (12)
     case hedgehog, robin, chipmunk, rabbit, forestFrog, lunaMoth
     case redFox, raccoon, fawn, barnOwl
     case moose, blackBear
 
-    // Deep Space
+    // 4. Deep Space (12)
     case shootingStar, spaceProbe, asteroid, crescentMoonlet, spaceCapsule, starCluster
     case ringedPlanet, iceComet, astronaut, spaceStation
     case spiralGalaxy, ringNebula
+
+    // 5. Prehistoric Valley (12)
+    case triceratops, stegosaurus, ankylosaurus, parasaurolophus, velociraptor, dawnMammal
+    case brachiosaurus, pterosaur, spinosaurus, plesiosaur
+    case tyrannosaurus, quetzalcoatlus
+
+    // 6. Mythical Realm (12)
+    case unicorn, moonSprite, jackalope, griffin, crystalSalamander, kitsune
+    case pegasus, hippocamp, kirin, yetiCub
+    case phoenix, starDragon
+
+    // 7. Christmas Village (12)
+    case snowman, gingerbread, scarfPenguin, holidayElf, winterCardinal, arcticBunny
+    case reindeer, polarBear, nutcracker, snowyOwl
+    case redNoseReindeer, santaSleigh
 }
 
 // MARK: - Creature Species Definition
@@ -82,19 +97,25 @@ struct CreatureSpecies: Identifiable, Codable, Hashable {
 // MARK: - Weather Haze Style
 
 enum WeatherHazeStyle: String, Codable {
-    case dustyHarmattan   // Savanna: warm ochre dust cloud
-    case murkySilt        // Coral Reef: cloudy teal underwater sediment
-    case woodlandFog      // Woodland Forest: rolling silver-moss mist
-    case cosmicStatic     // Deep Space: aurora interference & gentle static snow
+    case dustyHarmattan       // Savanna: warm ochre dust cloud
+    case murkySilt            // Coral Reef: cloudy teal underwater sediment
+    case woodlandFog          // Woodland Forest: rolling silver-moss mist
+    case cosmicStatic         // Deep Space: aurora interference & gentle static snow
+    case prehistoricMist      // Prehistoric Valley: steamy river mist & volcanic haze
+    case enchantedShimmerFog  // Mythical Realm: swirling lavender illusion veil
+    case christmasBlizzard    // Christmas Village: blowing winter snow squall
 }
 
-// MARK: - Four Polished Biomes
+// MARK: - Seven Polished Biomes
 
 enum BiomeType: String, Codable, CaseIterable, Identifiable {
     case savanna = "savanna"
     case coralReef = "coralReef"
     case woodlandForest = "woodlandForest"
     case deepSpace = "deepSpace"
+    case prehistoric = "prehistoric"
+    case mythicalRealm = "mythicalRealm"
+    case christmasTheme = "christmasTheme"
 
     var id: String { rawValue }
 
@@ -104,6 +125,9 @@ enum BiomeType: String, Codable, CaseIterable, Identifiable {
         case .coralReef: return "Coral Reef"
         case .woodlandForest: return "Woodland Forest"
         case .deepSpace: return "Deep Space"
+        case .prehistoric: return "Prehistoric Valley"
+        case .mythicalRealm: return "Mythical Realm"
+        case .christmasTheme: return "Christmas Village"
         }
     }
 
@@ -113,6 +137,9 @@ enum BiomeType: String, Codable, CaseIterable, Identifiable {
         case .coralReef: return "Turtles, clownfish & gentle manta rays"
         case .woodlandForest: return "Foxes, owls & fireflies in a mossy glade"
         case .deepSpace: return "Comets, ringed planets & glowing nebulae"
+        case .prehistoric: return "Triceratops, brachiosaurs & gentle dinosaurs"
+        case .mythicalRealm: return "Unicorns, pegasus, phoenixes & sleepy dragons"
+        case .christmasTheme: return "Reindeer, snowmen & Santa's sleigh under the aurora"
         }
     }
 
@@ -122,6 +149,9 @@ enum BiomeType: String, Codable, CaseIterable, Identifiable {
         case .coralReef: return "water.waves"
         case .woodlandForest: return "tree.fill"
         case .deepSpace: return "sparkles"
+        case .prehistoric: return "leaf.fill"
+        case .mythicalRealm: return "wand.and.stars"
+        case .christmasTheme: return "snowflake"
         }
     }
 
@@ -131,6 +161,9 @@ enum BiomeType: String, Codable, CaseIterable, Identifiable {
         case .coralReef: return .murkySilt
         case .woodlandForest: return .woodlandFog
         case .deepSpace: return .cosmicStatic
+        case .prehistoric: return .prehistoricMist
+        case .mythicalRealm: return .enchantedShimmerFog
+        case .christmasTheme: return .christmasBlizzard
         }
     }
 
@@ -140,6 +173,9 @@ enum BiomeType: String, Codable, CaseIterable, Identifiable {
         case .coralReef: return "The reef water turned murky… quiet voices clear the waves."
         case .woodlandForest: return "Mist rolled through the trees… whisper softly to clear the glade."
         case .deepSpace: return "Cosmic static is clouding the telescope… calm the room to clear the sky."
+        case .prehistoric: return "Steamy river mist rolled over the valley… quiet down so the dinosaurs stay."
+        case .mythicalRealm: return "Enchanted lavender fog veiled the realm… whisper softly so magic returns."
+        case .christmasTheme: return "A snowy flurry blew across the village… keep cozy and calm to clear the sky."
         }
     }
 
@@ -149,6 +185,9 @@ enum BiomeType: String, Codable, CaseIterable, Identifiable {
         case .coralReef: return Color(hex: 0x1CA8C9)
         case .woodlandForest: return Color(hex: 0x355C4B)
         case .deepSpace: return Color(hex: 0x0B0E26)
+        case .prehistoric: return Color(hex: 0x3E7B70)
+        case .mythicalRealm: return Color(hex: 0x362266)
+        case .christmasTheme: return Color(hex: 0x0D2240)
         }
     }
 
@@ -158,6 +197,9 @@ enum BiomeType: String, Codable, CaseIterable, Identifiable {
         case .coralReef: return Color(hex: 0x093B5A)
         case .woodlandForest: return Color(hex: 0x88A97C)
         case .deepSpace: return Color(hex: 0x1D1947)
+        case .prehistoric: return Color(hex: 0xE8C787)
+        case .mythicalRealm: return Color(hex: 0xD488B8)
+        case .christmasTheme: return Color(hex: 0x265578)
         }
     }
 
@@ -167,6 +209,9 @@ enum BiomeType: String, Codable, CaseIterable, Identifiable {
         case .coralReef: return Color(hex: 0xD2B07C)
         case .woodlandForest: return Color(hex: 0x2C4A34)
         case .deepSpace: return Color(hex: 0x151336)
+        case .prehistoric: return Color(hex: 0x4B6B3B)
+        case .mythicalRealm: return Color(hex: 0x315955)
+        case .christmasTheme: return Color(hex: 0xE6F1FA)
         }
     }
 
@@ -175,10 +220,12 @@ enum BiomeType: String, Codable, CaseIterable, Identifiable {
     }
 }
 
-// MARK: - Complete 48-Creature Catalog (12 per Biome)
+// MARK: - Complete 84-Creature Catalog (12 per Biome across 7 Biomes)
 
 enum BiomeCatalog {
-    static let allSpecies: [CreatureSpecies] = savannaSpecies + reefSpecies + forestSpecies + spaceSpecies
+    static let allSpecies: [CreatureSpecies] =
+        savannaSpecies + reefSpecies + forestSpecies + spaceSpecies +
+        prehistoricSpecies + mythicalSpecies + christmasSpecies
 
     static func species(for biome: BiomeType) -> [CreatureSpecies] {
         switch biome {
@@ -186,6 +233,9 @@ enum BiomeCatalog {
         case .coralReef: return reefSpecies
         case .woodlandForest: return forestSpecies
         case .deepSpace: return spaceSpecies
+        case .prehistoric: return prehistoricSpecies
+        case .mythicalRealm: return mythicalSpecies
+        case .christmasTheme: return christmasSpecies
         }
     }
 
@@ -251,6 +301,54 @@ enum BiomeCatalog {
         CreatureSpecies(id: "spc_station", name: "Orbital Observatory", biome: .deepSpace, rarity: .uncommon, zone: .ground, archetype: .spaceStation, scale: 1.14, primaryHex: 0xDCE3ED, secondaryHex: 0x3D6BB3, accentHex: 0xF2B84B, cozyFact: "Orbiting high above Earth, space stations glide silently past sixteen sunrises and sunsets every day."),
         CreatureSpecies(id: "spc_galaxy", name: "Spiral Galaxy", biome: .deepSpace, rarity: .rare, zone: .skyOrCanopy, archetype: .spiralGalaxy, scale: 1.28, primaryHex: 0xC699FF, secondaryHex: 0x7CC8FF, accentHex: 0xFFF2CC, cozyFact: "A single spiral galaxy cradles hundreds of billions of quiet star systems whirling slowly together."),
         CreatureSpecies(id: "spc_nebula", name: "Glowing Ring Nebula", biome: .deepSpace, rarity: .rare, zone: .skyOrCanopy, archetype: .ringNebula, scale: 1.26, primaryHex: 0x5CE1E6, secondaryHex: 0xFF85B3, accentHex: 0xFFF7D6, cozyFact: "Nebulae are giant pastel star-nurseries where brand-new suns and planets gently form.")
+    ]
+
+    // 5. Prehistoric Valley (12)
+    static let prehistoricSpecies: [CreatureSpecies] = [
+        CreatureSpecies(id: "pre_triceratops", name: "Triceratops", biome: .prehistoric, rarity: .common, zone: .ground, archetype: .triceratops, scale: 1.08, primaryHex: 0x7D9B6A, secondaryHex: 0xC4B482, accentHex: 0xFAF3E0, cozyFact: "Gentle plant-eating Triceratops traveled in peaceful family herds through fern meadows."),
+        CreatureSpecies(id: "pre_stegosaurus", name: "Stegosaurus", biome: .prehistoric, rarity: .common, zone: .ground, archetype: .stegosaurus, scale: 1.06, primaryHex: 0x6A8E7F, secondaryHex: 0xD98A4E, accentHex: 0xF2D399, cozyFact: "Stegosaurus warmed up in the morning sun using the tall diamond plates along its back."),
+        CreatureSpecies(id: "pre_ankylosaurus", name: "Ankylosaurus", biome: .prehistoric, rarity: .common, zone: .ground, archetype: .ankylosaurus, scale: 0.98, primaryHex: 0x8A7D68, secondaryHex: 0x5E5343, accentHex: 0xD6C7AE, cozyFact: "Armored like a living pinecone, shy Ankylosaurus munched quietly on low soft ferns."),
+        CreatureSpecies(id: "pre_parasaur", name: "Parasaurolophus", biome: .prehistoric, rarity: .common, zone: .ground, archetype: .parasaurolophus, scale: 1.04, primaryHex: 0x7BA38E, secondaryHex: 0xE09F5A, accentHex: 0xF5E6C8, cozyFact: "Its long curved head crest worked like a wooden flute to hum low, soothing calls to its herd."),
+        CreatureSpecies(id: "pre_raptor", name: "Feathered Raptor", biome: .prehistoric, rarity: .common, zone: .ground, archetype: .velociraptor, scale: 0.84, primaryHex: 0xB87A4B, secondaryHex: 0xF0D8B8, accentHex: 0x473325, cozyFact: "Real Velociraptors were about the size of a cozy turkey and covered in soft warm feathers."),
+        CreatureSpecies(id: "pre_mammal", name: "Dawn Burrower", biome: .prehistoric, rarity: .common, zone: .ground, archetype: .dawnMammal, scale: 0.72, primaryHex: 0x8C6B52, secondaryHex: 0xDEC7B0, accentHex: 0x2E221A, cozyFact: "Tiny whiskered mammals snoozed in snug underground burrows while giant dinosaurs walked overhead."),
+        CreatureSpecies(id: "pre_brachio", name: "Brachiosaurus", biome: .prehistoric, rarity: .uncommon, zone: .midWater, archetype: .brachiosaurus, scale: 1.34, primaryHex: 0x7FA68A, secondaryHex: 0xB7CCA8, accentHex: 0x4E6E58, cozyFact: "Towering Brachiosaurus browsed calmly from the very highest treetops without ever rushing."),
+        CreatureSpecies(id: "pre_pterosaur", name: "Crested Pteranodon", biome: .prehistoric, rarity: .uncommon, zone: .skyOrCanopy, archetype: .pterosaur, scale: 1.04, primaryHex: 0xC9845B, secondaryHex: 0xF2D4AE, accentHex: 0x5C3A28, cozyFact: "Pteranodons rode warm rising breezes over ancient lagoons almost without flapping a wing."),
+        CreatureSpecies(id: "pre_spinosaurus", name: "River Spinosaurus", biome: .prehistoric, rarity: .uncommon, zone: .ground, archetype: .spinosaurus, scale: 1.18, primaryHex: 0x5C857E, secondaryHex: 0xD67A54, accentHex: 0xEBD4B7, cozyFact: "Spinosaurus loved quiet riverbanks, wading smoothly through calm water like a giant heron."),
+        CreatureSpecies(id: "pre_plesiosaur", name: "Lagoon Plesiosaur", biome: .prehistoric, rarity: .uncommon, zone: .ground, archetype: .plesiosaur, scale: 1.06, primaryHex: 0x4D8496, secondaryHex: 0xA9D6E5, accentHex: 0x264754, cozyFact: "With four broad flippers, Plesiosaurs glided through warm shallow seas like underwater sea turtles."),
+        CreatureSpecies(id: "pre_trex", name: "Sleepy Tyrannosaurus", biome: .prehistoric, rarity: .rare, zone: .ground, archetype: .tyrannosaurus, scale: 1.30, primaryHex: 0x7D6A54, secondaryHex: 0xB89F7D, accentHex: 0x3D3226, cozyFact: "Even the mighty T. rex needed long, peaceful afternoon naps in the warm Cretaceous sun."),
+        CreatureSpecies(id: "pre_quetzal", name: "Giant Quetzalcoatlus", biome: .prehistoric, rarity: .rare, zone: .skyOrCanopy, archetype: .quetzalcoatlus, scale: 1.32, primaryHex: 0x8F759E, secondaryHex: 0xF0C987, accentHex: 0xFAF0DC, cozyFact: "As tall as a giraffe on the ground, Quetzalcoatlus soared silently across prehistoric sunset skies.")
+    ]
+
+    // 6. Mythical Realm (12)
+    static let mythicalSpecies: [CreatureSpecies] = [
+        CreatureSpecies(id: "myt_unicorn", name: "Starlight Unicorn", biome: .mythicalRealm, rarity: .common, zone: .ground, archetype: .unicorn, scale: 1.06, primaryHex: 0xFAF7FF, secondaryHex: 0xD9B3FF, accentHex: 0xFFD970, cozyFact: "Legend says shy unicorns only step into clearings where voices are gentle and kind."),
+        CreatureSpecies(id: "myt_sprite", name: "Lantern Moon Sprite", biome: .mythicalRealm, rarity: .common, zone: .skyOrCanopy, archetype: .moonSprite, scale: 0.76, primaryHex: 0xFFEAA6, secondaryHex: 0xA8F0FF, accentHex: 0xFFFFFF, cozyFact: "Tiny moon sprites drift from flower to flower lighting soft bedtime lanterns at dusk."),
+        CreatureSpecies(id: "myt_jackalope", name: "Antlered Jackalope", biome: .mythicalRealm, rarity: .common, zone: .ground, archetype: .jackalope, scale: 0.84, primaryHex: 0xC4A48C, secondaryHex: 0xFAF3EB, accentHex: 0xE6C27A, cozyFact: "Shy campfire folklore tells of gentle jackalopes snoozing beneath sagebrush under starry skies."),
+        CreatureSpecies(id: "myt_griffin", name: "Fledgling Griffin", biome: .mythicalRealm, rarity: .common, zone: .ground, archetype: .griffin, scale: 0.98, primaryHex: 0xD99B4E, secondaryHex: 0xFAF0DC, accentHex: 0x8C5828, cozyFact: "Half lion and half eagle, young griffins preen their golden feathers before curling up to nap."),
+        CreatureSpecies(id: "myt_salamander", name: "Crystal Salamander", biome: .mythicalRealm, rarity: .common, zone: .ground, archetype: .crystalSalamander, scale: 0.80, primaryHex: 0x62D9C8, secondaryHex: 0xC499FF, accentHex: 0xFFF5BA, cozyFact: "The gems along a crystal salamander's back glow softly in rhythm with quiet breathing."),
+        CreatureSpecies(id: "myt_kitsune", name: "Cloud Kitsune", biome: .mythicalRealm, rarity: .common, zone: .ground, archetype: .kitsune, scale: 0.96, primaryHex: 0xF7EDE2, secondaryHex: 0xFF9678, accentHex: 0xFFE28A, cozyFact: "Wise multi-tailed kitsune foxes curl all their fluffy tails around themselves like a cloud pillow."),
+        CreatureSpecies(id: "myt_pegasus", name: "Winged Pegasus", biome: .mythicalRealm, rarity: .uncommon, zone: .skyOrCanopy, archetype: .pegasus, scale: 1.16, primaryHex: 0xF2F6FF, secondaryHex: 0xB8D4FF, accentHex: 0xFFE394, cozyFact: "Pegasus glides silently from cloud bank to cloud bank high above twilight valleys."),
+        CreatureSpecies(id: "myt_hippocamp", name: "Pearl Hippocamp", biome: .mythicalRealm, rarity: .uncommon, zone: .ground, archetype: .hippocamp, scale: 1.04, primaryHex: 0x6ECAD9, secondaryHex: 0xD9F7FF, accentHex: 0xF7B3DA, cozyFact: "With a horse's mane and a shimmering mermaid tail, hippocamps rest in mirror-still lagoons."),
+        CreatureSpecies(id: "myt_kirin", name: "Moonlight Kirin", biome: .mythicalRealm, rarity: .uncommon, zone: .midWater, archetype: .kirin, scale: 1.14, primaryHex: 0x9AD9C9, secondaryHex: 0xFFE08C, accentHex: 0xFAF7FF, cozyFact: "Gentle Kirin walk so lightly they don't bend a single blade of grass beneath their hooves."),
+        CreatureSpecies(id: "myt_yeti", name: "Fluffy Yeti Cub", biome: .mythicalRealm, rarity: .uncommon, zone: .ground, archetype: .yetiCub, scale: 1.02, primaryHex: 0xF2F7FA, secondaryHex: 0x8CC2E6, accentHex: 0x304254, cozyFact: "Shy mountain yeti cubs love quiet snowy evenings and hum soft windy lullabies."),
+        CreatureSpecies(id: "myt_phoenix", name: "Radiant Phoenix", biome: .mythicalRealm, rarity: .rare, zone: .skyOrCanopy, archetype: .phoenix, scale: 1.26, primaryHex: 0xFF7B3D, secondaryHex: 0xFFD452, accentHex: 0xFFF7D6, cozyFact: "A phoenix's warm golden tail feathers shimmer quietly like cozy hearth embers."),
+        CreatureSpecies(id: "myt_dragon", name: "Slumbering Star Dragon", biome: .mythicalRealm, rarity: .rare, zone: .midWater, archetype: .starDragon, scale: 1.34, primaryHex: 0x6E5CC2, secondaryHex: 0xB59EFF, accentHex: 0xFFE38F, cozyFact: "Friendly star dragons curl around glowing moonstones and breathe tiny sparkles while they dream.")
+    ]
+
+    // 7. Christmas Village (12)
+    static let christmasSpecies: [CreatureSpecies] = [
+        CreatureSpecies(id: "xms_snowman", name: "Jolly Snowman", biome: .christmasTheme, rarity: .common, zone: .ground, archetype: .snowman, scale: 0.96, primaryHex: 0xFFFFFF, secondaryHex: 0xE04848, accentHex: 0xF28C28, cozyFact: "With a carrot nose and a snug knit scarf, this snowman waves whenever the snow falls softly."),
+        CreatureSpecies(id: "xms_gingerbread", name: "Gingerbread Friend", biome: .christmasTheme, rarity: .common, zone: .ground, archetype: .gingerbread, scale: 0.80, primaryHex: 0xBA7338, secondaryHex: 0xFFFDF9, accentHex: 0xE04F4F, cozyFact: "Fresh from a warm holiday kitchen, shy gingerbread friends tiptoe out when the house is peaceful."),
+        CreatureSpecies(id: "xms_penguin", name: "Scarf Penguin", biome: .christmasTheme, rarity: .common, zone: .ground, archetype: .scarfPenguin, scale: 0.82, primaryHex: 0x262E3D, secondaryHex: 0xF7FAFC, accentHex: 0xE04848, cozyFact: "Huddled in cozy winter scarves, little penguins waddle quietly across squeaky fresh snow."),
+        CreatureSpecies(id: "xms_elf", name: "Lantern Workshop Elf", biome: .christmasTheme, rarity: .common, zone: .ground, archetype: .holidayElf, scale: 0.84, primaryHex: 0x2E8B57, secondaryHex: 0xF7D7BA, accentHex: 0xE04848, cozyFact: "Toyshop elves tiptoe softly in curled felt shoes so their tiny jingle bells barely chime."),
+        CreatureSpecies(id: "xms_cardinal", name: "Winter Cardinal", biome: .christmasTheme, rarity: .common, zone: .skyOrCanopy, archetype: .winterCardinal, scale: 0.74, primaryHex: 0xD9383A, secondaryHex: 0x8C1D20, accentHex: 0xF5A623, cozyFact: "Bright red cardinals fluff up their feathers like warm down jackets on snowy December afternoons."),
+        CreatureSpecies(id: "xms_bunny", name: "Snowdrift Bunny", biome: .christmasTheme, rarity: .common, zone: .ground, archetype: .arcticBunny, scale: 0.82, primaryHex: 0xF7FBFF, secondaryHex: 0xF2C2CB, accentHex: 0x2B303A, cozyFact: "In winter, snowshoe bunnies wear pure white coats that match fresh holiday snowdrifts."),
+        CreatureSpecies(id: "xms_reindeer", name: "Jingle Reindeer", biome: .christmasTheme, rarity: .uncommon, zone: .ground, archetype: .reindeer, scale: 1.10, primaryHex: 0x9C6B49, secondaryHex: 0xE8D2B5, accentHex: 0xD94141, cozyFact: "Reindeer hooves have soft spongy pads that help them walk quietly across crisp Arctic snow."),
+        CreatureSpecies(id: "xms_polarbear", name: "Cozy Polar Bear", biome: .christmasTheme, rarity: .uncommon, zone: .ground, archetype: .polarBear, scale: 1.18, primaryHex: 0xF5F8FC, secondaryHex: 0x3B8C66, accentHex: 0xE04848, cozyFact: "Wrapped in a festive green-and-red scarf, this gentle polar bear loves peaceful winter nights."),
+        CreatureSpecies(id: "xms_nutcracker", name: "Wooden Nutcracker", biome: .christmasTheme, rarity: .uncommon, zone: .ground, archetype: .nutcracker, scale: 1.00, primaryHex: 0xC93838, secondaryHex: 0x24344D, accentHex: 0xF2C94C, cozyFact: "Classic wooden nutcrackers stand quiet guard beside twinkling holiday trees on Christmas Eve."),
+        CreatureSpecies(id: "xms_snowyowl", name: "Aurora Snowy Owl", biome: .christmasTheme, rarity: .uncommon, zone: .skyOrCanopy, archetype: .snowyOwl, scale: 0.96, primaryHex: 0xFAFDFE, secondaryHex: 0x8A99AD, accentHex: 0xF2C12E, cozyFact: "Snowy owls glide silently beneath northern lights on soft white-feathered wings."),
+        CreatureSpecies(id: "xms_rudolph", name: "Red-Nosed Reindeer", biome: .christmasTheme, rarity: .rare, zone: .ground, archetype: .redNoseReindeer, scale: 1.16, primaryHex: 0xA8744F, secondaryHex: 0xF5DEC2, accentHex: 0xFF3B3B, cozyFact: "His warm glowing nose lights a gentle path through misty winter skies when everyone is tucked in."),
+        CreatureSpecies(id: "xms_sleigh", name: "Santa's Starlight Sleigh", biome: .christmasTheme, rarity: .rare, zone: .skyOrCanopy, archetype: .santaSleigh, scale: 1.34, primaryHex: 0xC92A2A, secondaryHex: 0xF2C94C, accentHex: 0xFAF7F2, cozyFact: "You only spot the starlight sleigh gliding overhead when the whole house is hushed and peaceful!")
     ]
 }
 

@@ -1,6 +1,6 @@
 // ============================================================================
 // HushHabitat — Full-Screen Installable iPhone, iPad & Mac Web App (PWA)
-// Mirrors the native SwiftUI audio engine, 4 biomes, and 48 shy creatures 1:1.
+// Mirrors the native SwiftUI audio engine, 7 biomes, and 84 shy creatures 1:1.
 // ============================================================================
 
 const STORAGE_SETTINGS_KEY = 'HushHabitat.PWA.Settings.v1';
@@ -46,6 +46,36 @@ const BIOMES = {
     ground: '#151336',
     weatherStyle: 'cosmicStatic',
     tooLoudMsg: 'Cosmic static is clouding the telescope… calm the room to clear the sky.'
+  },
+  prehistoric: {
+    id: 'prehistoric',
+    title: 'Prehistoric Valley',
+    icon: '🦖',
+    skyTop: '#3E7B70',
+    skyBottom: '#E8C787',
+    ground: '#4B6B3B',
+    weatherStyle: 'prehistoricMist',
+    tooLoudMsg: 'Steamy river mist rolled over the valley… quiet down so the dinosaurs stay.'
+  },
+  mythicalRealm: {
+    id: 'mythicalRealm',
+    title: 'Mythical Realm',
+    icon: '🦄',
+    skyTop: '#362266',
+    skyBottom: '#D488B8',
+    ground: '#315955',
+    weatherStyle: 'enchantedShimmerFog',
+    tooLoudMsg: 'Enchanted lavender fog veiled the realm… whisper softly so magic returns.'
+  },
+  christmasTheme: {
+    id: 'christmasTheme',
+    title: 'Christmas Village',
+    icon: '🎄',
+    skyTop: '#0D2240',
+    skyBottom: '#265578',
+    ground: '#E6F1FA',
+    weatherStyle: 'christmasBlizzard',
+    tooLoudMsg: 'A snowy flurry blew across the village… keep cozy and calm to clear the sky.'
   }
 };
 
@@ -90,7 +120,7 @@ const SPECIES = [
   { id: 'for_fawn', biome: 'woodlandForest', name: 'Spotted Fawn', rarity: 'Uncommon', zone: 'ground', arch: 'deer', scale: 1.04, p: '#C98B53', s: '#FCF4E8', a: '#3D291A', fact: 'A fawn’s white spots blend into dappled sunlight on the forest floor while it rests quietly.' },
   { id: 'for_owl', biome: 'woodlandForest', name: 'Heart-Faced Barn Owl', rarity: 'Uncommon', zone: 'sky', arch: 'roundBird', scale: 0.96, p: '#DEC097', s: '#FFFDF7', a: '#453425', fact: 'Owl feathers have velvety fringed edges that let them glide without making even a whisper.' },
   { id: 'for_moose', biome: 'woodlandForest', name: 'Woodland Moose', rarity: 'Rare', zone: 'mid', arch: 'moose', scale: 1.28, p: '#5E4231', s: '#BA9B78', a: '#2B1D14', fact: 'Despite huge velvety antlers, moose step so softly through mossy woods you barely hear a twig.' },
-  { id: 'for_bear', biome: 'woodlandForest', name: 'Sleepy Black Bear', rarity: 'Rare', zone: 'ground', arch: 'roundCritter', scale: 1.24, p: '#2D2B30', s: '#9C7A5B', a: '#17161A', fact: 'Black bears pad quietly along pine-needle trails before curling up in deep winter dens.' },
+  { id: 'for_bear', biome: 'woodlandForest', name: 'Sleepy Black Bear', rarity: 'Rare', zone: 'ground', arch: 'bear', scale: 1.24, p: '#2D2B30', s: '#9C7A5B', a: '#17161A', fact: 'Black bears pad quietly along pine-needle trails before curling up in deep winter dens.' },
 
   // 4. Deep Space (12)
   { id: 'spc_meteor', biome: 'deepSpace', name: 'Wishing Star', rarity: 'Common', zone: 'sky', arch: 'comet', scale: 0.80, p: '#FFE699', s: '#8CD3FF', a: '#FFFFFF', fact: 'Most shooting stars are tiny grains of ancient stardust no bigger than a grain of sand.' },
@@ -104,7 +134,49 @@ const SPECIES = [
   { id: 'spc_astronaut', biome: 'deepSpace', name: 'Drifting Spacewalker', rarity: 'Uncommon', zone: 'mid', arch: 'astronaut', scale: 0.96, p: '#F5F7FA', s: '#F2A93B', a: '#4E8DF5', fact: 'Outside in open space, there is complete silence—not a single sound wave can travel.' },
   { id: 'spc_station', biome: 'deepSpace', name: 'Orbital Observatory', rarity: 'Uncommon', zone: 'ground', arch: 'station', scale: 1.14, p: '#DCE3ED', s: '#3D6BB3', a: '#F2B84B', fact: 'Orbiting high above Earth, space stations glide silently past sixteen sunrises every day.' },
   { id: 'spc_galaxy', biome: 'deepSpace', name: 'Spiral Galaxy', rarity: 'Rare', zone: 'sky', arch: 'galaxy', scale: 1.28, p: '#C699FF', s: '#7CC8FF', a: '#FFF2CC', fact: 'A single spiral galaxy cradles hundreds of billions of quiet star systems whirling together.' },
-  { id: 'spc_nebula', biome: 'deepSpace', name: 'Glowing Ring Nebula', rarity: 'Rare', zone: 'sky', arch: 'galaxy', scale: 1.26, p: '#5CE1E6', s: '#FF85B3', a: '#FFF7D6', fact: 'Nebulae are giant pastel star-nurseries where brand-new suns and planets gently form.' }
+  { id: 'spc_nebula', biome: 'deepSpace', name: 'Glowing Ring Nebula', rarity: 'Rare', zone: 'sky', arch: 'galaxy', scale: 1.26, p: '#5CE1E6', s: '#FF85B3', a: '#FFF7D6', fact: 'Nebulae are giant pastel star-nurseries where brand-new suns and planets gently form.' },
+
+  // 5. Prehistoric Valley (12)
+  { id: 'pre_triceratops', biome: 'prehistoric', name: 'Triceratops', rarity: 'Common', zone: 'ground', arch: 'triceratops', scale: 1.08, p: '#7D9B6A', s: '#C4B482', a: '#FAF3E0', fact: 'Gentle plant-eating Triceratops traveled in peaceful family herds through fern meadows.' },
+  { id: 'pre_stegosaurus', biome: 'prehistoric', name: 'Stegosaurus', rarity: 'Common', zone: 'ground', arch: 'stegosaurus', scale: 1.06, p: '#6A8E7F', s: '#D98A4E', a: '#F2D399', fact: 'Stegosaurus warmed up in the morning sun using the tall diamond plates along its back.' },
+  { id: 'pre_ankylosaurus', biome: 'prehistoric', name: 'Ankylosaurus', rarity: 'Common', zone: 'ground', arch: 'ankylosaurus', scale: 0.98, p: '#8A7D68', s: '#5E5343', a: '#D6C7AE', fact: 'Armored like a living pinecone, shy Ankylosaurus munched quietly on low soft ferns.' },
+  { id: 'pre_parasaur', biome: 'prehistoric', name: 'Parasaurolophus', rarity: 'Common', zone: 'ground', arch: 'parasaur', scale: 1.04, p: '#7BA38E', s: '#E09F5A', a: '#F5E6C8', fact: 'Its long curved head crest worked like a wooden flute to hum soothing calls to its herd.' },
+  { id: 'pre_raptor', biome: 'prehistoric', name: 'Feathered Raptor', rarity: 'Common', zone: 'ground', arch: 'bipedDino', scale: 0.84, p: '#B87A4B', s: '#F0D8B8', a: '#473325', fact: 'Real Velociraptors were about the size of a cozy turkey and covered in warm feathers.' },
+  { id: 'pre_mammal', biome: 'prehistoric', name: 'Dawn Burrower', rarity: 'Common', zone: 'ground', arch: 'quadruped', scale: 0.72, p: '#8C6B52', s: '#DEC7B0', a: '#2E221A', fact: 'Tiny whiskered mammals snoozed in snug burrows while giant dinosaurs walked overhead.' },
+  { id: 'pre_brachio', biome: 'prehistoric', name: 'Brachiosaurus', rarity: 'Uncommon', zone: 'mid', arch: 'brachiosaurus', scale: 1.34, p: '#7FA68A', s: '#B7CCA8', a: '#4E6E58', fact: 'Towering Brachiosaurus browsed calmly from the very highest treetops without ever rushing.' },
+  { id: 'pre_pterosaur', biome: 'prehistoric', name: 'Crested Pteranodon', rarity: 'Uncommon', zone: 'sky', arch: 'pterosaur', scale: 1.04, p: '#C9845B', s: '#F2D4AE', a: '#5C3A28', fact: 'Pteranodons rode warm rising breezes over ancient lagoons almost without flapping a wing.' },
+  { id: 'pre_spinosaurus', biome: 'prehistoric', name: 'River Spinosaurus', rarity: 'Uncommon', zone: 'ground', arch: 'spinosaurus', scale: 1.18, p: '#5C857E', s: '#D67A54', a: '#EBD4B7', fact: 'Spinosaurus loved quiet riverbanks, wading smoothly through calm water like a giant heron.' },
+  { id: 'pre_plesiosaur', biome: 'prehistoric', name: 'Lagoon Plesiosaur', rarity: 'Uncommon', zone: 'ground', arch: 'plesiosaur', scale: 1.06, p: '#4D8496', s: '#A9D6E5', a: '#264754', fact: 'With four broad flippers, Plesiosaurs glided through shallow seas like underwater sea turtles.' },
+  { id: 'pre_trex', biome: 'prehistoric', name: 'Sleepy Tyrannosaurus', rarity: 'Rare', zone: 'ground', arch: 'trex', scale: 1.30, p: '#7D6A54', s: '#B89F7D', a: '#3D3226', fact: 'Even the mighty T. rex needed long, peaceful afternoon naps in the warm Cretaceous sun.' },
+  { id: 'pre_quetzal', biome: 'prehistoric', name: 'Giant Quetzalcoatlus', rarity: 'Rare', zone: 'sky', arch: 'pterosaur', scale: 1.32, p: '#8F759E', s: '#F0C987', a: '#FAF0DC', fact: 'As tall as a giraffe on the ground, Quetzalcoatlus soared silently across prehistoric skies.' },
+
+  // 6. Mythical Realm (12)
+  { id: 'myt_unicorn', biome: 'mythicalRealm', name: 'Starlight Unicorn', rarity: 'Common', zone: 'ground', arch: 'unicorn', scale: 1.06, p: '#FAF7FF', s: '#D9B3FF', a: '#FFD970', fact: 'Legend says shy unicorns only step into clearings where voices are gentle and kind.' },
+  { id: 'myt_sprite', biome: 'mythicalRealm', name: 'Lantern Moon Sprite', rarity: 'Common', zone: 'sky', arch: 'moonSprite', scale: 0.76, p: '#FFEAA6', s: '#A8F0FF', a: '#FFFFFF', fact: 'Tiny moon sprites drift from flower to flower lighting soft bedtime lanterns at dusk.' },
+  { id: 'myt_jackalope', biome: 'mythicalRealm', name: 'Antlered Jackalope', rarity: 'Common', zone: 'ground', arch: 'jackalope', scale: 0.84, p: '#C4A48C', s: '#FAF3EB', a: '#E6C27A', fact: 'Shy campfire folklore tells of gentle jackalopes snoozing beneath sagebrush under starry skies.' },
+  { id: 'myt_griffin', biome: 'mythicalRealm', name: 'Fledgling Griffin', rarity: 'Common', zone: 'ground', arch: 'griffin', scale: 0.98, p: '#D99B4E', s: '#FAF0DC', a: '#8C5828', fact: 'Half lion and half eagle, young griffins preen their golden feathers before curling up to nap.' },
+  { id: 'myt_salamander', biome: 'mythicalRealm', name: 'Crystal Salamander', rarity: 'Common', zone: 'ground', arch: 'stegosaurus', scale: 0.80, p: '#62D9C8', s: '#C499FF', a: '#FFF5BA', fact: 'The gems along a crystal salamander’s back glow softly in rhythm with quiet breathing.' },
+  { id: 'myt_kitsune', biome: 'mythicalRealm', name: 'Cloud Kitsune', rarity: 'Common', zone: 'ground', arch: 'kitsune', scale: 0.96, p: '#F7EDE2', s: '#FF9678', a: '#FFE28A', fact: 'Wise multi-tailed kitsune foxes curl all their fluffy tails around themselves like a cloud pillow.' },
+  { id: 'myt_pegasus', biome: 'mythicalRealm', name: 'Winged Pegasus', rarity: 'Uncommon', zone: 'sky', arch: 'pegasus', scale: 1.16, p: '#F2F6FF', s: '#B8D4FF', a: '#FFE394', fact: 'Pegasus glides silently from cloud bank to cloud bank high above twilight valleys.' },
+  { id: 'myt_hippocamp', biome: 'mythicalRealm', name: 'Pearl Hippocamp', rarity: 'Uncommon', zone: 'ground', arch: 'hippocamp', scale: 1.04, p: '#6ECAD9', s: '#D9F7FF', a: '#F7B3DA', fact: 'With a horse’s mane and a shimmering mermaid tail, hippocamps rest in mirror-still lagoons.' },
+  { id: 'myt_kirin', biome: 'mythicalRealm', name: 'Moonlight Kirin', rarity: 'Uncommon', zone: 'mid', arch: 'reindeer', scale: 1.14, p: '#9AD9C9', s: '#FFE08C', a: '#FAF7FF', fact: 'Gentle Kirin walk so lightly they do not bend a single blade of grass beneath their hooves.' },
+  { id: 'myt_yeti', biome: 'mythicalRealm', name: 'Fluffy Yeti Cub', rarity: 'Uncommon', zone: 'ground', arch: 'roundCritter', scale: 1.02, p: '#F2F7FA', s: '#8CC2E6', a: '#304254', fact: 'Shy mountain yeti cubs love quiet snowy evenings and hum soft windy lullabies.' },
+  { id: 'myt_phoenix', biome: 'mythicalRealm', name: 'Radiant Phoenix', rarity: 'Rare', zone: 'sky', arch: 'phoenix', scale: 1.26, p: '#FF7B3D', s: '#FFD452', a: '#FFF7D6', fact: 'A phoenix’s warm golden tail feathers shimmer quietly like cozy hearth embers.' },
+  { id: 'myt_dragon', biome: 'mythicalRealm', name: 'Slumbering Star Dragon', rarity: 'Rare', zone: 'mid', arch: 'dragon', scale: 1.34, p: '#6E5CC2', s: '#B59EFF', a: '#FFE38F', fact: 'Friendly star dragons curl around glowing moonstones and breathe tiny sparkles while they dream.' },
+
+  // 7. Christmas Village (12)
+  { id: 'xms_snowman', biome: 'christmasTheme', name: 'Jolly Snowman', rarity: 'Common', zone: 'ground', arch: 'snowman', scale: 0.96, p: '#FFFFFF', s: '#E04848', a: '#F28C28', fact: 'With a carrot nose and a snug knit scarf, this snowman waves whenever the snow falls softly.' },
+  { id: 'xms_gingerbread', biome: 'christmasTheme', name: 'Gingerbread Friend', rarity: 'Common', zone: 'ground', arch: 'gingerbread', scale: 0.80, p: '#BA7338', s: '#FFFDF9', a: '#E04F4F', fact: 'Fresh from a warm holiday kitchen, shy gingerbread friends tiptoe out when the house is peaceful.' },
+  { id: 'xms_penguin', biome: 'christmasTheme', name: 'Scarf Penguin', rarity: 'Common', zone: 'ground', arch: 'penguin', scale: 0.82, p: '#262E3D', s: '#F7FAFC', a: '#E04848', fact: 'Huddled in cozy winter scarves, little penguins waddle quietly across squeaky fresh snow.' },
+  { id: 'xms_elf', biome: 'christmasTheme', name: 'Lantern Workshop Elf', rarity: 'Common', zone: 'ground', arch: 'elf', scale: 0.84, p: '#2E8B57', s: '#F7D7BA', a: '#E04848', fact: 'Toyshop elves tiptoe softly in curled felt shoes so their tiny jingle bells barely chime.' },
+  { id: 'xms_cardinal', biome: 'christmasTheme', name: 'Winter Cardinal', rarity: 'Common', zone: 'sky', arch: 'cardinal', scale: 0.74, p: '#D9383A', s: '#8C1D20', a: '#F5A623', fact: 'Bright red cardinals fluff up their feathers like warm down jackets on snowy December afternoons.' },
+  { id: 'xms_bunny', biome: 'christmasTheme', name: 'Snowdrift Bunny', rarity: 'Common', zone: 'ground', arch: 'rabbit', scale: 0.82, p: '#F7FBFF', s: '#F2C2CB', a: '#F2C2CB', fact: 'In winter, snowshoe bunnies wear pure white coats that match fresh holiday snowdrifts.' },
+  { id: 'xms_reindeer', biome: 'christmasTheme', name: 'Jingle Reindeer', rarity: 'Uncommon', zone: 'ground', arch: 'reindeer', scale: 1.10, p: '#9C6B49', s: '#E8D2B5', a: '#D94141', fact: 'Reindeer hooves have soft spongy pads that help them walk quietly across crisp Arctic snow.' },
+  { id: 'xms_polarbear', biome: 'christmasTheme', name: 'Cozy Polar Bear', rarity: 'Uncommon', zone: 'ground', arch: 'polarBear', scale: 1.18, p: '#F5F8FC', s: '#3B8C66', a: '#E04848', fact: 'Wrapped in a festive green-and-red scarf, this gentle polar bear loves peaceful winter nights.' },
+  { id: 'xms_nutcracker', biome: 'christmasTheme', name: 'Wooden Nutcracker', rarity: 'Uncommon', zone: 'ground', arch: 'nutcracker', scale: 1.00, p: '#C93838', s: '#24344D', a: '#F2C94C', fact: 'Classic wooden nutcrackers stand quiet guard beside twinkling holiday trees on Christmas Eve.' },
+  { id: 'xms_snowyowl', biome: 'christmasTheme', name: 'Aurora Snowy Owl', rarity: 'Uncommon', zone: 'sky', arch: 'roundBird', scale: 0.96, p: '#FAFDFE', s: '#8A99AD', a: '#F2C12E', fact: 'Snowy owls glide silently beneath northern lights on soft white-feathered wings.' },
+  { id: 'xms_rudolph', biome: 'christmasTheme', name: 'Red-Nosed Reindeer', rarity: 'Rare', zone: 'ground', arch: 'redNoseReindeer', scale: 1.16, p: '#A8744F', s: '#F5DEC2', a: '#FF3B3B', fact: 'His warm glowing nose lights a gentle path through misty winter skies when everyone is tucked in.' },
+  { id: 'xms_sleigh', biome: 'christmasTheme', name: "Santa's Starlight Sleigh", rarity: 'Rare', zone: 'sky', arch: 'sleigh', scale: 1.34, p: '#C92A2A', s: '#F2C94C', a: '#FAF7F2', fact: 'You only spot the starlight sleigh gliding overhead when the whole house is hushed and peaceful!' }
 ];
 
 const PRESETS = [
@@ -143,7 +215,15 @@ const state = {
   loudSustained: 0.0,
   runawayWave: 0,
 
-  herds: { savanna: [], coralReef: [], woodlandForest: [], deepSpace: [] },
+  herds: {
+    savanna: [],
+    coralReef: [],
+    woodlandForest: [],
+    deepSpace: [],
+    prehistoric: [],
+    mythicalRealm: [],
+    christmasTheme: []
+  },
   spotted: new Set(),
 
   toastText: '',
@@ -317,7 +397,6 @@ function resetSpawnTimerForBiome() {
 function stepEngine(dt) {
   state.elapsed += dt;
 
-  // 1. Update 10-second calibration wizard if active
   if (state.calPhase === 'silence' || state.calPhase === 'talking') {
     const db = measureCurrentDB();
     if (state.calPhase === 'silence') state.calSilenceSamples.push(db);
@@ -347,7 +426,6 @@ function stepEngine(dt) {
     updateCalibrationModalUI();
   }
 
-  // 2. Measure & smooth current loudness
   let rawNorm = state.demoLevel + Math.sin(state.elapsed * 3.6) * 0.01;
   if (!state.useDemoMode && analyser) {
     rawNorm = normalizeDB(measureCurrentDB());
@@ -366,7 +444,7 @@ function stepEngine(dt) {
 
   if (excess > 0) {
     const severity = Math.min(1.0, Math.max(0.0, (excess - 0.02) / 0.28));
-    const requiredSec = 6.0 - severity * 5.0; // ~6.0s slightly over -> ~1.0s much louder
+    const requiredSec = 6.0 - severity * 5.0;
     state.overageAcc = Math.min(1.0, state.overageAcc + dt / Math.max(0.8, requiredSec));
 
     if (!state.isTooLoud && state.overageAcc >= 1.0) {
@@ -394,7 +472,6 @@ function stepEngine(dt) {
     }
   }
 
-  // 3. Quiet progress toward next shy animal
   if (!state.isTooLoud && excess <= 0.02) {
     if (restingCount < 14) {
       state.quietProgress += dt;
@@ -409,7 +486,6 @@ function stepEngine(dt) {
     state.quietProgress = Math.max(0.0, state.quietProgress - dt * 0.5);
   }
 
-  // 4. Prune finished runaway animations
   state.herds[state.biome] = herd.filter(c => {
     if (!c.isFleeing) return true;
     return (state.elapsed - c.fleeStart) / 2.2 < 1.0;
@@ -489,7 +565,7 @@ function showToast(text, durationSec) {
 }
 
 // ============================================================================
-// Layered 60fps Canvas Vector Scene & 48 Creatures
+// Layered 60fps Canvas Vector Scene & 84 Creatures (7 Biomes)
 // ============================================================================
 const canvas = document.getElementById('habitatCanvas');
 const ctx = canvas.getContext('2d');
@@ -501,6 +577,19 @@ function resizeCanvas() {
 }
 window.addEventListener('resize', resizeCanvas);
 
+function drawStarfield(w, h, count, maxYFactor, clock) {
+  for (let i = 0; i < count; i++) {
+    const seed = i * 97 + 13;
+    const sx = (Math.sin(seed) * 0.5 + 0.5) * w;
+    const sy = (Math.cos(seed * 1.7) * 0.5 + 0.5) * h * maxYFactor;
+    const tw = 0.30 + 0.70 * (0.5 + 0.5 * Math.sin(clock * (1.2 + (i % 5) * 0.35) + seed));
+    ctx.fillStyle = `rgba(255,255,255,${tw.toFixed(2)})`;
+    ctx.beginPath();
+    ctx.arc(sx, sy, (i % 7 === 0) ? 2.6 : 1.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
 function drawHabitat(nowSec) {
   const w = canvas.width;
   const h = canvas.height;
@@ -508,7 +597,7 @@ function drawHabitat(nowSec) {
   const isPausedFreeze = state.isTooLoud && state.tooLoudBehavior === 'pauseScene';
   const clock = isPausedFreeze ? state.loudSustained : nowSec;
 
-  // 1. Sky / Water / Cosmos Gradient
+  // 1. Sky / Water / Cosmos / Aurora Gradient
   const grad = ctx.createLinearGradient(0, 0, 0, h * 0.78);
   grad.addColorStop(0, b.skyTop);
   grad.addColorStop(1, b.skyBottom);
@@ -545,19 +634,57 @@ function drawHabitat(nowSec) {
       ctx.fill();
     }
   } else if (state.biome === 'deepSpace') {
-    for (let i = 0; i < 64; i++) {
-      const seed = i * 97 + 13;
-      const sx = (Math.sin(seed) * 0.5 + 0.5) * w;
-      const sy = (Math.cos(seed * 1.7) * 0.5 + 0.5) * h * 0.86;
-      const tw = 0.30 + 0.70 * (0.5 + 0.5 * Math.sin(clock * (1.2 + (i % 5) * 0.35) + seed));
-      ctx.fillStyle = `rgba(255,255,255,${tw.toFixed(2)})`;
+    drawStarfield(w, h, 64, 0.86, clock);
+  } else if (state.biome === 'prehistoric') {
+    ctx.fillStyle = 'rgba(255, 243, 196, 0.68)';
+    ctx.beginPath();
+    ctx.arc(w * 0.22, h * 0.24, Math.min(w, h) * 0.11, 0, Math.PI * 2);
+    ctx.fill();
+    // Distant Cretaceous volcano + gentle steam puffs
+    ctx.fillStyle = 'rgba(78, 84, 92, 0.85)';
+    ctx.beginPath();
+    ctx.moveTo(w * 0.60, h * 0.65);
+    ctx.lineTo(w * 0.74, h * 0.36);
+    ctx.lineTo(w * 0.79, h * 0.36);
+    ctx.lineTo(w * 0.93, h * 0.65);
+    ctx.closePath();
+    ctx.fill();
+    for (let p = 0; p < 3; p++) {
+      const drift = (clock * 0.12 + p * 0.33) % 1.0;
+      ctx.fillStyle = `rgba(255,255,255,${((1 - drift) * 0.38).toFixed(2)})`;
       ctx.beginPath();
-      ctx.arc(sx, sy, (i % 7 === 0) ? 2.6 : 1.5, 0, Math.PI * 2);
+      ctx.ellipse(w * 0.765 + drift * 28, h * 0.33 - drift * 55, 22 + drift * 12, 13 + drift * 6, 0, 0, Math.PI * 2);
       ctx.fill();
+    }
+  } else if (state.biome === 'mythicalRealm') {
+    drawStarfield(w, h, 34, 0.55, clock);
+    const mr = Math.min(w, h) * 0.12;
+    ctx.fillStyle = 'rgba(255, 230, 255, 0.18)';
+    ctx.beginPath();
+    ctx.arc(w * 0.78, h * 0.24, mr * 1.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255, 248, 232, 0.86)';
+    ctx.beginPath();
+    ctx.arc(w * 0.78, h * 0.24, mr, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (state.biome === 'christmasTheme') {
+    drawStarfield(w, h, 42, 0.58, clock);
+    // Dancing emerald-teal Aurora Borealis ribbons
+    for (let band = 0; band < 3; band++) {
+      const yOff = h * (0.14 + band * 0.08);
+      const wave = Math.sin(clock * 0.5 + band) * 22;
+      ctx.strokeStyle = band === 1 ? 'rgba(124, 245, 201, 0.22)' : 'rgba(92, 224, 216, 0.16)';
+      ctx.lineWidth = Math.max(18, h * 0.042);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(0, yOff);
+      ctx.quadraticCurveTo(w * 0.28, yOff - 28 + wave, w * 0.55, yOff + wave);
+      ctx.quadraticCurveTo(w * 0.80, yOff + 32 - wave, w, yOff - 10);
+      ctx.stroke();
     }
   }
 
-  // 2. Rolling Ground / Seabed / Horizon
+  // 2. Rolling Ground / Seabed / Snowdrift Contour
   ctx.fillStyle = b.ground;
   ctx.beginPath();
   ctx.moveTo(0, h * 0.64);
@@ -635,6 +762,109 @@ function drawHabitat(nowSec) {
     ctx.beginPath();
     ctx.ellipse(w * 0.68, h * 0.30, w * 0.16, h * 0.10, 0.2, 0, Math.PI * 2);
     ctx.fill();
+  } else if (state.biome === 'prehistoric') {
+    // Ancient lagoon + palm-like cycad tree
+    ctx.fillStyle = 'rgba(82, 153, 163, 0.74)';
+    ctx.beginPath();
+    ctx.ellipse(w * 0.66, h * 0.78, w * 0.20, h * 0.06, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    const cx = w * 0.14;
+    ctx.fillStyle = '#5C402B';
+    ctx.fillRect(cx - 7, h * 0.43, 14, h * 0.22);
+    ctx.fillStyle = 'rgba(46, 92, 54, 0.90)';
+    [-0.7, -0.35, 0, 0.35, 0.7].forEach(ang => {
+      const dx = Math.cos(ang - Math.PI / 2) * (w * 0.05);
+      const dy = Math.sin(ang - Math.PI / 2) * (h * 0.04);
+      ctx.beginPath();
+      ctx.ellipse(cx + dx, h * 0.43 + dy, w * 0.042, h * 0.016, ang * 0.5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  } else if (state.biome === 'mythicalRealm') {
+    // Glowing amethyst & crystal spires + mirror lagoon + fairy sparkles
+    [[0.13, 0.20, 'rgba(200, 140, 255, 0.66)'], [0.17, 0.14, 'rgba(124, 232, 255, 0.66)'], [0.85, 0.18, 'rgba(255, 166, 226, 0.66)']].forEach(([xf, shf, col]) => {
+      const bx = w * xf, by = h * 0.64, sh = h * shf;
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.moveTo(bx - w * 0.016, by);
+      ctx.lineTo(bx, by - sh);
+      ctx.lineTo(bx + w * 0.016, by);
+      ctx.closePath();
+      ctx.fill();
+    });
+    ctx.fillStyle = 'rgba(155, 232, 245, 0.48)';
+    ctx.beginPath();
+    ctx.ellipse(w * 0.51, h * 0.79, w * 0.17, h * 0.05, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    for (let s = 0; s < 14; s++) {
+      const sx = w * (0.08 + s * 0.065) + Math.sin(clock * 0.8 + s) * 11;
+      const sy = h * (0.34 + (s % 4) * 0.11) + Math.cos(clock + s) * 8;
+      const pulse = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(clock * 2.6 + s));
+      ctx.fillStyle = `rgba(255, 242, 173, ${(pulse * 0.88).toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(sx, sy, 3.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else if (state.biome === 'christmasTheme') {
+    // Decorated Evergreen Christmas Tree + glowing star + cozy cottage + gently falling snowflakes
+    const treeX = w * 0.16;
+    const treeBaseY = h * 0.66;
+    const unitH = h * 0.0014;
+    for (let tier = 0; tier < 3; tier++) {
+      const tw = (112 - tier * 24) * unitH * 520;
+      const topY = treeBaseY - (130 + tier * 38) * unitH * 460;
+      const botY = treeBaseY - (tier * 42) * unitH * 460;
+      ctx.fillStyle = '#1E5E3E';
+      ctx.beginPath();
+      ctx.moveTo(treeX - tw * 0.5, botY);
+      ctx.lineTo(treeX, topY);
+      ctx.lineTo(treeX + tw * 0.5, botY);
+      ctx.closePath();
+      ctx.fill();
+    }
+    const starY = treeBaseY - 212 * unitH * 460;
+    ctx.fillStyle = '#FFE066';
+    ctx.beginPath();
+    ctx.arc(treeX, starY, Math.max(7, h * 0.016), 0, Math.PI * 2);
+    ctx.fill();
+
+    const ornaments = [[-18, -42, '#FF4D4D'], [16, -54, '#FFD93D'], [-10, -96, '#5CD6FF'], [12, -112, '#FF5E7E'], [0, -150, '#FFE066']];
+    ornaments.forEach(([ox, oy, col], idx) => {
+      const twk = 0.55 + 0.45 * (0.5 + 0.5 * Math.sin(clock * 3.0 + idx));
+      ctx.save();
+      ctx.globalAlpha = twk;
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.arc(treeX + ox * unitH * 460, treeBaseY + oy * unitH * 460, Math.max(3.5, h * 0.007), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+
+    // Distant cozy wooden cottage with warm glowing window
+    const cabW = w * 0.07, cabH = h * 0.075;
+    const cabX = w * 0.80, cabY = h * 0.57;
+    ctx.fillStyle = '#6E4730';
+    ctx.fillRect(cabX, cabY, cabW, cabH);
+    ctx.fillStyle = '#F2F7FC';
+    ctx.beginPath();
+    ctx.moveTo(cabX - cabW * 0.14, cabY);
+    ctx.lineTo(cabX + cabW * 0.5, cabY - cabH * 0.6);
+    ctx.lineTo(cabX + cabW * 1.14, cabY);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#FFD97D';
+    ctx.fillRect(cabX + cabW * 0.22, cabY + cabH * 0.28, cabW * 0.25, cabH * 0.36);
+
+    // Gently falling snowflakes
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+    for (let fl = 0; fl < 28; fl++) {
+      const fx = ((w * (fl / 28)) + Math.sin(clock * 0.7 + fl) * 18 + w) % w;
+      const fy = ((clock * 0.055 + fl * 0.13) % 1.0) * h;
+      ctx.beginPath();
+      ctx.arc(fx, fy, 2.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
   }
 
   // 3. Depth-Sorted Shy Creatures
@@ -643,13 +873,17 @@ function drawHabitat(nowSec) {
     drawCreature(c, w, h, isPausedFreeze);
   }
 
-  // 4. Foreground Grass / Kelp / Fern Blades
+  // 4. Foreground Grass / Kelp / Fern / Pine Sprigs
   if (state.biome !== 'deepSpace') {
-    ctx.strokeStyle = state.biome === 'savanna'
-      ? 'rgba(168, 120, 40, 0.55)'
-      : state.biome === 'coralReef'
-        ? 'rgba(47, 143, 109, 0.55)'
-        : 'rgba(30, 54, 36, 0.62)';
+    const bladeColors = {
+      savanna: 'rgba(168, 120, 40, 0.55)',
+      coralReef: 'rgba(47, 143, 109, 0.55)',
+      woodlandForest: 'rgba(30, 54, 36, 0.62)',
+      prehistoric: 'rgba(46, 84, 41, 0.62)',
+      mythicalRealm: 'rgba(122, 217, 196, 0.45)',
+      christmasTheme: 'rgba(43, 107, 74, 0.50)'
+    };
+    ctx.strokeStyle = bladeColors[state.biome] || 'rgba(46, 84, 41, 0.55)';
     ctx.lineWidth = Math.max(3, w * 0.0045);
     ctx.lineCap = 'round';
     for (let i = 0; i < 18; i++) {
@@ -687,7 +921,8 @@ function drawCreature(c, w, h, isPausedFreeze) {
       py += Math.sin(phase * 0.85) * (u * 0.14);
       px += Math.cos(phase * 0.55) * (u * 0.10);
     } else if (sp.zone === 'sky') {
-      py += Math.sin(phase * 1.1) * (u * 0.12);
+      py += Math.sin(phase * 1.1) * (u * 0.13);
+      px += Math.cos(phase * 0.6) * (u * 0.08);
     } else {
       py += Math.abs(Math.sin(phase * 0.7)) * (u * 0.045);
     }
@@ -713,8 +948,9 @@ function drawCreature(c, w, h, isPausedFreeze) {
   const pop = 0.72 + 0.28 * eased;
   ctx.scale((c.facingRight ? 1 : -1) * pop, pop);
 
-  if ((state.biome === 'savanna' || state.biome === 'woodlandForest') && sp.zone !== 'sky') {
-    ctx.fillStyle = 'rgba(0,0,0,0.18)';
+  const groundedBiomes = new Set(['savanna', 'woodlandForest', 'prehistoric', 'mythicalRealm', 'christmasTheme']);
+  if (groundedBiomes.has(state.biome) && sp.zone !== 'sky') {
+    ctx.fillStyle = state.biome === 'christmasTheme' ? 'rgba(111, 143, 175, 0.28)' : 'rgba(0,0,0,0.18)';
     ctx.beginPath();
     ctx.ellipse(0, u * 0.42, u * 0.46, u * 0.09, 0, 0, Math.PI * 2);
     ctx.fill();
@@ -728,6 +964,16 @@ function oval(x, y, rx, ry, color) {
   ctx.fillStyle = color;
   ctx.beginPath();
   ctx.ellipse(x, y, Math.max(1, rx), Math.max(1, ry), 0, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function tri(x1, y1, x2, y2, x3, y3, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2, y2);
+  ctx.lineTo(x3, y3);
+  ctx.closePath();
   ctx.fill();
 }
 
@@ -755,14 +1001,8 @@ function drawArchetype(sp, u, phase) {
     case 'giraffe':
       legs(-0.22*u, 0.14*u, 0.08*u, 0.09*u, 0.34*u, p);
       oval(0, 0.05*u, 0.31*u, 0.17*u, p);
-      ctx.fillStyle = p;
-      ctx.beginPath();
-      ctx.moveTo(0.12*u, -0.02*u);
-      ctx.lineTo(0.31*u, -0.66*u);
-      ctx.lineTo(0.43*u, -0.62*u);
-      ctx.lineTo(0.26*u, 0.06*u);
-      ctx.closePath();
-      ctx.fill();
+      tri(0.12*u, -0.02*u, 0.31*u, -0.66*u, 0.43*u, -0.62*u, p);
+      tri(0.12*u, -0.02*u, 0.43*u, -0.62*u, 0.26*u, 0.06*u, p);
       oval(-0.10*u, 0.02*u, 0.06*u, 0.05*u, s);
       oval(0.08*u, 0.01*u, 0.05*u, 0.05*u, s);
       oval(0.26*u, -0.32*u, 0.045*u, 0.05*u, s);
@@ -832,9 +1072,14 @@ function drawArchetype(sp, u, phase) {
       break;
 
     case 'roundBird':
+    case 'cardinal':
       oval(0, 0, 0.20*u, 0.24*u, p);
       oval(0.03*u, 0.04*u, 0.13*u, 0.16*u, s);
       oval(0.02*u, -0.22*u, 0.15*u, 0.13*u, p);
+      if (arch === 'cardinal') {
+        tri(-0.08*u, -0.32*u, 0, -0.48*u, 0.09*u, -0.32*u, p);
+        tri(0.14*u, -0.26*u, 0.26*u, -0.22*u, 0.14*u, -0.18*u, a);
+      }
       eye(0.08*u, -0.23*u, 0.025*u);
       break;
 
@@ -842,13 +1087,7 @@ function drawArchetype(sp, u, phase) {
     case 'stripedFish':
     case 'whaleShark': {
       const swing = Math.sin(phase * 2.3) * 0.05 * u;
-      ctx.fillStyle = arch === 'fish' ? a : p;
-      ctx.beginPath();
-      ctx.moveTo(-0.30*u, 0);
-      ctx.lineTo(-0.54*u, -0.20*u + swing);
-      ctx.lineTo(-0.54*u, 0.20*u + swing);
-      ctx.closePath();
-      ctx.fill();
+      tri(-0.30*u, 0, -0.54*u, -0.20*u + swing, -0.54*u, 0.20*u + swing, arch === 'fish' ? a : p);
       oval(0.02*u, 0, 0.38*u, 0.20*u, p);
       if (arch === 'stripedFish') {
         ctx.fillStyle = s;
@@ -937,42 +1176,323 @@ function drawArchetype(sp, u, phase) {
       break;
 
     case 'foxLike':
-      oval(-0.40*u, -0.04*u, 0.17*u, 0.10*u, p);
-      oval(-0.52*u, -0.04*u, 0.06*u, 0.07*u, s);
-      legs(-0.20*u, 0.10*u, 0.10*u, 0.08*u, 0.24*u, a);
+    case 'kitsune':
+      if (arch === 'kitsune') {
+        [-0.16, -0.04, 0.09].forEach(yo => {
+          oval(-0.44*u, yo*u, 0.18*u, 0.07*u, p);
+          oval(-0.58*u, yo*u, 0.05*u, 0.05*u, a);
+        });
+      } else {
+        oval(-0.40*u, -0.04*u, 0.17*u, 0.10*u, p);
+        oval(-0.52*u, -0.04*u, 0.06*u, 0.07*u, s);
+      }
+      legs(-0.20*u, 0.10*u, 0.10*u, 0.08*u, 0.24*u, arch === 'kitsune' ? s : a);
       oval(-0.02*u, 0.02*u, 0.28*u, 0.16*u, p);
       oval(0.27*u, -0.15*u, 0.14*u, 0.12*u, p);
       oval(0.33*u, -0.11*u, 0.09*u, 0.06*u, s);
+      tri(0.19*u, -0.23*u, 0.25*u, -0.40*u, 0.31*u, -0.23*u, arch === 'kitsune' ? s : p);
       eye(0.32*u, -0.17*u, 0.025*u);
       break;
 
     case 'deer':
     case 'moose':
+    case 'reindeer':
+    case 'redNoseReindeer':
       legs(-0.25*u, 0.14*u, 0.08*u, 0.08*u, 0.32*u, p);
       oval(-0.02*u, 0.01*u, 0.34*u, 0.17*u, p);
       oval(0.30*u, -0.22*u, 0.14*u, 0.12*u, p);
-      if (arch === 'moose') oval(0.22*u, -0.42*u, 0.14*u, 0.10*u, s);
-      else [-0.14, 0.0, 0.10].forEach(dx => oval(dx*u, -0.02*u, 0.028*u, 0.028*u, s));
+      if (arch === 'moose') {
+        oval(0.22*u, -0.42*u, 0.14*u, 0.10*u, s);
+      } else if (arch === 'deer') {
+        [-0.14, 0.0, 0.10].forEach(dx => oval(dx*u, -0.02*u, 0.028*u, 0.028*u, s));
+      } else {
+        ctx.strokeStyle = s;
+        ctx.lineWidth = 0.04*u;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(0.25*u, -0.32*u);
+        ctx.lineTo(0.17*u, -0.56*u);
+        ctx.moveTo(0.21*u, -0.44*u);
+        ctx.lineTo(0.30*u, -0.51*u);
+        ctx.stroke();
+        ctx.fillStyle = a;
+        ctx.fillRect(0.15*u, -0.14*u, 0.12*u, 0.055*u);
+        if (arch === 'redNoseReindeer') {
+          oval(0.45*u, -0.21*u, 0.08*u, 0.08*u, 'rgba(255,59,59,0.35)');
+          oval(0.45*u, -0.21*u, 0.045*u, 0.045*u, a);
+        }
+      }
       eye(0.35*u, -0.24*u, 0.025*u);
       break;
 
     case 'rabbit':
+    case 'jackalope':
       oval(0.20*u, -0.38*u, 0.04*u, 0.14*u, p);
       oval(0.27*u, -0.36*u, 0.04*u, 0.13*u, a);
       oval(-0.34*u, 0.04*u, 0.07*u, 0.07*u, s);
+      if (arch === 'jackalope') {
+        ctx.strokeStyle = a;
+        ctx.lineWidth = 0.035*u;
+        ctx.beginPath();
+        ctx.moveTo(0.26*u, -0.26*u);
+        ctx.lineTo(0.35*u, -0.52*u);
+        ctx.stroke();
+      }
       oval(-0.02*u, 0.04*u, 0.30*u, 0.20*u, p);
       oval(0.25*u, -0.12*u, 0.14*u, 0.13*u, p);
       eye(0.30*u, -0.14*u, 0.026*u);
       break;
 
-    case 'moth': {
+    case 'bear':
+    case 'polarBear':
+      legs(-0.24*u, 0.10*u, 0.12*u, 0.12*u, 0.24*u, p);
+      oval(-0.02*u, 0.02*u, 0.34*u, 0.21*u, p);
+      oval(0.26*u, -0.13*u, 0.15*u, 0.14*u, p);
+      oval(0.22*u, -0.26*u, 0.05*u, 0.05*u, p);
+      if (arch === 'polarBear') {
+        ctx.fillStyle = s;
+        ctx.fillRect(0.12*u, -0.06*u, 0.16*u, 0.08*u);
+        ctx.fillStyle = a;
+        ctx.fillRect(0.15*u, 0.01*u, 0.07*u, 0.16*u);
+      } else {
+        oval(0.35*u, -0.11*u, 0.07*u, 0.06*u, s);
+      }
+      eye(0.31*u, -0.15*u, 0.025*u);
+      break;
+
+    case 'moth':
+    case 'moonSprite': {
       const fl = Math.sin(phase * 3.0) * 0.05 * u;
-      oval(-0.10*u, fl, 0.17*u, 0.22*u, p);
+      if (arch === 'moonSprite') oval(0, 0, 0.34*u, 0.34*u, 'rgba(255,234,166,0.28)');
+      oval(-0.10*u, fl, 0.17*u, 0.22*u, arch === 'moonSprite' ? s : p);
       oval(0.12*u, -fl, 0.17*u, 0.22*u, s);
-      oval(0.01*u, 0, 0.05*u, 0.17*u, a);
+      oval(0.01*u, 0, 0.055*u, 0.17*u, arch === 'moonSprite' ? p : a);
       break;
     }
 
+    // --- PREHISTORIC DINOSAURS ---
+    case 'brachiosaurus':
+      legs(-0.26*u, 0.12*u, 0.08*u, 0.13*u, 0.32*u, p);
+      tri(-0.32*u, -0.04*u, -0.66*u, 0.16*u, -0.28*u, 0.14*u, p);
+      oval(-0.03*u, 0.02*u, 0.33*u, 0.20*u, p);
+      ctx.strokeStyle = p;
+      ctx.lineWidth = 0.13*u;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(0.18*u, -0.04*u);
+      ctx.quadraticCurveTo(0.28*u, -0.38*u, 0.34*u, -0.68*u);
+      ctx.stroke();
+      oval(0.40*u, -0.70*u, 0.12*u, 0.08*u, p);
+      oval(0.38*u, -0.77*u, 0.055*u, 0.045*u, s);
+      eye(0.45*u, -0.70*u, 0.025*u);
+      break;
+
+    case 'triceratops':
+      legs(-0.28*u, 0.10*u, 0.10*u, 0.12*u, 0.28*u, p);
+      tri(-0.34*u, -0.04*u, -0.58*u, 0.12*u, -0.30*u, 0.14*u, p);
+      oval(-0.03*u, 0.01*u, 0.35*u, 0.21*u, p);
+      oval(0.20*u, -0.16*u, 0.13*u, 0.19*u, s);
+      oval(0.33*u, -0.11*u, 0.16*u, 0.13*u, p);
+      tri(0.35*u, -0.20*u, 0.56*u, -0.33*u, 0.39*u, -0.13*u, a);
+      tri(0.44*u, -0.13*u, 0.55*u, -0.19*u, 0.47*u, -0.07*u, a);
+      eye(0.36*u, -0.13*u, 0.025*u);
+      break;
+
+    case 'stegosaurus':
+    case 'ankylosaurus':
+    case 'spinosaurus':
+      legs(-0.26*u, 0.10*u, 0.10*u, 0.11*u, 0.26*u, p);
+      if (arch === 'spinosaurus') {
+        oval(-0.03*u, -0.22*u, 0.25*u, 0.19*u, s);
+      } else {
+        [-0.22, -0.08, 0.05, 0.17].forEach(dx => {
+          tri((dx - 0.06)*u, -0.15*u, dx*u, -0.36*u, (dx + 0.06)*u, -0.15*u, s);
+        });
+      }
+      oval(-0.03*u, 0.0, 0.35*u, 0.19*u, p);
+      tri(-0.34*u, -0.05*u, -0.64*u, 0.04*u, -0.32*u, 0.10*u, p);
+      if (arch === 'ankylosaurus') oval(-0.64*u, 0.04*u, 0.07*u, 0.06*u, s);
+      oval(0.36*u, -0.08*u, 0.13*u, 0.10*u, p);
+      eye(0.41*u, -0.10*u, 0.024*u);
+      break;
+
+    case 'trex':
+    case 'bipedDino':
+    case 'parasaur':
+      legs(-0.10*u, 0.06*u, 0.10*u, 0.10*u, 0.30*u, p);
+      tri(-0.22*u, -0.10*u, -0.66*u, 0.06*u, -0.18*u, 0.12*u, p);
+      oval(0, -0.03*u, 0.26*u, 0.19*u, p);
+      oval(0.03*u, 0.02*u, 0.17*u, 0.10*u, s);
+      oval(0.28*u, -0.27*u, arch === 'trex' ? 0.18*u : 0.14*u, arch === 'trex' ? 0.13*u : 0.10*u, p);
+      if (arch === 'parasaur') {
+        ctx.strokeStyle = s;
+        ctx.lineWidth = 0.065*u;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(0.22*u, -0.33*u);
+        ctx.lineTo(-0.04*u, -0.50*u);
+        ctx.stroke();
+      }
+      ctx.fillStyle = p;
+      ctx.fillRect(0.18*u, -0.10*u, 0.11*u, 0.045*u);
+      eye(0.33*u, -0.30*u, 0.026*u);
+      break;
+
+    case 'pterosaur': {
+      const flap = Math.sin(phase * 1.8) * 0.10 * u;
+      tri(0.05*u, 0, -0.36*u, -0.44*u + flap, -0.24*u, 0.08*u, p);
+      tri(0.05*u, 0, -0.22*u, 0.38*u - flap, 0.22*u, 0.06*u, s);
+      oval(0.01*u, 0, 0.19*u, 0.10*u, p);
+      tri(0.16*u, -0.13*u, -0.05*u, -0.25*u, 0.24*u, -0.04*u, s);
+      tri(0.18*u, -0.13*u, 0.56*u, -0.05*u, 0.18*u, 0.01*u, a);
+      eye(0.24*u, -0.07*u, 0.024*u);
+      break;
+    }
+
+    case 'plesiosaur':
+    case 'hippocamp':
+      oval(-0.05*u, 0.05*u, 0.29*u, 0.15*u, p);
+      oval(-0.12*u, 0.16*u, 0.10*u, 0.06*u, s);
+      oval(0.12*u, 0.16*u, 0.11*u, 0.06*u, s);
+      ctx.strokeStyle = p;
+      ctx.lineWidth = 0.10*u;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(0.16*u, -0.01*u);
+      ctx.quadraticCurveTo(0.30*u, -0.20*u, 0.32*u, -0.42*u);
+      ctx.stroke();
+      oval(0.36*u, -0.44*u, 0.12*u, 0.08*u, p);
+      if (arch === 'hippocamp') {
+        ctx.strokeStyle = a;
+        ctx.lineWidth = 0.08*u;
+        ctx.beginPath();
+        ctx.moveTo(-0.32*u, 0.03*u);
+        ctx.quadraticCurveTo(-0.56*u, 0.15*u, -0.52*u, -0.16*u);
+        ctx.stroke();
+      }
+      eye(0.40*u, -0.45*u, 0.024*u);
+      break;
+
+    // --- MYTHICAL REALM ---
+    case 'unicorn':
+    case 'pegasus':
+      oval(-0.41*u, -0.05*u, 0.13*u, 0.09*u, s);
+      legs(-0.25*u, 0.14*u, 0.10*u, 0.085*u, 0.30*u, p);
+      if (arch === 'pegasus') {
+        const flap = Math.sin(phase * 1.9) * 0.08 * u;
+        oval(-0.03*u, -0.28*u + flap, 0.19*u, 0.18*u, s);
+      }
+      oval(-0.03*u, 0.01*u, 0.33*u, 0.17*u, p);
+      oval(0.24*u, -0.22*u, 0.10*u, 0.16*u, p);
+      oval(0.16*u, -0.24*u, 0.05*u, 0.13*u, s);
+      oval(0.35*u, -0.35*u, 0.13*u, 0.09*u, p);
+      if (arch === 'unicorn') {
+        tri(0.35*u, -0.41*u, 0.52*u, -0.63*u, 0.43*u, -0.37*u, a);
+      }
+      eye(0.39*u, -0.36*u, 0.025*u);
+      break;
+
+    case 'dragon':
+    case 'griffin': {
+      const flap = Math.sin(phase * 1.7) * 0.07 * u;
+      tri(-0.06*u, -0.10*u, -0.30*u, -0.52*u + flap, 0.16*u, -0.24*u, s);
+      legs(-0.26*u, 0.12*u, 0.10*u, 0.11*u, 0.28*u, p);
+      tri(-0.32*u, -0.04*u, -0.64*u, 0.08*u, -0.28*u, 0.12*u, p);
+      oval(-0.02*u, 0.01*u, 0.34*u, 0.19*u, p);
+      oval(0.32*u, -0.22*u, 0.14*u, 0.12*u, arch === 'griffin' ? s : p);
+      if (arch === 'dragon') {
+        tri(0.22*u, -0.31*u, 0.12*u, -0.49*u, 0.30*u, -0.31*u, a);
+        oval(0.53*u, -0.21*u, 0.036*u, 0.036*u, a);
+      } else {
+        tri(0.42*u, -0.27*u, 0.54*u, -0.20*u, 0.42*u, -0.16*u, a);
+      }
+      eye(0.36*u, -0.24*u, 0.026*u);
+      break;
+    }
+
+    case 'phoenix': {
+      const flap = Math.sin(phase * 2.1) * 0.09 * u;
+      [-0.06, 0.03, 0.12].forEach(dy => oval(-0.42*u, dy*u, 0.19*u, 0.045*u, s));
+      oval(-0.01*u, -0.26*u + flap, 0.21*u, 0.18*u, p);
+      oval(0.01*u, 0, 0.25*u, 0.16*u, p);
+      oval(0.26*u, -0.17*u, 0.12*u, 0.11*u, s);
+      tri(0.35*u, -0.21*u, 0.47*u, -0.16*u, 0.35*u, -0.12*u, a);
+      eye(0.30*u, -0.19*u, 0.024*u);
+      break;
+    }
+
+    // --- CHRISTMAS VILLAGE ---
+    case 'snowman':
+      oval(0, 0.20*u, 0.26*u, 0.20*u, p);
+      oval(0, -0.11*u, 0.20*u, 0.17*u, p);
+      oval(0, -0.38*u, 0.15*u, 0.14*u, p);
+      ctx.fillStyle = '#22262E';
+      ctx.fillRect(-0.18*u, -0.55*u, 0.36*u, 0.05*u);
+      ctx.fillRect(-0.12*u, -0.73*u, 0.24*u, 0.19*u);
+      ctx.fillStyle = s;
+      ctx.fillRect(-0.16*u, -0.28*u, 0.32*u, 0.075*u);
+      ctx.fillRect(0.04*u, -0.23*u, 0.075*u, 0.18*u);
+      tri(0.08*u, -0.41*u, 0.27*u, -0.37*u, 0.08*u, -0.33*u, a);
+      eye(0.05*u, -0.42*u, 0.024*u);
+      break;
+
+    case 'gingerbread':
+      legs(-0.16*u, 0.04*u, 0.10*u, 0.12*u, 0.26*u, p);
+      ctx.fillStyle = p;
+      ctx.fillRect(-0.34*u, -0.16*u, 0.68*u, 0.12*u);
+      oval(0, -0.03*u, 0.18*u, 0.19*u, p);
+      oval(0, -0.35*u, 0.17*u, 0.15*u, p);
+      oval(0, -0.08*u, 0.04*u, 0.04*u, a);
+      oval(0, 0.04*u, 0.04*u, 0.04*u, s);
+      eye(-0.05*u, -0.37*u, 0.024*u, s);
+      eye(0.06*u, -0.37*u, 0.024*u, s);
+      break;
+
+    case 'penguin':
+      oval(0, 0.04*u, 0.22*u, 0.30*u, p);
+      oval(0.02*u, 0.06*u, 0.15*u, 0.22*u, s);
+      ctx.fillStyle = a;
+      ctx.fillRect(-0.18*u, -0.21*u, 0.36*u, 0.075*u);
+      tri(0.15*u, -0.31*u, 0.28*u, -0.27*u, 0.15*u, -0.23*u, '#F59E28');
+      eye(0.09*u, -0.31*u, 0.024*u, '#FFFFFF');
+      break;
+
+    case 'elf':
+    case 'nutcracker':
+      legs(-0.14*u, 0.04*u, 0.12*u, 0.10*u, 0.26*u, arch === 'nutcracker' ? s : a);
+      ctx.fillStyle = p;
+      ctx.fillRect(-0.18*u, -0.22*u, 0.36*u, 0.38*u);
+      oval(0, -0.33*u, 0.15*u, 0.13*u, arch === 'elf' ? s : '#F5D5B8');
+      if (arch === 'elf') {
+        tri(-0.17*u, -0.43*u, -0.04*u, -0.74*u, 0.16*u, -0.43*u, p);
+        oval(-0.04*u, -0.76*u, 0.045*u, 0.045*u, '#F5C842');
+      } else {
+        ctx.fillStyle = s;
+        ctx.fillRect(-0.16*u, -0.73*u, 0.32*u, 0.29*u);
+        oval(0, -0.09*u, 0.036*u, 0.036*u, a);
+        oval(0, 0.03*u, 0.036*u, 0.036*u, a);
+      }
+      eye(0.06*u, -0.34*u, 0.023*u);
+      break;
+
+    case 'sleigh':
+      ctx.strokeStyle = s;
+      ctx.lineWidth = 0.05*u;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-0.46*u, 0.18*u);
+      ctx.lineTo(0.34*u, 0.18*u);
+      ctx.quadraticCurveTo(0.48*u, 0.18*u, 0.50*u, -0.04*u);
+      ctx.stroke();
+      oval(-0.21*u, -0.12*u, 0.17*u, 0.16*u, a);
+      ctx.fillStyle = p;
+      ctx.fillRect(-0.42*u, -0.12*u, 0.76*u, 0.24*u);
+      oval(0.28*u, -0.09*u, 0.12*u, 0.13*u, p);
+      ctx.fillStyle = s;
+      ctx.fillRect(-0.38*u, -0.04*u, 0.66*u, 0.045*u);
+      break;
+
+    // --- DEEP SPACE ---
     case 'ringedPlanet':
       oval(0, 0, 0.26*u, 0.26*u, p);
       ctx.strokeStyle = a;
@@ -989,13 +1509,7 @@ function drawArchetype(sp, u, phase) {
       break;
 
     case 'comet':
-      ctx.fillStyle = s + '88';
-      ctx.beginPath();
-      ctx.moveTo(0.18*u, -0.06*u);
-      ctx.lineTo(-0.56*u, 0.16*u);
-      ctx.lineTo(0.18*u, 0.08*u);
-      ctx.closePath();
-      ctx.fill();
+      tri(0.18*u, -0.06*u, -0.56*u, 0.16*u, 0.18*u, 0.08*u, s + '88');
       oval(0.20*u, 0, 0.14*u, 0.14*u, p);
       oval(0.20*u, 0, 0.08*u, 0.08*u, a);
       break;
@@ -1057,6 +1571,29 @@ function drawWeatherHaze(style, intensity, w, h, clock) {
     for (let b = 0; b < 14; b++) {
       const y = ((b / 14 + clock * 0.09) % 1.0) * h;
       ctx.fillRect(0, y, w, 4);
+    }
+  } else if (style === 'prehistoricMist') {
+    ctx.fillStyle = `rgba(184, 196, 180, ${(0.56 * intensity).toFixed(2)})`;
+    ctx.fillRect(0, 0, w, h);
+    drawClouds(w, h, `rgba(230, 237, 226, ${(0.46 * intensity).toFixed(2)})`, clock, 24);
+  } else if (style === 'enchantedShimmerFog') {
+    ctx.fillStyle = `rgba(115, 82, 158, ${(0.54 * intensity).toFixed(2)})`;
+    ctx.fillRect(0, 0, w, h);
+    drawClouds(w, h, `rgba(224, 194, 255, ${(0.42 * intensity).toFixed(2)})`, clock, 22);
+  } else if (style === 'christmasBlizzard') {
+    ctx.fillStyle = `rgba(220, 234, 247, ${(0.60 * intensity).toFixed(2)})`;
+    ctx.fillRect(0, 0, w, h);
+    drawClouds(w, h, `rgba(255, 255, 255, ${(0.52 * intensity).toFixed(2)})`, clock, 54);
+    ctx.strokeStyle = `rgba(255, 255, 255, ${(0.68 * intensity).toFixed(2)})`;
+    ctx.lineWidth = 2.6;
+    ctx.lineCap = 'round';
+    for (let s = 0; s < 26; s++) {
+      const sx = (clock * 230 + s * 73) % w;
+      const sy = h * (s / 26);
+      ctx.beginPath();
+      ctx.moveTo(sx, sy);
+      ctx.lineTo(sx + 28, sy + 9);
+      ctx.stroke();
     }
   }
 }
@@ -1172,7 +1709,7 @@ function syncDemoControls() {
 }
 
 function updateCollectionBadges() {
-  document.getElementById('spottedCountLabel').textContent = `${state.spotted.size}/48`;
+  document.getElementById('spottedCountLabel').textContent = `${state.spotted.size}/${SPECIES.length}`;
   renderBiomeTabs();
   if (!document.getElementById('collectionModal').classList.contains('hidden')) {
     renderCollectionModal();
@@ -1256,7 +1793,6 @@ function updateCalibrationModalUI() {
 }
 
 function updateLiveHUD() {
-  // Bottom session HUD
   const resting = state.herds[state.biome].filter(c => !c.isFleeing).length;
   document.getElementById('visitorCountText').textContent = `${resting} ${resting === 1 ? 'friend' : 'friends'} visiting`;
 
@@ -1264,7 +1800,6 @@ function updateLiveHUD() {
   const prog = Math.min(1, Math.max(0, state.quietProgress / Math.max(1, target)));
   document.getElementById('spawnRingArc').setAttribute('stroke-dashoffset', (56.55 * (1 - prog)).toFixed(2));
 
-  // Toast overlay
   const toastEl = document.getElementById('sceneToast');
   if (state.isListening && state.isTooLoud) {
     toastEl.textContent = BIOMES[state.biome].tooLoudMsg;
@@ -1276,7 +1811,6 @@ function updateLiveHUD() {
     toastEl.classList.add('hidden');
   }
 
-  // Parent settings live meter (only computed cleanly for Settings modal)
   const pct = Math.round(state.smoothedLevel * 100);
   const goalPct = Math.round(state.threshold * 100);
   const fill = document.getElementById('parentMeterFill');
@@ -1325,7 +1859,7 @@ function endSession() {
 // ============================================================================
 document.getElementById('btnStartMic').onclick = () => beginSession(false);
 document.getElementById('btnStartDemo').onclick = () => {
-  state.spawnInterval = 9.0; // Convenient lively preview pace in Demo Mode
+  state.spawnInterval = 9.0;
   document.getElementById('paceSelect').value = '9';
   beginSession(true);
 };
@@ -1334,7 +1868,6 @@ document.getElementById('btnEndSession').onclick = e => {
   endSession();
 };
 
-// Tap empty canvas while running to toggle immersive full-screen frame
 document.getElementById('habitatCanvas').addEventListener('click', () => {
   if (!state.isListening) return;
   state.chromeHidden = !state.chromeHidden;
@@ -1368,7 +1901,6 @@ document.getElementById('btnInviteNow').onclick = e => {
   if (state.isListening) spawnVisitor();
 };
 
-// Modals
 function openModal(id) {
   document.getElementById(id).classList.remove('hidden');
 }
@@ -1434,7 +1966,6 @@ document.getElementById('btnResetScene').onclick = () => {
   closeModal('settingsModal');
 };
 
-// Calibration Modal Events
 document.getElementById('btnOpenCalibration').onclick = () => {
   closeModal('settingsModal');
   state.calPhase = state.calibration.isCalibrated ? 'done' : 'idle';
@@ -1469,7 +2000,6 @@ document.getElementById('btnResetCalibration').onclick = () => {
   renderPresetsAndSettings();
 };
 
-// Register Offline PWA Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {});

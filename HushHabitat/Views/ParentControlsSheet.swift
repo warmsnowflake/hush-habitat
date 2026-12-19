@@ -117,7 +117,7 @@ struct ParentControlsSheet: View {
                 } header: {
                     Text("Animal Arrival Pace")
                 } footer: {
-                    Text("The first shy friend always comes out after 11–17 quiet seconds.")
+                    Text("The first shy friend always comes out after 7–11 quiet seconds.")
                 }
 
                 // 4. Room Calibration & Simulator Testing

@@ -46,26 +46,26 @@ struct NoiseFilterStateMachine: Equatable {
     // Quiet Progress & Spawning
     private(set) var hasSpawnedFirstCreature: Bool = false
     private(set) var quietProgressSeconds: Double = 0.0
-    private(set) var nextFirstSpawnTargetSeconds: Double = 14.0
+    private(set) var nextFirstSpawnTargetSeconds: Double = 9.0
 
     // Runaway Cadence While Too Loud
     private(set) var loudSustainedSeconds: Double = 0.0
     private(set) var runawayWaveIndex: Int = 0
 
-    init(firstSpawnDelaySeconds: Double = 14.0) {
-        self.nextFirstSpawnTargetSeconds = max(5.0, firstSpawnDelaySeconds)
+    init(firstSpawnDelaySeconds: Double = 9.0) {
+        self.nextFirstSpawnTargetSeconds = max(3.0, firstSpawnDelaySeconds)
     }
 
     /// Fraction [0.0 ... 1.0] toward the next shy creature arrival.
     func nextVisitorProgress(spawnIntervalSeconds: Double) -> Double {
-        let target = hasSpawnedFirstCreature ? max(5.0, spawnIntervalSeconds) : nextFirstSpawnTargetSeconds
+        let target = hasSpawnedFirstCreature ? max(3.0, spawnIntervalSeconds) : nextFirstSpawnTargetSeconds
         return min(1.0, max(0.0, quietProgressSeconds / target))
     }
 
-    mutating func resetForBiomeSwitch(existingCreatureCount: Int, firstSpawnDelaySeconds: Double = 14.0) {
+    mutating func resetForBiomeSwitch(existingCreatureCount: Int, firstSpawnDelaySeconds: Double = 9.0) {
         quietProgressSeconds = 0.0
         hasSpawnedFirstCreature = existingCreatureCount > 0
-        nextFirstSpawnTargetSeconds = max(5.0, firstSpawnDelaySeconds)
+        nextFirstSpawnTargetSeconds = max(3.0, firstSpawnDelaySeconds)
         loudSustainedSeconds = 0.0
         runawayWaveIndex = 0
     }
@@ -134,7 +134,7 @@ struct NoiseFilterStateMachine: Equatable {
             if activeRestingCreatureCount < maxCreaturesInScene {
                 quietProgressSeconds += dt
                 let target = hasSpawnedFirstCreature
-                    ? max(5.0, spawnIntervalSeconds)
+                    ? max(3.0, spawnIntervalSeconds)
                     : nextFirstSpawnTargetSeconds
 
                 if quietProgressSeconds >= target {

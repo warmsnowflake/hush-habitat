@@ -71,7 +71,7 @@ enum TooLoudBehavior: String, Codable, CaseIterable, Identifiable {
     }
 }
 
-// MARK: - Visitor Arrival Pace (After First 12–18s Visitor)
+// MARK: - Visitor Arrival Pace (After First 7–11s Visitor)
 
 enum SpawnPace: String, Codable, CaseIterable, Identifiable {
     case quickDemo = "quickDemo"
@@ -83,10 +83,10 @@ enum SpawnPace: String, Codable, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .quickDemo: return "Preview (10s)"
-        case .lively: return "Lively (1 min)"
-        case .cozy: return "Cozy (2.5 min)"
-        case .classic: return "Classic (5 min)"
+        case .quickDemo: return "Preview (6s)"
+        case .lively: return "Lively (40s)"
+        case .cozy: return "Cozy (1m 40s)"
+        case .classic: return "Classic (3m 20s)"
         }
     }
 
@@ -95,16 +95,16 @@ enum SpawnPace: String, Codable, CaseIterable, Identifiable {
         case .quickDemo: return "Quick preview pace to test animal arrivals"
         case .lively: return "Great for 10–15 min bedtime stories or toddlers"
         case .cozy: return "Ideal for 20–30 min homework & quiet play"
-        case .classic: return "Original Shy Safari 5-minute steady pace"
+        case .classic: return "Steady multi-minute quiet safari pace"
         }
     }
 
     var intervalSeconds: Double {
         switch self {
-        case .quickDemo: return 10.0
-        case .lively: return 60.0
-        case .cozy: return 150.0
-        case .classic: return 300.0
+        case .quickDemo: return 6.0
+        case .lively: return 40.0
+        case .cozy: return 100.0
+        case .classic: return 200.0
         }
     }
 }

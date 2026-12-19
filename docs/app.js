@@ -308,7 +308,7 @@ const state = {
   preset: 'homework',
   threshold: 0.40,
   tooLoudBehavior: 'runAway',
-  spawnInterval: 60.0,
+  spawnInterval: 40.0,
   calibration: { silenceDB: -54.0, talkingDB: -18.0, isCalibrated: false },
 
   isListening: false,
@@ -322,7 +322,7 @@ const state = {
   overageAcc: 0.0,
   isTooLoud: false,
   hasSpawnedFirst: false,
-  firstSpawnTarget: 12.0,
+  firstSpawnTarget: 8.0,
   quietProgress: 0.0,
   loudSustained: 0.0,
   runawayWave: 0,
@@ -339,6 +339,9 @@ const state = {
   calTalkSamples: []
 };
 
+const LEGACY_PACE_MIGRATION = { 60: 40, 150: 100, 300: 200, 9: 6, 10: 6 };
+const VALID_PACE_SECONDS = new Set([40, 100, 200, 6]);
+
 function loadPersisted() {
   try {
     const rawSet = localStorage.getItem(STORAGE_SETTINGS_KEY);
@@ -348,7 +351,10 @@ function loadPersisted() {
       if (parsed.preset) state.preset = parsed.preset;
       if (typeof parsed.threshold === 'number') state.threshold = parsed.threshold;
       if (parsed.tooLoudBehavior) state.tooLoudBehavior = parsed.tooLoudBehavior;
-      if (typeof parsed.spawnInterval === 'number') state.spawnInterval = parsed.spawnInterval;
+      if (typeof parsed.spawnInterval === 'number') {
+        const migrated = LEGACY_PACE_MIGRATION[parsed.spawnInterval] ?? parsed.spawnInterval;
+        state.spawnInterval = VALID_PACE_SECONDS.has(migrated) ? migrated : 40.0;
+      }
       if (parsed.calibration) state.calibration = parsed.calibration;
     }
     const rawSpotted = localStorage.getItem(STORAGE_SPOTTED_KEY);
@@ -495,7 +501,7 @@ function resetSpawnTimerForBiome() {
   const resting = state.herds[state.biome].filter(c => !c.isFleeing).length;
   state.hasSpawnedFirst = resting > 0;
   state.quietProgress = 0.0;
-  state.firstSpawnTarget = state.useDemoMode ? 6.5 : (10.5 + Math.random() * 4.5);
+  state.firstSpawnTarget = state.useDemoMode ? 4.3 : (7.0 + Math.random() * 3.0);
 }
 
 function resetQuietGame(announceToast = false) {
@@ -978,7 +984,7 @@ function drawHabitat(nowSec) {
 
 function drawCreature(c, w, h, isPausedFreeze) {
   const sp = c.species;
-  const entrance = Math.min(1.0, Math.max(0.0, (state.elapsed - c.spawnedAt) / 1.3));
+  const entrance = Math.min(1.0, Math.max(0.0, (state.elapsed - c.spawnedAt) / 0.85));
   const eased = 1.0 - Math.pow(1.0 - entrance, 3);
   const flee = c.isFleeing ? Math.min(1.0, Math.max(0.0, (state.elapsed - c.fleeStart) / 2.2)) : 0.0;
 
@@ -1961,8 +1967,8 @@ function endSession() {
 // ============================================================================
 document.getElementById('btnStartMic').onclick = () => beginSession(false);
 document.getElementById('btnStartDemo').onclick = () => {
-  state.spawnInterval = 9.0;
-  document.getElementById('paceSelect').value = '9';
+  state.spawnInterval = 6.0;
+  document.getElementById('paceSelect').value = '6';
   beginSession(true);
 };
 document.getElementById('btnResetGame').onclick = e => {

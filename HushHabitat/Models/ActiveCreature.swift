@@ -44,7 +44,7 @@ struct ActiveCreature: Identifiable, Equatable {
 
     /// Entrance opacity/scale progress in [0.0 ... 1.0].
     func entranceProgress(at now: Double) -> Double {
-        min(1.0, max(0.0, (now - spawnedAt) / 1.4))
+        min(1.0, max(0.0, (now - spawnedAt) / 0.9))
     }
 
     /// Flee progress in [0.0 ... 1.0] (`0` = not fleeing, `1` = exited screen / faded into static).

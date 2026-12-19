@@ -33,7 +33,7 @@ final class HabitatViewModel {
 
     // Per-Biome Active Herds (switching biomes preserves visitors in each habitat during a session)
     private var creaturesByBiome: [BiomeType: [ActiveCreature]] = [:]
-    private(set) var filterMachine = NoiseFilterStateMachine(firstSpawnDelaySeconds: 14.0)
+    private(set) var filterMachine = NoiseFilterStateMachine(firstSpawnDelaySeconds: 9.0)
 
     // Recently arrived highlight toast (subtle, calm fade)
     private(set) var latestArrivalSpecies: CreatureSpecies? = nil
@@ -91,7 +91,7 @@ final class HabitatViewModel {
             let restingCount = activeCreatures.filter { !$0.isFleeing }.count
             filterMachine.resetForBiomeSwitch(
                 existingCreatureCount: restingCount,
-                firstSpawnDelaySeconds: Double.random(in: 11.0...17.0)
+                firstSpawnDelaySeconds: Double.random(in: 7.0...11.0)
             )
             latestArrivalSpecies = nil
         }
@@ -178,7 +178,7 @@ final class HabitatViewModel {
     func resetQuietGame() {
         creaturesByBiome.removeAll()
         filterMachine = NoiseFilterStateMachine(
-            firstSpawnDelaySeconds: Double.random(in: 11.0...17.0)
+            firstSpawnDelaySeconds: Double.random(in: 7.0...11.0)
         )
         latestArrivalSpecies = nil
     }
@@ -187,7 +187,7 @@ final class HabitatViewModel {
         creaturesByBiome[settings.selectedBiome] = []
         filterMachine.resetForBiomeSwitch(
             existingCreatureCount: 0,
-            firstSpawnDelaySeconds: Double.random(in: 11.0...17.0)
+            firstSpawnDelaySeconds: Double.random(in: 7.0...11.0)
         )
         latestArrivalSpecies = nil
     }

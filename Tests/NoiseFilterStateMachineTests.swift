@@ -139,18 +139,18 @@ final class NoiseFilterStateMachineTests: XCTestCase {
     }
 
     func testFirstVisitorArrivesQuicklyThenFollowsPaceInterval() {
-        var engine = NoiseFilterStateMachine(firstSpawnDelaySeconds: 12.0)
+        var engine = NoiseFilterStateMachine(firstSpawnDelaySeconds: 8.0)
         let threshold = 0.40
         var spawnTimes: [Double] = []
 
-        // Simulate 80 seconds of calm homework time with 60s recurring spawn pace
-        for _ in 0..<800 {
+        // Simulate 55 seconds of calm homework time with 40s recurring Lively spawn pace
+        for _ in 0..<550 {
             let res = engine.tick(
                 dt: 0.1,
                 rawNormalizedLevel: 0.16,
                 threshold: threshold,
                 behavior: .runAway,
-                spawnIntervalSeconds: 60.0,
+                spawnIntervalSeconds: 40.0,
                 activeRestingCreatureCount: spawnTimes.count
             )
             if res.shouldSpawnCreature {
@@ -159,7 +159,7 @@ final class NoiseFilterStateMachineTests: XCTestCase {
         }
 
         XCTAssertEqual(spawnTimes.count, 2)
-        XCTAssertEqual(spawnTimes[0], 12.0, accuracy: 0.25)
-        XCTAssertEqual(spawnTimes[1], 72.0, accuracy: 0.35)
+        XCTAssertEqual(spawnTimes[0], 8.0, accuracy: 0.25)
+        XCTAssertEqual(spawnTimes[1], 48.0, accuracy: 0.35)
     }
 }

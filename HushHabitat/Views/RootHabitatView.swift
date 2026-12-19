@@ -305,22 +305,43 @@ struct RootHabitatView: View {
 
                     Spacer()
 
-                    Button {
-                        viewModel.stopSession()
-                        isChromeHidden = false
-                    } label: {
-                        HStack(spacing: 6) {
-                            Image(systemName: "stop.fill")
-                                .font(.caption)
-                            Text("End")
-                                .font(.subheadline.weight(.semibold))
+                    HStack(spacing: 8) {
+                        Button {
+                            withAnimation(.easeInOut(duration: 0.25)) {
+                                viewModel.resetQuietGame()
+                            }
+                        } label: {
+                            HStack(spacing: 6) {
+                                Image(systemName: "arrow.counterclockwise")
+                                    .font(.caption.weight(.bold))
+                                Text("Reset")
+                                    .font(.subheadline.weight(.semibold))
+                            }
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 9)
+                            .background(Capsule().fill(Color.black.opacity(0.42)))
+                            .foregroundStyle(.white)
                         }
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 9)
-                        .background(Capsule().fill(Color.black.opacity(0.45)))
-                        .foregroundStyle(.white)
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Reset Quiet Game")
+
+                        Button {
+                            viewModel.stopSession()
+                            isChromeHidden = false
+                        } label: {
+                            HStack(spacing: 6) {
+                                Image(systemName: "stop.fill")
+                                    .font(.caption)
+                                Text("End")
+                                    .font(.subheadline.weight(.semibold))
+                            }
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 9)
+                            .background(Capsule().fill(Color.black.opacity(0.45)))
+                            .foregroundStyle(.white)
+                        }
+                        .buttonStyle(.plain)
                     }
-                    .buttonStyle(.plain)
                 }
             }
         }

@@ -140,10 +140,16 @@ struct ParentControlsSheet: View {
                     Toggle("Use Demo Room Slider", isOn: $viewModel.useSimulatedMic)
 
                     Button(role: .destructive) {
-                        viewModel.clearCurrentHabitat()
+                        viewModel.resetQuietGame()
                         dismiss()
                     } label: {
-                        Label("Reset Visitors in Current Scene", systemImage: "arrow.counterclockwise")
+                        Label("Reset Quiet Game (Clear All Active Visitors)", systemImage: "arrow.counterclockwise")
+                    }
+
+                    Button(role: .destructive) {
+                        viewModel.resetSpottedCollection()
+                    } label: {
+                        Label("Reset Spotted Friends Collection (0/\(BiomeCatalog.allSpecies.count))", systemImage: "trash")
                     }
                 }
             }

@@ -493,6 +493,24 @@ input {
   cursor: pointer;
 }
 
+.hud-actions,
+.sheet-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-danger-pill {
+  border: 1px solid rgba(242, 114, 104, 0.35);
+  background: rgba(242, 114, 104, 0.14);
+  color: var(--danger);
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 .sheet-body {
   padding: 18px 20px 22px;
   overflow-y: auto;

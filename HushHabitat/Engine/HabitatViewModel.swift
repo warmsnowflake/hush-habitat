@@ -157,13 +157,8 @@ final class HabitatViewModel {
             }
         }
 
-        let restingCount = activeCreatures.filter { !$0.isFleeing }.count
-        if restingCount == 0 {
-            filterMachine.resetForBiomeSwitch(
-                existingCreatureCount: 0,
-                firstSpawnDelaySeconds: Double.random(in: 11.0...17.0)
-            )
-        }
+        // Always start a fresh quiet game with zero leftover visitors from prior runs
+        resetQuietGame()
 
         isListening = true
         startLoopTimer()
@@ -172,9 +167,20 @@ final class HabitatViewModel {
     func stopSession() {
         isListening = false
         micService.stopMetering()
+        // Clear active run visitors so animals never persist across separate runs
+        resetQuietGame()
         if case .idle = calibrationStep {
             stopLoopTimer()
         }
+    }
+
+    /// Resets the active quiet game (clears all visiting creatures across all biomes and restarts the quiet timer).
+    func resetQuietGame() {
+        creaturesByBiome.removeAll()
+        filterMachine = NoiseFilterStateMachine(
+            firstSpawnDelaySeconds: Double.random(in: 11.0...17.0)
+        )
+        latestArrivalSpecies = nil
     }
 
     func clearCurrentHabitat() {
@@ -184,6 +190,11 @@ final class HabitatViewModel {
             firstSpawnDelaySeconds: Double.random(in: 11.0...17.0)
         )
         latestArrivalSpecies = nil
+    }
+
+    /// Clears the persistent Spotted Friends Field Guide collection back to 0.
+    func resetSpottedCollection() {
+        spottedSpeciesIDs.removeAll()
     }
 
     // MARK: - Preset & Threshold Helpers

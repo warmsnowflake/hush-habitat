@@ -1,6 +1,6 @@
 // ============================================================================
 // HushHabitat — Full-Screen Installable iPhone, iPad & Mac Web App (PWA)
-// Mirrors the native SwiftUI audio engine, 7 biomes, and 84 shy creatures 1:1.
+// Mirrors the native SwiftUI audio engine, 11 biomes, and 132 shy visitors 1:1.
 // ============================================================================
 
 const STORAGE_SETTINGS_KEY = 'HushHabitat.PWA.Settings.v1';
@@ -76,6 +76,46 @@ const BIOMES = {
     ground: '#E6F1FA',
     weatherStyle: 'christmasBlizzard',
     tooLoudMsg: 'A snowy flurry blew across the village… keep cozy and calm to clear the sky.'
+  },
+  halloween: {
+    id: 'halloween',
+    title: 'Halloween Hollow',
+    icon: '🎃',
+    skyTop: '#1E1236',
+    skyBottom: '#7A3E68',
+    ground: '#262136',
+    weatherStyle: 'spookyCobwebFog',
+    tooLoudMsg: 'Spooky cauldron mist crept into the hollow… whisper softly so friendly ghosts stay!'
+  },
+  thanksgiving: {
+    id: 'thanksgiving',
+    title: 'Thanksgiving Harvest',
+    icon: '🦃',
+    skyTop: '#C4652D',
+    skyBottom: '#F7D488',
+    ground: '#7D552E',
+    weatherStyle: 'autumnGust',
+    tooLoudMsg: 'A blustery autumn gust swirled the leaves… calm voices keep the harvest cozy.'
+  },
+  pokemon: {
+    id: 'pokemon',
+    title: 'Pokémon Meadow',
+    icon: '⚡',
+    skyTop: '#348CE8',
+    skyBottom: '#BDE8FA',
+    ground: '#56B559',
+    weatherStyle: 'tallGrassRustle',
+    tooLoudMsg: 'The tall grass is rustling too loudly… stay quiet like a trainer so Pokémon appear!'
+  },
+  dogMan: {
+    id: 'dogMan',
+    title: 'Dog Man Patrol',
+    icon: '🐾',
+    skyTop: '#2876F0',
+    skyBottom: '#8ED2FF',
+    ground: '#56A649',
+    weatherStyle: 'comicChaosCloud',
+    tooLoudMsg: "A loud comic ruckus stirred up dust… keep the city calm for Dog Man & Li'l Petey!"
   }
 };
 
@@ -176,7 +216,63 @@ const SPECIES = [
   { id: 'xms_nutcracker', biome: 'christmasTheme', name: 'Wooden Nutcracker', rarity: 'Uncommon', zone: 'ground', arch: 'nutcracker', scale: 1.00, p: '#C93838', s: '#24344D', a: '#F2C94C', fact: 'Classic wooden nutcrackers stand quiet guard beside twinkling holiday trees on Christmas Eve.' },
   { id: 'xms_snowyowl', biome: 'christmasTheme', name: 'Aurora Snowy Owl', rarity: 'Uncommon', zone: 'sky', arch: 'roundBird', scale: 0.96, p: '#FAFDFE', s: '#8A99AD', a: '#F2C12E', fact: 'Snowy owls glide silently beneath northern lights on soft white-feathered wings.' },
   { id: 'xms_rudolph', biome: 'christmasTheme', name: 'Red-Nosed Reindeer', rarity: 'Rare', zone: 'ground', arch: 'redNoseReindeer', scale: 1.16, p: '#A8744F', s: '#F5DEC2', a: '#FF3B3B', fact: 'His warm glowing nose lights a gentle path through misty winter skies when everyone is tucked in.' },
-  { id: 'xms_sleigh', biome: 'christmasTheme', name: "Santa's Starlight Sleigh", rarity: 'Rare', zone: 'sky', arch: 'sleigh', scale: 1.34, p: '#C92A2A', s: '#F2C94C', a: '#FAF7F2', fact: 'You only spot the starlight sleigh gliding overhead when the whole house is hushed and peaceful!' }
+  { id: 'xms_sleigh', biome: 'christmasTheme', name: "Santa's Starlight Sleigh", rarity: 'Rare', zone: 'sky', arch: 'sleigh', scale: 1.34, p: '#C92A2A', s: '#F2C94C', a: '#FAF7F2', fact: 'You only spot the starlight sleigh gliding overhead when the whole house is hushed and peaceful!' },
+
+  // 8. Halloween Hollow (12)
+  { id: 'hal_pumpkin', biome: 'halloween', name: "Smiling Jack-o'-Lantern", rarity: 'Common', zone: 'ground', arch: 'jackOLantern', scale: 0.88, p: '#F27924', s: '#FFF394', a: '#3D7A3A', fact: "Friendly jack-o'-lanterns glow warmest on crisp October nights when trick-or-treaters whisper." },
+  { id: 'hal_ghost', biome: 'halloween', name: 'Shy Sheet Ghost', rarity: 'Common', zone: 'mid', arch: 'ghost', scale: 0.90, p: '#F5F8FF', s: '#D6E4FF', a: '#22202E', fact: 'This bashful little ghost floats silently out from behind tombstones whenever the room is calm.' },
+  { id: 'hal_cat', biome: 'halloween', name: "Witch's Midnight Cat", rarity: 'Common', zone: 'ground', arch: 'blackCat', scale: 0.88, p: '#23202E', s: '#7E4BC4', a: '#7CF29C', fact: 'Wearing a tiny crooked witch hat, midnight cats purr softly by the hearth after moonlight strolls.' },
+  { id: 'hal_bat', biome: 'halloween', name: 'Velvet Fruit Bat', rarity: 'Common', zone: 'sky', arch: 'fruitBat', scale: 0.82, p: '#4E3869', s: '#7B59A3', a: '#FFD966', fact: 'Little fruit bats wrap their wings around themselves like cozy umbrellas when taking daytime naps.' },
+  { id: 'hal_candycorn', biome: 'halloween', name: 'Candy Corn Sprite', rarity: 'Common', zone: 'ground', arch: 'candyCorn', scale: 0.76, p: '#FF8826', s: '#FFD93B', a: '#FFFFFF', fact: 'Sweet candy corn sprites hop quietly out of treat bowls when nobody is making a racket.' },
+  { id: 'hal_toad', biome: 'halloween', name: 'Wizard Toad', rarity: 'Common', zone: 'ground', arch: 'wizardToad', scale: 0.78, p: '#5BA358', s: '#6B42B8', a: '#F5D442', fact: 'Perched beside warm bubbling cauldrons, wizard toads blink slowly and practice silent spells.' },
+  { id: 'hal_scarecrow', biome: 'halloween', name: 'Patchwork Scarecrow', rarity: 'Uncommon', zone: 'ground', arch: 'scarecrow', scale: 1.08, p: '#D99E5B', s: '#52739E', a: '#7A4B2A', fact: 'Stuffed with sweet autumn hay, this friendly scarecrow loves peaceful moonlit pumpkin patches.' },
+  { id: 'hal_mummypup', biome: 'halloween', name: 'Cozy Mummy Pup', rarity: 'Uncommon', zone: 'ground', arch: 'mummyPup', scale: 0.90, p: '#F2EAD9', s: '#C9BEA8', a: '#E05A47', fact: 'Wrapped in soft linen ribbons, this playful puppy wags its tail whenever the hollow stays quiet.' },
+  { id: 'hal_owl', biome: 'halloween', name: 'Spellbook Owlet', rarity: 'Uncommon', zone: 'sky', arch: 'witchOwl', scale: 0.94, p: '#8F6D54', s: '#6E3FA3', a: '#F5C84C', fact: 'Spellbook owlets snooze atop dusty library shelves and glide without a single feather rustle.' },
+  { id: 'hal_skeleton', biome: 'halloween', name: 'Bowtie Skeleton', rarity: 'Uncommon', zone: 'ground', arch: 'skeleton', scale: 1.02, p: '#FAF7F0', s: '#D8D2C5', a: '#E04848', fact: 'Polite and dapper in his red bowtie, he tiptoes carefully so his bones never rattle or clack.' },
+  { id: 'hal_rider', biome: 'halloween', name: 'Lantern Pumpkin Steed', rarity: 'Rare', zone: 'ground', arch: 'pumpkinSteed', scale: 1.24, p: '#322C47', s: '#F58025', a: '#FFF08A', fact: 'Holding a glowing pumpkin lantern high, this shy midnight steed only trots through hushed hollows.' },
+  { id: 'hal_witch', biome: 'halloween', name: 'Moonlight Broom Glider', rarity: 'Rare', zone: 'sky', arch: 'moonWitch', scale: 1.28, p: '#5E3894', s: '#C99846', a: '#FFE885', fact: 'High across the harvest moon, a friendly witch and her kitten soar silently through starry skies.' },
+
+  // 9. Thanksgiving Harvest (12)
+  { id: 'thx_squirrel', biome: 'thanksgiving', name: 'Acorn Squirrel', rarity: 'Common', zone: 'ground', arch: 'acornSquirrel', scale: 0.80, p: '#B86F39', s: '#7A4621', a: '#F2D4AD', fact: 'Busy autumn squirrels tuck hundreds of shiny oak acorns away for cozy November snacks.' },
+  { id: 'thx_gourd', biome: 'thanksgiving', name: 'Heirloom Pumpkin Duo', rarity: 'Common', zone: 'ground', arch: 'harvestGourd', scale: 0.84, p: '#E87A2E', s: '#F5DEC0', a: '#4A7838', fact: 'Ripened on crisp autumn vines, harvest pumpkins bask peacefully in golden afternoon sunshine.' },
+  { id: 'thx_hedgehog', biome: 'thanksgiving', name: 'Orchard Apple Hedgehog', rarity: 'Common', zone: 'ground', arch: 'orchardHedgehog', scale: 0.78, p: '#876246', s: '#E3C6A4', a: '#D9383A', fact: 'This little orchard visitor trots home through crunchy leaves carrying a sweet red apple.' },
+  { id: 'thx_pheasant', biome: 'thanksgiving', name: 'Golden Ring Pheasant', rarity: 'Common', zone: 'ground', arch: 'pheasant', scale: 0.94, p: '#C96D32', s: '#386B58', a: '#F5D061', fact: 'Copper-feathered pheasants step quietly between golden wheat sheaves at sunset.' },
+  { id: 'thx_mouse', biome: 'thanksgiving', name: 'Harvest Wheat Mouse', rarity: 'Common', zone: 'ground', arch: 'barnMouse', scale: 0.72, p: '#A68E7B', s: '#F5D378', a: '#F2B8C0', fact: 'Snug inside the red barn loft, tiny field mice weave warm nests from sweet golden straw.' },
+  { id: 'thx_woodchuck', biome: 'thanksgiving', name: 'Meadow Woodchuck', rarity: 'Common', zone: 'ground', arch: 'quadruped', scale: 0.86, p: '#7D583B', s: '#C49A76', a: '#2B1E14', fact: 'Plump autumn woodchucks peek calmly beside hay bales before settling in for long winter snoozes.' },
+  { id: 'thx_turkey', biome: 'thanksgiving', name: 'Plumed Tom Turkey', rarity: 'Uncommon', zone: 'ground', arch: 'turkey', scale: 1.12, p: '#6E4730', s: '#D96B27', a: '#E03E3E', fact: 'When relaxed and proud, wild turkeys fan out bronze and amber tail feathers like a sunset wheel.' },
+  { id: 'thx_fox', biome: 'thanksgiving', name: 'Cranberry Russet Fox', rarity: 'Uncommon', zone: 'ground', arch: 'foxLike', scale: 0.98, p: '#C95227', s: '#FAF0E4', a: '#2E221D', fact: 'His russet coat matches falling maple leaves so closely he blends right into the quiet orchard.' },
+  { id: 'thx_stag', biome: 'thanksgiving', name: 'Orchard Harvest Buck', rarity: 'Uncommon', zone: 'mid', arch: 'reindeer', scale: 1.16, p: '#A87648', s: '#E6CCA8', a: '#A87648', fact: 'At twilight, shy orchard deer tiptoe out to nibble fallen sweet cider apples.' },
+  { id: 'thx_pie', biome: 'thanksgiving', name: 'Warm Pumpkin Pie', rarity: 'Uncommon', zone: 'ground', arch: 'pumpkinPie', scale: 0.84, p: '#D46B28', s: '#E8C28E', a: '#FFFFFF', fact: 'Topped with a cloud of whipped cream and cinnamon, nothing says cozy family quiet time like pie!' },
+  { id: 'thx_cornucopia', biome: 'thanksgiving', name: 'Golden Cornucopia', rarity: 'Rare', zone: 'ground', arch: 'cornucopia', scale: 1.22, p: '#C9964C', s: '#E8752A', a: '#D9383A', fact: 'The woven horn of plenty overflows with autumn gratitude, ruby apples, and golden gourds.' },
+  { id: 'thx_parade', biome: 'thanksgiving', name: 'Grand Parade Gobbler', rarity: 'Rare', zone: 'ground', arch: 'paradeTurkey', scale: 1.28, p: '#7A4928', s: '#F5B335', a: '#2B2830', fact: 'Tipping his festive buckle hat, the Grand Gobbler only struts out for the calmest Thanksgiving crews!' },
+
+  // 10. Pokémon Meadow (12)
+  { id: 'pkm_pikachu', biome: 'pokemon', name: 'Pikachu', rarity: 'Common', zone: 'ground', arch: 'pikachu', scale: 0.88, p: '#FAD637', s: '#242220', a: '#E84848', fact: 'Pikachu stores gentle static in its rosy cheeks and naps peacefully in sunny forest clearings.' },
+  { id: 'pkm_eevee', biome: 'pokemon', name: 'Eevee', rarity: 'Common', zone: 'ground', arch: 'eevee', scale: 0.86, p: '#BA7E48', s: '#F7EAD2', a: '#3B281A', fact: 'Fluffy-ruffed Eevee loves calm trainers and curls its cream-tipped tail around its paws to snooze.' },
+  { id: 'pkm_bulbasaur', biome: 'pokemon', name: 'Bulbasaur', rarity: 'Common', zone: 'ground', arch: 'bulbasaur', scale: 0.88, p: '#62C4B0', s: '#4EA35A', a: '#D94854', fact: 'Soaking up quiet afternoon sunbeams makes the green plant bulb on Bulbasaur’s back grow.' },
+  { id: 'pkm_charmander', biome: 'pokemon', name: 'Charmander', rarity: 'Common', zone: 'ground', arch: 'charmander', scale: 0.88, p: '#F28033', s: '#FCE6B8', a: '#FFD43B', fact: 'When Charmander feels peaceful and safe, the little warm flame on its tail flickers like a candle.' },
+  { id: 'pkm_squirtle', biome: 'pokemon', name: 'Squirtle', rarity: 'Common', zone: 'ground', arch: 'squirtle', scale: 0.86, p: '#6BC4E8', s: '#A86E44', a: '#FCE8B8', fact: 'Shy Squirtle tucks into its smooth shell whenever it gets noisy and peeks out when calm returns.' },
+  { id: 'pkm_jigglypuff', biome: 'pokemon', name: 'Jigglypuff', rarity: 'Common', zone: 'ground', arch: 'jigglypuff', scale: 0.82, p: '#F7B2D2', s: '#4AA8B8', a: '#FFFFFF', fact: 'Jigglypuff hums the sweetest, sleepiest bedtime lullabies when everyone settles down quietly.' },
+  { id: 'pkm_snorlax', biome: 'pokemon', name: 'Snorlax', rarity: 'Uncommon', zone: 'ground', arch: 'snorlax', scale: 1.24, p: '#35697A', s: '#F5EAD4', a: '#242428', fact: 'The ultimate quiet-time champion—Snorlax happily snoozes through sunny afternoons on full tummies.' },
+  { id: 'pkm_gengar', biome: 'pokemon', name: 'Gengar', rarity: 'Uncommon', zone: 'ground', arch: 'gengar', scale: 1.00, p: '#6D529E', s: '#FFFFFF', a: '#E03E52', fact: 'Playful Gengar hides inside cool room shadows and pops out with a friendly grin when it is hushed.' },
+  { id: 'pkm_togepi', biome: 'pokemon', name: 'Togepi', rarity: 'Uncommon', zone: 'ground', arch: 'togepi', scale: 0.76, p: '#FAF6E8', s: '#F5E0A6', a: '#E04B4B', fact: 'Togepi stores peaceful happiness inside its patterned shell to share with kind, gentle families.' },
+  { id: 'pkm_lapras', biome: 'pokemon', name: 'Lapras', rarity: 'Uncommon', zone: 'mid', arch: 'lapras', scale: 1.14, p: '#57A8D9', s: '#8F949E', a: '#FAF2D9', fact: 'Gentle Lapras glides smoothly across calm meadow ponds humming tranquil evening melodies.' },
+  { id: 'pkm_charizard', biome: 'pokemon', name: 'Charizard', rarity: 'Rare', zone: 'sky', arch: 'charizard', scale: 1.32, p: '#F07D30', s: '#2E8C8A', a: '#FFD94A', fact: 'Soaring high above quiet meadows, noble Charizard circles peacefully on warm golden updrafts.' },
+  { id: 'pkm_mew', biome: 'pokemon', name: 'Mythical Mew', rarity: 'Rare', zone: 'sky', arch: 'mew', scale: 0.96, p: '#F7B8D8', s: '#7CC4F5', a: '#FFFFFF', fact: 'Ultra-shy Mew only reveals itself floating in rosy bubbles to trainers with the calmest hearts!' },
+
+  // 11. Dog Man Patrol (12)
+  { id: 'dgm_dogman', biome: 'dogMan', name: 'Dog Man', rarity: 'Common', zone: 'ground', arch: 'dogManHero', scale: 1.04, p: '#E3A44E', s: '#2B66C4', a: '#F5CE42', fact: 'Part dog, part policeman, and all hero—Dog Man patrols quietly with a wagging tail!' },
+  { id: 'dgm_lilpetey', biome: 'dogMan', name: "Li'l Petey", rarity: 'Common', zone: 'ground', arch: 'lilPetey', scale: 0.78, p: '#F28C33', s: '#242020', a: '#FAF0E6', fact: "Kindhearted Li'l Petey loves drawing comic books, writing haikus, and cheering on quiet readers!" },
+  { id: 'dgm_80hd', biome: 'dogMan', name: '80-HD', rarity: 'Common', zone: 'ground', arch: 'eightyHD', scale: 1.08, p: '#99B4CC', s: '#4E7396', a: '#7CF2D4', fact: "Li'l Petey's loyal robot best buddy communicates through gentle drawings and helpful inventions." },
+  { id: 'dgm_chief', biome: 'dogMan', name: 'Chief', rarity: 'Common', zone: 'ground', arch: 'chief', scale: 0.98, p: '#2B66C4', s: '#8C5E45', a: '#D93B3B', fact: 'Nothing makes Chief happier than a peaceful, quiet precinct where nobody is chewing on his office sofa!' },
+  { id: 'dgm_zuzu', biome: 'dogMan', name: 'Zuzu', rarity: 'Common', zone: 'ground', arch: 'zuzu', scale: 0.80, p: '#FAF9FC', s: '#E3DCEB', a: '#F28CA8', fact: 'Fluffy little poodle Zuzu trots softly across the park lawn whenever the neighborhood is calm.' },
+  { id: 'dgm_sarah', biome: 'dogMan', name: 'Sarah Hatoff', rarity: 'Common', zone: 'ground', arch: 'reporter', scale: 0.96, p: '#D9414E', s: '#F5D0B5', a: '#6E4730', fact: 'Reporting live in a whisper voice so she does not disturb the Supa Buddies’ quiet reading hour!' },
+  { id: 'dgm_petey', biome: 'dogMan', name: 'Petey the Cat', rarity: 'Uncommon', zone: 'ground', arch: 'lilPetey', scale: 1.06, p: '#EB8028', s: '#242020', a: '#F7E8D4', fact: 'Once mischievous, Petey secretly loves quiet time building inventions for Li’l Petey.' },
+  { id: 'dgm_barkknight', biome: 'dogMan', name: 'The Bark Knight', rarity: 'Uncommon', zone: 'ground', arch: 'barkKnight', scale: 1.10, p: '#E3A44E', s: '#2E3244', a: '#F5CE42', fact: 'With his heroic cape billowing gently, the Bark Knight keeps silent watch over Supa City!' },
+  { id: 'dgm_catkid', biome: 'dogMan', name: 'Cat Kid', rarity: 'Uncommon', zone: 'ground', arch: 'catKid', scale: 0.84, p: '#F28C33', s: '#E03A3A', a: '#242020', fact: 'Masked and caped, Cat Kid leads the Comic Club during cozy afternoon drawing and homework sessions!' },
+  { id: 'dgm_lightning', biome: 'dogMan', name: 'Lightning Dude (80-HD)', rarity: 'Uncommon', zone: 'mid', arch: 'lightningDude', scale: 1.14, p: '#8AAAC7', s: '#E03A3A', a: '#FFD93B', fact: 'Powered up in superhero mode, Lightning Dude hovers silently without waking a single napping puppy.' },
+  { id: 'dgm_flippy', biome: 'dogMan', name: 'Flippy the Bionic Fish', rarity: 'Rare', zone: 'sky', arch: 'flippy', scale: 1.02, p: '#72B896', s: '#B8C4D0', a: '#C678FF', fact: "Thanks to Li'l Petey's kind comics, Flippy uses his floating mind-powers for peaceful good deeds!" },
+  { id: 'dgm_copter', biome: 'dogMan', name: 'Supa Doghouse Copter', rarity: 'Rare', zone: 'sky', arch: 'supaCopter', scale: 1.32, p: '#C97A3E', s: '#2B66C4', a: '#F5CE42', fact: 'Whirring in whisper-quiet stealth mode overhead—only the calmest Supa Buddies spot the Doghouse Copter!' }
 ];
 
 const PRESETS = [
@@ -186,6 +282,22 @@ const PRESETS = [
 ];
 
 const RARITY_WEIGHT = { Common: 62, Uncommon: 28, Rare: 10 };
+
+function createEmptyHerds() {
+  return {
+    savanna: [],
+    coralReef: [],
+    woodlandForest: [],
+    deepSpace: [],
+    prehistoric: [],
+    mythicalRealm: [],
+    christmasTheme: [],
+    halloween: [],
+    thanksgiving: [],
+    pokemon: [],
+    dogMan: []
+  };
+}
 
 // ============================================================================
 // Persistent State
@@ -215,15 +327,7 @@ const state = {
   loudSustained: 0.0,
   runawayWave: 0,
 
-  herds: {
-    savanna: [],
-    coralReef: [],
-    woodlandForest: [],
-    deepSpace: [],
-    prehistoric: [],
-    mythicalRealm: [],
-    christmasTheme: []
-  },
+  herds: createEmptyHerds(),
   spotted: new Set(),
 
   toastText: '',
@@ -377,7 +481,7 @@ function normalizeDB(db) {
 }
 
 // ============================================================================
-// Sustained-Noise DSP State Machine & Pacing
+// Sustained-Noise DSP State Machine, Pacing & Clean Game Reset
 // ============================================================================
 function weatherHazeIntensity() {
   if (state.isTooLoud) {
@@ -392,6 +496,29 @@ function resetSpawnTimerForBiome() {
   state.hasSpawnedFirst = resting > 0;
   state.quietProgress = 0.0;
   state.firstSpawnTarget = state.useDemoMode ? 6.5 : (10.5 + Math.random() * 4.5);
+}
+
+function resetQuietGame(announceToast = false) {
+  state.herds = createEmptyHerds();
+  state.overageAcc = 0.0;
+  state.isTooLoud = false;
+  state.loudSustained = 0.0;
+  state.runawayWave = 0;
+  resetSpawnTimerForBiome();
+  renderBiomeTabs();
+  if (announceToast) {
+    showToast('Quiet game reset — stay calm for new visitors!', 3.2);
+  } else {
+    state.toastText = '';
+    state.toastUntil = 0;
+  }
+}
+
+function resetSpottedCollection() {
+  state.spotted.clear();
+  saveSpotted();
+  updateCollectionBadges();
+  showToast('Spotted Friends collection reset to 0.', 3.0);
 }
 
 function stepEngine(dt) {
@@ -565,7 +692,7 @@ function showToast(text, durationSec) {
 }
 
 // ============================================================================
-// Layered 60fps Canvas Vector Scene & 84 Creatures (7 Biomes)
+// Layered 60fps Canvas Vector Scene & 132 Creatures (11 Biomes)
 // ============================================================================
 const canvas = document.getElementById('habitatCanvas');
 const ctx = canvas.getContext('2d');
@@ -597,14 +724,14 @@ function drawHabitat(nowSec) {
   const isPausedFreeze = state.isTooLoud && state.tooLoudBehavior === 'pauseScene';
   const clock = isPausedFreeze ? state.loudSustained : nowSec;
 
-  // 1. Sky / Water / Cosmos / Aurora Gradient
+  // 1. Sky Gradient
   const grad = ctx.createLinearGradient(0, 0, 0, h * 0.78);
   grad.addColorStop(0, b.skyTop);
   grad.addColorStop(1, b.skyBottom);
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, w, h);
 
-  if (state.biome === 'savanna') {
+  if (state.biome === 'savanna' || state.biome === 'thanksgiving') {
     ctx.fillStyle = 'rgba(255, 242, 194, 0.72)';
     ctx.beginPath();
     ctx.arc(w * 0.76, h * 0.28, Math.min(w, h) * 0.13, 0, Math.PI * 2);
@@ -614,62 +741,41 @@ function drawHabitat(nowSec) {
     for (let i = 0; i < 5; i++) {
       const xb = w * (0.14 + i * 0.19) + Math.sin(clock * 0.45 + i) * 20;
       ctx.beginPath();
-      ctx.moveTo(xb, 0);
-      ctx.lineTo(xb + w * 0.06, 0);
-      ctx.lineTo(xb + w * 0.14, h * 0.82);
-      ctx.lineTo(xb - w * 0.03, h * 0.82);
-      ctx.closePath();
-      ctx.fill();
+      ctx.moveTo(xb, 0); ctx.lineTo(xb + w * 0.06, 0); ctx.lineTo(xb + w * 0.14, h * 0.82); ctx.lineTo(xb - w * 0.03, h * 0.82);
+      ctx.closePath(); ctx.fill();
     }
   } else if (state.biome === 'woodlandForest') {
     ctx.fillStyle = 'rgba(247, 232, 164, 0.08)';
     for (let i = 0; i < 4; i++) {
       const xb = w * (0.16 + i * 0.22);
       ctx.beginPath();
-      ctx.moveTo(xb, 0);
-      ctx.lineTo(xb + w * 0.07, 0);
-      ctx.lineTo(xb + w * 0.17, h * 0.80);
-      ctx.lineTo(xb + w * 0.02, h * 0.80);
-      ctx.closePath();
-      ctx.fill();
+      ctx.moveTo(xb, 0); ctx.lineTo(xb + w * 0.07, 0); ctx.lineTo(xb + w * 0.17, h * 0.80); ctx.lineTo(xb + w * 0.02, h * 0.80);
+      ctx.closePath(); ctx.fill();
     }
   } else if (state.biome === 'deepSpace') {
     drawStarfield(w, h, 64, 0.86, clock);
   } else if (state.biome === 'prehistoric') {
     ctx.fillStyle = 'rgba(255, 243, 196, 0.68)';
-    ctx.beginPath();
-    ctx.arc(w * 0.22, h * 0.24, Math.min(w, h) * 0.11, 0, Math.PI * 2);
-    ctx.fill();
-    // Distant Cretaceous volcano + gentle steam puffs
+    ctx.beginPath(); ctx.arc(w * 0.22, h * 0.24, Math.min(w, h) * 0.11, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = 'rgba(78, 84, 92, 0.85)';
     ctx.beginPath();
-    ctx.moveTo(w * 0.60, h * 0.65);
-    ctx.lineTo(w * 0.74, h * 0.36);
-    ctx.lineTo(w * 0.79, h * 0.36);
-    ctx.lineTo(w * 0.93, h * 0.65);
-    ctx.closePath();
-    ctx.fill();
+    ctx.moveTo(w * 0.60, h * 0.65); ctx.lineTo(w * 0.74, h * 0.36); ctx.lineTo(w * 0.79, h * 0.36); ctx.lineTo(w * 0.93, h * 0.65);
+    ctx.closePath(); ctx.fill();
     for (let p = 0; p < 3; p++) {
       const drift = (clock * 0.12 + p * 0.33) % 1.0;
       ctx.fillStyle = `rgba(255,255,255,${((1 - drift) * 0.38).toFixed(2)})`;
-      ctx.beginPath();
-      ctx.ellipse(w * 0.765 + drift * 28, h * 0.33 - drift * 55, 22 + drift * 12, 13 + drift * 6, 0, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.ellipse(w * 0.765 + drift * 28, h * 0.33 - drift * 55, 22 + drift * 12, 13 + drift * 6, 0, 0, Math.PI * 2); ctx.fill();
     }
-  } else if (state.biome === 'mythicalRealm') {
+  } else if (state.biome === 'mythicalRealm' || state.biome === 'halloween') {
     drawStarfield(w, h, 34, 0.55, clock);
-    const mr = Math.min(w, h) * 0.12;
-    ctx.fillStyle = 'rgba(255, 230, 255, 0.18)';
-    ctx.beginPath();
-    ctx.arc(w * 0.78, h * 0.24, mr * 1.3, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = 'rgba(255, 248, 232, 0.86)';
-    ctx.beginPath();
-    ctx.arc(w * 0.78, h * 0.24, mr, 0, Math.PI * 2);
-    ctx.fill();
+    const mr = Math.min(w, h) * (state.biome === 'halloween' ? 0.15 : 0.12);
+    const moonCol = state.biome === 'halloween' ? '255, 210, 105' : '255, 248, 232';
+    ctx.fillStyle = `rgba(${moonCol}, 0.22)`;
+    ctx.beginPath(); ctx.arc(w * 0.78, h * 0.24, mr * 1.28, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = `rgba(${moonCol}, 0.88)`;
+    ctx.beginPath(); ctx.arc(w * 0.78, h * 0.24, mr, 0, Math.PI * 2); ctx.fill();
   } else if (state.biome === 'christmasTheme') {
     drawStarfield(w, h, 42, 0.58, clock);
-    // Dancing emerald-teal Aurora Borealis ribbons
     for (let band = 0; band < 3; band++) {
       const yOff = h * (0.14 + band * 0.08);
       const wave = Math.sin(clock * 0.5 + band) * 22;
@@ -682,189 +788,152 @@ function drawHabitat(nowSec) {
       ctx.quadraticCurveTo(w * 0.80, yOff + 32 - wave, w, yOff - 10);
       ctx.stroke();
     }
+  } else if (state.biome === 'pokemon' || state.biome === 'dogMan') {
+    for (let c = 0; c < 3; c++) {
+      const cx = ((clock * 14 + c * (w * 0.36)) % (w + 220)) - 110;
+      const cy = h * (0.14 + c * 0.08);
+      ctx.fillStyle = 'rgba(255,255,255,0.68)';
+      ctx.beginPath(); ctx.ellipse(cx, cy, w * 0.07, h * 0.032, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(cx + w * 0.03, cy - h * 0.015, w * 0.045, h * 0.03, 0, 0, Math.PI * 2); ctx.fill();
+    }
+    if (state.biome === 'dogMan') {
+      // Supa City skyline behind hill
+      [[0.62, 0.07, 0.22], [0.70, 0.08, 0.28], [0.80, 0.07, 0.20], [0.88, 0.06, 0.25]].forEach(([xf, bw, bh]) => {
+        ctx.fillStyle = 'rgba(61, 107, 168, 0.48)';
+        ctx.fillRect(w * xf, h * (0.65 - bh), w * bw, h * bh);
+      });
+    }
   }
 
-  // 2. Rolling Ground / Seabed / Snowdrift Contour
+  // 2. Rolling Ground
   ctx.fillStyle = b.ground;
   ctx.beginPath();
   ctx.moveTo(0, h * 0.64);
   ctx.quadraticCurveTo(w * 0.25, h * 0.57, w * 0.52, h * 0.62);
   ctx.quadraticCurveTo(w * 0.78, h * 0.68, w, h * 0.64);
-  ctx.lineTo(w, h);
-  ctx.lineTo(0, h);
-  ctx.closePath();
+  ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath();
   ctx.fill();
 
   if (state.biome === 'savanna') {
     ctx.fillStyle = 'rgba(103, 168, 189, 0.72)';
-    ctx.beginPath();
-    ctx.ellipse(w * 0.72, h * 0.78, w * 0.17, h * 0.055, 0, 0, Math.PI * 2);
-    ctx.fill();
-
+    ctx.beginPath(); ctx.ellipse(w * 0.72, h * 0.78, w * 0.17, h * 0.055, 0, 0, Math.PI * 2); ctx.fill();
     const tx = w * 0.18, ty = h * 0.44;
-    ctx.strokeStyle = '#4A321F';
-    ctx.lineWidth = Math.max(5, w * 0.008);
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(tx, h * 0.63);
-    ctx.lineTo(tx + 8, ty);
-    ctx.stroke();
-
+    ctx.strokeStyle = '#4A321F'; ctx.lineWidth = Math.max(5, w * 0.008); ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(tx, h * 0.63); ctx.lineTo(tx + 8, ty); ctx.stroke();
     ctx.fillStyle = 'rgba(94, 69, 38, 0.90)';
-    ctx.beginPath();
-    ctx.ellipse(tx + 6, ty - 8, w * 0.095, h * 0.032, 0, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.beginPath(); ctx.ellipse(tx + 6, ty - 8, w * 0.095, h * 0.032, 0, 0, Math.PI * 2); ctx.fill();
   } else if (state.biome === 'coralReef') {
     ctx.fillStyle = 'rgba(217, 107, 120, 0.65)';
-    ctx.beginPath();
-    ctx.ellipse(w * 0.16, h * 0.65, w * 0.11, h * 0.09, 0, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.beginPath(); ctx.ellipse(w * 0.16, h * 0.65, w * 0.11, h * 0.09, 0, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = 'rgba(138, 95, 184, 0.60)';
-    ctx.beginPath();
-    ctx.ellipse(w * 0.84, h * 0.66, w * 0.10, h * 0.08, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.strokeStyle = 'rgba(255,255,255,0.38)';
-    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.ellipse(w * 0.84, h * 0.66, w * 0.10, h * 0.08, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.38)'; ctx.lineWidth = 1.5;
     for (let i = 0; i < 14; i++) {
       const bx = w * (0.08 + i * 0.068) + Math.sin(clock + i) * 7;
-      const prog = (clock * 0.075 + i * 0.19) % 1.0;
-      const by = h * (0.86 - prog * 0.75);
-      ctx.beginPath();
-      ctx.arc(bx, by, 3.8, 0, Math.PI * 2);
-      ctx.stroke();
+      const by = h * (0.86 - ((clock * 0.075 + i * 0.19) % 1.0) * 0.75);
+      ctx.beginPath(); ctx.arc(bx, by, 3.8, 0, Math.PI * 2); ctx.stroke();
     }
   } else if (state.biome === 'woodlandForest') {
     [0.09, 0.25, 0.78, 0.91].forEach(tf => {
       const x = w * tf;
-      ctx.fillStyle = 'rgba(38, 59, 45, 0.68)';
-      ctx.fillRect(x - w * 0.014, h * 0.18, w * 0.028, h * 0.47);
-      ctx.fillStyle = 'rgba(30, 56, 41, 0.82)';
-      ctx.beginPath();
-      ctx.ellipse(x, h * 0.18, w * 0.075, h * 0.11, 0, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.fillStyle = 'rgba(38, 59, 45, 0.68)'; ctx.fillRect(x - w * 0.014, h * 0.18, w * 0.028, h * 0.47);
+      ctx.fillStyle = 'rgba(30, 56, 41, 0.82)'; ctx.beginPath(); ctx.ellipse(x, h * 0.18, w * 0.075, h * 0.11, 0, 0, Math.PI * 2); ctx.fill();
     });
     for (let f = 0; f < 12; f++) {
       const fx = w * (0.10 + f * 0.075) + Math.sin(clock * 0.9 + f) * 14;
       const fy = h * (0.40 + (f % 3) * 0.11) + Math.cos(clock * 1.1 + f) * 9;
       const glow = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(clock * 2.4 + f));
       ctx.fillStyle = `rgba(245, 233, 126, ${(glow * 0.85).toFixed(2)})`;
-      ctx.beginPath();
-      ctx.arc(fx, fy, 3.8, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(fx, fy, 3.8, 0, Math.PI * 2); ctx.fill();
     }
   } else if (state.biome === 'deepSpace') {
-    ctx.fillStyle = 'rgba(106, 63, 160, 0.22)';
-    ctx.beginPath();
-    ctx.ellipse(w * 0.30, h * 0.24, w * 0.18, h * 0.11, -0.2, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = 'rgba(47, 111, 163, 0.20)';
-    ctx.beginPath();
-    ctx.ellipse(w * 0.68, h * 0.30, w * 0.16, h * 0.10, 0.2, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.fillStyle = 'rgba(106, 63, 160, 0.22)'; ctx.beginPath(); ctx.ellipse(w * 0.30, h * 0.24, w * 0.18, h * 0.11, -0.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(47, 111, 163, 0.20)'; ctx.beginPath(); ctx.ellipse(w * 0.68, h * 0.30, w * 0.16, h * 0.10, 0.2, 0, Math.PI * 2); ctx.fill();
   } else if (state.biome === 'prehistoric') {
-    // Ancient lagoon + palm-like cycad tree
     ctx.fillStyle = 'rgba(82, 153, 163, 0.74)';
-    ctx.beginPath();
-    ctx.ellipse(w * 0.66, h * 0.78, w * 0.20, h * 0.06, 0, 0, Math.PI * 2);
-    ctx.fill();
-
+    ctx.beginPath(); ctx.ellipse(w * 0.66, h * 0.78, w * 0.20, h * 0.06, 0, 0, Math.PI * 2); ctx.fill();
     const cx = w * 0.14;
-    ctx.fillStyle = '#5C402B';
-    ctx.fillRect(cx - 7, h * 0.43, 14, h * 0.22);
+    ctx.fillStyle = '#5C402B'; ctx.fillRect(cx - 7, h * 0.43, 14, h * 0.22);
     ctx.fillStyle = 'rgba(46, 92, 54, 0.90)';
     [-0.7, -0.35, 0, 0.35, 0.7].forEach(ang => {
-      const dx = Math.cos(ang - Math.PI / 2) * (w * 0.05);
-      const dy = Math.sin(ang - Math.PI / 2) * (h * 0.04);
-      ctx.beginPath();
-      ctx.ellipse(cx + dx, h * 0.43 + dy, w * 0.042, h * 0.016, ang * 0.5, 0, Math.PI * 2);
-      ctx.fill();
+      const dx = Math.cos(ang - Math.PI / 2) * (w * 0.05), dy = Math.sin(ang - Math.PI / 2) * (h * 0.04);
+      ctx.beginPath(); ctx.ellipse(cx + dx, h * 0.43 + dy, w * 0.042, h * 0.016, ang * 0.5, 0, Math.PI * 2); ctx.fill();
     });
   } else if (state.biome === 'mythicalRealm') {
-    // Glowing amethyst & crystal spires + mirror lagoon + fairy sparkles
     [[0.13, 0.20, 'rgba(200, 140, 255, 0.66)'], [0.17, 0.14, 'rgba(124, 232, 255, 0.66)'], [0.85, 0.18, 'rgba(255, 166, 226, 0.66)']].forEach(([xf, shf, col]) => {
       const bx = w * xf, by = h * 0.64, sh = h * shf;
-      ctx.fillStyle = col;
-      ctx.beginPath();
-      ctx.moveTo(bx - w * 0.016, by);
-      ctx.lineTo(bx, by - sh);
-      ctx.lineTo(bx + w * 0.016, by);
-      ctx.closePath();
-      ctx.fill();
+      ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(bx - w * 0.016, by); ctx.lineTo(bx, by - sh); ctx.lineTo(bx + w * 0.016, by); ctx.closePath(); ctx.fill();
     });
     ctx.fillStyle = 'rgba(155, 232, 245, 0.48)';
-    ctx.beginPath();
-    ctx.ellipse(w * 0.51, h * 0.79, w * 0.17, h * 0.05, 0, 0, Math.PI * 2);
-    ctx.fill();
-
+    ctx.beginPath(); ctx.ellipse(w * 0.51, h * 0.79, w * 0.17, h * 0.05, 0, 0, Math.PI * 2); ctx.fill();
     for (let s = 0; s < 14; s++) {
       const sx = w * (0.08 + s * 0.065) + Math.sin(clock * 0.8 + s) * 11;
       const sy = h * (0.34 + (s % 4) * 0.11) + Math.cos(clock + s) * 8;
       const pulse = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(clock * 2.6 + s));
       ctx.fillStyle = `rgba(255, 242, 173, ${(pulse * 0.88).toFixed(2)})`;
-      ctx.beginPath();
-      ctx.arc(sx, sy, 3.4, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(sx, sy, 3.4, 0, Math.PI * 2); ctx.fill();
     }
   } else if (state.biome === 'christmasTheme') {
-    // Decorated Evergreen Christmas Tree + glowing star + cozy cottage + gently falling snowflakes
-    const treeX = w * 0.16;
-    const treeBaseY = h * 0.66;
-    const unitH = h * 0.0014;
+    const treeX = w * 0.16, treeBaseY = h * 0.66, unitH = h * 0.0014;
     for (let tier = 0; tier < 3; tier++) {
       const tw = (112 - tier * 24) * unitH * 520;
       const topY = treeBaseY - (130 + tier * 38) * unitH * 460;
       const botY = treeBaseY - (tier * 42) * unitH * 460;
       ctx.fillStyle = '#1E5E3E';
-      ctx.beginPath();
-      ctx.moveTo(treeX - tw * 0.5, botY);
-      ctx.lineTo(treeX, topY);
-      ctx.lineTo(treeX + tw * 0.5, botY);
-      ctx.closePath();
-      ctx.fill();
+      ctx.beginPath(); ctx.moveTo(treeX - tw * 0.5, botY); ctx.lineTo(treeX, topY); ctx.lineTo(treeX + tw * 0.5, botY); ctx.closePath(); ctx.fill();
     }
-    const starY = treeBaseY - 212 * unitH * 460;
     ctx.fillStyle = '#FFE066';
-    ctx.beginPath();
-    ctx.arc(treeX, starY, Math.max(7, h * 0.016), 0, Math.PI * 2);
-    ctx.fill();
-
-    const ornaments = [[-18, -42, '#FF4D4D'], [16, -54, '#FFD93D'], [-10, -96, '#5CD6FF'], [12, -112, '#FF5E7E'], [0, -150, '#FFE066']];
-    ornaments.forEach(([ox, oy, col], idx) => {
-      const twk = 0.55 + 0.45 * (0.5 + 0.5 * Math.sin(clock * 3.0 + idx));
-      ctx.save();
-      ctx.globalAlpha = twk;
-      ctx.fillStyle = col;
-      ctx.beginPath();
-      ctx.arc(treeX + ox * unitH * 460, treeBaseY + oy * unitH * 460, Math.max(3.5, h * 0.007), 0, Math.PI * 2);
-      ctx.fill();
+    ctx.beginPath(); ctx.arc(treeX, treeBaseY - 212 * unitH * 460, Math.max(7, h * 0.016), 0, Math.PI * 2); ctx.fill();
+    [[-18, -42, '#FF4D4D'], [16, -54, '#FFD93D'], [-10, -96, '#5CD6FF'], [12, -112, '#FF5E7E'], [0, -150, '#FFE066']].forEach(([ox, oy, col], idx) => {
+      ctx.save(); ctx.globalAlpha = 0.55 + 0.45 * (0.5 + 0.5 * Math.sin(clock * 3.0 + idx));
+      ctx.fillStyle = col; ctx.beginPath(); ctx.arc(treeX + ox * unitH * 460, treeBaseY + oy * unitH * 460, Math.max(3.5, h * 0.007), 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     });
-
-    // Distant cozy wooden cottage with warm glowing window
-    const cabW = w * 0.07, cabH = h * 0.075;
-    const cabX = w * 0.80, cabY = h * 0.57;
-    ctx.fillStyle = '#6E4730';
-    ctx.fillRect(cabX, cabY, cabW, cabH);
-    ctx.fillStyle = '#F2F7FC';
-    ctx.beginPath();
-    ctx.moveTo(cabX - cabW * 0.14, cabY);
-    ctx.lineTo(cabX + cabW * 0.5, cabY - cabH * 0.6);
-    ctx.lineTo(cabX + cabW * 1.14, cabY);
-    ctx.closePath();
-    ctx.fill();
-    ctx.fillStyle = '#FFD97D';
-    ctx.fillRect(cabX + cabW * 0.22, cabY + cabH * 0.28, cabW * 0.25, cabH * 0.36);
-
-    // Gently falling snowflakes
+    const cabW = w * 0.07, cabH = h * 0.075, cabX = w * 0.80, cabY = h * 0.57;
+    ctx.fillStyle = '#6E4730'; ctx.fillRect(cabX, cabY, cabW, cabH);
+    ctx.fillStyle = '#F2F7FC'; ctx.beginPath(); ctx.moveTo(cabX - cabW * 0.14, cabY); ctx.lineTo(cabX + cabW * 0.5, cabY - cabH * 0.6); ctx.lineTo(cabX + cabW * 1.14, cabY); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#FFD97D'; ctx.fillRect(cabX + cabW * 0.22, cabY + cabH * 0.28, cabW * 0.25, cabH * 0.36);
     ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
     for (let fl = 0; fl < 28; fl++) {
       const fx = ((w * (fl / 28)) + Math.sin(clock * 0.7 + fl) * 18 + w) % w;
       const fy = ((clock * 0.055 + fl * 0.13) % 1.0) * h;
-      ctx.beginPath();
-      ctx.arc(fx, fy, 2.4, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(fx, fy, 2.4, 0, Math.PI * 2); ctx.fill();
     }
+  } else if (state.biome === 'halloween') {
+    const mw = w * 0.08, mh = h * 0.18, mx = w * 0.13, my = h * 0.45;
+    ctx.fillStyle = '#171226';
+    ctx.fillRect(mx, my, mw, mh);
+    tri(mx - mw * 0.15, my, mx + mw * 0.5, my - mh * 0.45, mx + mw * 1.15, my, '#171226');
+    ctx.fillStyle = '#FFB84D';
+    ctx.fillRect(mx + mw * 0.18, my + mh * 0.22, mw * 0.20, mh * 0.26);
+    ctx.fillRect(mx + mw * 0.60, my + mh * 0.22, mw * 0.20, mh * 0.26);
+  } else if (state.biome === 'thanksgiving') {
+    const bw = w * 0.09, bh = h * 0.15, bx = w * 0.13, by = h * 0.49;
+    ctx.fillStyle = '#A83228'; ctx.fillRect(bx, by, bw, bh);
+    tri(bx - bw * 0.12, by, bx + bw * 0.5, by - bh * 0.45, bx + bw * 1.12, by, '#6B221C');
+    ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 2.5;
+    ctx.strokeRect(bx + bw * 0.30, by + bh * 0.35, bw * 0.40, bh * 0.62);
+    for (let lf = 0; lf < 16; lf++) {
+      const lx = ((w * (lf / 16)) + Math.sin(clock * 0.9 + lf) * 24 + w) % w;
+      const ly = ((clock * 0.06 + lf * 0.17) % 0.85) * h;
+      ctx.fillStyle = (lf % 2 === 0) ? 'rgba(224, 90, 43, 0.85)' : 'rgba(242, 184, 48, 0.85)';
+      ctx.beginPath(); ctx.ellipse(lx, ly, 5, 3, lf, 0, Math.PI * 2); ctx.fill();
+    }
+  } else if (state.biome === 'pokemon') {
+    const px = w * 0.16, py = h * 0.57, pr = Math.max(20, Math.min(w, h) * 0.045);
+    ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#E63939'; ctx.beginPath(); ctx.arc(px, py, pr, Math.PI, Math.PI * 2); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#242428'; ctx.fillRect(px - pr, py - 3, pr * 2, 6);
+    ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(px, py, pr * 0.32, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#242428'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(px, py, pr * 0.32, 0, Math.PI * 2); ctx.stroke();
+  } else if (state.biome === 'dogMan') {
+    const dw = w * 0.085, dh = h * 0.15, dx = w * 0.13, dy = h * 0.49;
+    ctx.fillStyle = '#C97D3E'; ctx.fillRect(dx, dy, dw, dh);
+    tri(dx - dw * 0.15, dy, dx + dw * 0.5, dy - dh * 0.48, dx + dw * 1.15, dy, '#2B66C4');
+    oval(dx + dw * 0.5, dy + dh * 0.62, dw * 0.20, dh * 0.36, '#241B14');
+    oval(dx + dw * 0.5, dy - dh * 0.20, dw * 0.09, dh * 0.10, '#F5CE42');
+    ctx.fillStyle = '#E03A3A';
+    ctx.fillRect(w * 0.85, h * 0.59, Math.max(12, w * 0.015), Math.max(22, h * 0.04));
   }
 
   // 3. Depth-Sorted Shy Creatures
@@ -873,7 +942,7 @@ function drawHabitat(nowSec) {
     drawCreature(c, w, h, isPausedFreeze);
   }
 
-  // 4. Foreground Grass / Kelp / Fern / Pine Sprigs
+  // 4. Foreground Grass / Accents
   if (state.biome !== 'deepSpace') {
     const bladeColors = {
       savanna: 'rgba(168, 120, 40, 0.55)',
@@ -881,7 +950,11 @@ function drawHabitat(nowSec) {
       woodlandForest: 'rgba(30, 54, 36, 0.62)',
       prehistoric: 'rgba(46, 84, 41, 0.62)',
       mythicalRealm: 'rgba(122, 217, 196, 0.45)',
-      christmasTheme: 'rgba(43, 107, 74, 0.50)'
+      christmasTheme: 'rgba(43, 107, 74, 0.50)',
+      halloween: 'rgba(61, 46, 84, 0.60)',
+      thanksgiving: 'rgba(186, 120, 48, 0.58)',
+      pokemon: 'rgba(46, 140, 64, 0.65)',
+      dogMan: 'rgba(59, 133, 50, 0.55)'
     };
     ctx.strokeStyle = bladeColors[state.biome] || 'rgba(46, 84, 41, 0.55)';
     ctx.lineWidth = Math.max(3, w * 0.0045);
@@ -948,8 +1021,7 @@ function drawCreature(c, w, h, isPausedFreeze) {
   const pop = 0.72 + 0.28 * eased;
   ctx.scale((c.facingRight ? 1 : -1) * pop, pop);
 
-  const groundedBiomes = new Set(['savanna', 'woodlandForest', 'prehistoric', 'mythicalRealm', 'christmasTheme']);
-  if (groundedBiomes.has(state.biome) && sp.zone !== 'sky') {
+  if (state.biome !== 'coralReef' && state.biome !== 'deepSpace' && sp.zone !== 'sky') {
     ctx.fillStyle = state.biome === 'christmasTheme' ? 'rgba(111, 143, 175, 0.28)' : 'rgba(0,0,0,0.18)';
     ctx.beginPath();
     ctx.ellipse(0, u * 0.42, u * 0.46, u * 0.09, 0, 0, Math.PI * 2);
@@ -999,198 +1071,146 @@ function drawArchetype(sp, u, phase) {
   const { p, s, a, arch } = sp;
   switch (arch) {
     case 'giraffe':
-      legs(-0.22*u, 0.14*u, 0.08*u, 0.09*u, 0.34*u, p);
-      oval(0, 0.05*u, 0.31*u, 0.17*u, p);
-      tri(0.12*u, -0.02*u, 0.31*u, -0.66*u, 0.43*u, -0.62*u, p);
-      tri(0.12*u, -0.02*u, 0.43*u, -0.62*u, 0.26*u, 0.06*u, p);
-      oval(-0.10*u, 0.02*u, 0.06*u, 0.05*u, s);
-      oval(0.08*u, 0.01*u, 0.05*u, 0.05*u, s);
-      oval(0.26*u, -0.32*u, 0.045*u, 0.05*u, s);
-      oval(0.41*u, -0.68*u, 0.13*u, 0.08*u, p);
-      oval(0.36*u, -0.82*u, 0.03*u, 0.03*u, s);
-      eye(0.45*u, -0.69*u, 0.026*u);
+      legs(-0.22*u, 0.14*u, 0.08*u, 0.09*u, 0.34*u, p); oval(0, 0.05*u, 0.31*u, 0.17*u, p);
+      tri(0.12*u, -0.02*u, 0.31*u, -0.66*u, 0.43*u, -0.62*u, p); tri(0.12*u, -0.02*u, 0.43*u, -0.62*u, 0.26*u, 0.06*u, p);
+      oval(-0.10*u, 0.02*u, 0.06*u, 0.05*u, s); oval(0.08*u, 0.01*u, 0.05*u, 0.05*u, s); oval(0.26*u, -0.32*u, 0.045*u, 0.05*u, s);
+      oval(0.41*u, -0.68*u, 0.13*u, 0.08*u, p); oval(0.36*u, -0.82*u, 0.03*u, 0.03*u, s); eye(0.45*u, -0.69*u, 0.026*u);
       break;
 
     case 'elephant':
-      legs(-0.30*u, 0.12*u, 0.10*u, 0.15*u, 0.32*u, p);
-      oval(-0.04*u, 0, 0.40*u, 0.27*u, p);
-      oval(0.34*u, -0.13*u, 0.19*u, 0.19*u, p);
-      ctx.strokeStyle = p;
-      ctx.lineWidth = 0.11 * u;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(0.46*u, -0.10*u);
-      ctx.quadraticCurveTo(0.62*u, 0.05*u, 0.56*u, 0.24*u);
-      ctx.stroke();
+      legs(-0.30*u, 0.12*u, 0.10*u, 0.15*u, 0.32*u, p); oval(-0.04*u, 0, 0.40*u, 0.27*u, p); oval(0.34*u, -0.13*u, 0.19*u, 0.19*u, p);
+      ctx.strokeStyle = p; ctx.lineWidth = 0.11 * u; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(0.46*u, -0.10*u); ctx.quadraticCurveTo(0.62*u, 0.05*u, 0.56*u, 0.24*u); ctx.stroke();
       oval(0.20*u, -0.14*u, 0.12*u, 0.16*u, s);
-      ctx.strokeStyle = a;
-      ctx.lineWidth = 0.045 * u;
-      ctx.beginPath();
-      ctx.moveTo(0.42*u, -0.02*u);
-      ctx.quadraticCurveTo(0.50*u, 0.05*u, 0.57*u, -0.04*u);
-      ctx.stroke();
+      ctx.strokeStyle = a; ctx.lineWidth = 0.045 * u;
+      ctx.beginPath(); ctx.moveTo(0.42*u, -0.02*u); ctx.quadraticCurveTo(0.50*u, 0.05*u, 0.57*u, -0.04*u); ctx.stroke();
       eye(0.42*u, -0.17*u, 0.028*u);
       break;
 
     case 'lion':
-      legs(-0.28*u, 0.12*u, 0.10*u, 0.11*u, 0.28*u, p);
-      oval(-0.05*u, 0.02*u, 0.35*u, 0.19*u, p);
-      oval(0.30*u, -0.13*u, 0.23*u, 0.23*u, s);
-      oval(0.34*u, -0.13*u, 0.16*u, 0.15*u, p);
-      eye(0.40*u, -0.16*u, 0.026*u);
+      legs(-0.28*u, 0.12*u, 0.10*u, 0.11*u, 0.28*u, p); oval(-0.05*u, 0.02*u, 0.35*u, 0.19*u, p);
+      oval(0.30*u, -0.13*u, 0.23*u, 0.23*u, s); oval(0.34*u, -0.13*u, 0.16*u, 0.15*u, p); eye(0.40*u, -0.16*u, 0.026*u);
       break;
 
     case 'zebra':
-      legs(-0.25*u, 0.14*u, 0.10*u, 0.09*u, 0.30*u, p);
-      oval(-0.02*u, 0.02*u, 0.34*u, 0.18*u, p);
-      oval(0.27*u, -0.20*u, 0.11*u, 0.17*u, p);
-      oval(0.37*u, -0.34*u, 0.13*u, 0.09*u, p);
-      ctx.fillStyle = s;
-      [-0.20, -0.08, 0.04, 0.16].forEach(ox => ctx.fillRect(ox*u, -0.13*u, 0.045*u, 0.27*u));
+      legs(-0.25*u, 0.14*u, 0.10*u, 0.09*u, 0.30*u, p); oval(-0.02*u, 0.02*u, 0.34*u, 0.18*u, p);
+      oval(0.27*u, -0.20*u, 0.11*u, 0.17*u, p); oval(0.37*u, -0.34*u, 0.13*u, 0.09*u, p);
+      ctx.fillStyle = s; [-0.20, -0.08, 0.04, 0.16].forEach(ox => ctx.fillRect(ox*u, -0.13*u, 0.045*u, 0.27*u));
       eye(0.41*u, -0.35*u, 0.025*u);
       break;
 
     case 'meerkat':
-      oval(0, 0.05*u, 0.14*u, 0.31*u, p);
-      oval(0.02*u, 0.06*u, 0.09*u, 0.22*u, s);
-      oval(0.02*u, -0.31*u, 0.14*u, 0.12*u, p);
-      eye(0.08*u, -0.32*u, 0.025*u);
+      oval(0, 0.05*u, 0.14*u, 0.31*u, p); oval(0.02*u, 0.06*u, 0.09*u, 0.22*u, s); oval(0.02*u, -0.31*u, 0.14*u, 0.12*u, p); eye(0.08*u, -0.32*u, 0.025*u);
       break;
 
     case 'tallBird':
-      legs(-0.06*u, 0.04*u, 0.08*u, 0.036*u, 0.36*u, s);
+    case 'pheasant':
+      legs(-0.06*u, 0.04*u, 0.08*u, 0.036*u, arch === 'pheasant' ? 0.22*u : 0.36*u, s);
+      if (arch === 'pheasant') tri(-0.20*u, -0.02*u, -0.68*u, -0.16*u, -0.18*u, 0.08*u, a);
       oval(0, 0, 0.25*u, 0.16*u, p);
-      ctx.strokeStyle = p;
-      ctx.lineWidth = 0.07*u;
-      ctx.beginPath();
-      ctx.moveTo(0.16*u, -0.05*u);
-      ctx.quadraticCurveTo(0.32*u, -0.24*u, 0.25*u, -0.46*u);
-      ctx.stroke();
-      oval(0.27*u, -0.48*u, 0.09*u, 0.08*u, p);
-      oval(0.36*u, -0.47*u, 0.06*u, 0.035*u, a);
-      eye(0.29*u, -0.49*u, 0.022*u);
+      if (arch === 'pheasant') {
+        oval(0.24*u, -0.18*u, 0.10*u, 0.09*u, s); eye(0.28*u, -0.19*u, 0.022*u);
+      } else {
+        ctx.strokeStyle = p; ctx.lineWidth = 0.07*u; ctx.beginPath(); ctx.moveTo(0.16*u, -0.05*u); ctx.quadraticCurveTo(0.32*u, -0.24*u, 0.25*u, -0.46*u); ctx.stroke();
+        oval(0.27*u, -0.48*u, 0.09*u, 0.08*u, p); oval(0.36*u, -0.47*u, 0.06*u, 0.035*u, a); eye(0.29*u, -0.49*u, 0.022*u);
+      }
       break;
 
     case 'roundBird':
     case 'cardinal':
-      oval(0, 0, 0.20*u, 0.24*u, p);
-      oval(0.03*u, 0.04*u, 0.13*u, 0.16*u, s);
-      oval(0.02*u, -0.22*u, 0.15*u, 0.13*u, p);
+    case 'witchOwl':
+      oval(0, 0, 0.20*u, 0.24*u, p); oval(0.03*u, 0.04*u, 0.13*u, 0.16*u, s); oval(0.02*u, -0.22*u, 0.15*u, 0.13*u, p);
       if (arch === 'cardinal') {
-        tri(-0.08*u, -0.32*u, 0, -0.48*u, 0.09*u, -0.32*u, p);
-        tri(0.14*u, -0.26*u, 0.26*u, -0.22*u, 0.14*u, -0.18*u, a);
+        tri(-0.08*u, -0.32*u, 0, -0.48*u, 0.09*u, -0.32*u, p); tri(0.14*u, -0.26*u, 0.26*u, -0.22*u, 0.14*u, -0.18*u, a);
+      } else if (arch === 'witchOwl') {
+        ctx.fillStyle = s; ctx.fillRect(-0.18*u, -0.36*u, 0.38*u, 0.05*u);
+        tri(-0.12*u, -0.34*u, 0.01*u, -0.64*u, 0.14*u, -0.34*u, s);
       }
       eye(0.08*u, -0.23*u, 0.025*u);
       break;
 
     case 'fish':
     case 'stripedFish':
-    case 'whaleShark': {
+    case 'whaleShark':
+    case 'flippy': {
+      if (arch === 'flippy') {
+        ctx.strokeStyle = a; ctx.lineWidth = 0.04*u;
+        ctx.beginPath(); ctx.ellipse(0, 0, 0.56*u, 0.32*u, 0, 0, Math.PI * 2); ctx.stroke();
+      }
       const swing = Math.sin(phase * 2.3) * 0.05 * u;
       tri(-0.30*u, 0, -0.54*u, -0.20*u + swing, -0.54*u, 0.20*u + swing, arch === 'fish' ? a : p);
       oval(0.02*u, 0, 0.38*u, 0.20*u, p);
       if (arch === 'stripedFish') {
-        ctx.fillStyle = s;
-        ctx.fillRect(-0.06*u, -0.17*u, 0.09*u, 0.34*u);
-        ctx.fillRect(0.14*u, -0.15*u, 0.07*u, 0.30*u);
+        ctx.fillStyle = s; ctx.fillRect(-0.06*u, -0.17*u, 0.09*u, 0.34*u); ctx.fillRect(0.14*u, -0.15*u, 0.07*u, 0.30*u);
       } else if (arch === 'whaleShark') {
         [-0.16, -0.02, 0.12].forEach(dx => oval(dx*u, -0.05*u, 0.025*u, 0.025*u, s));
+      } else if (arch === 'flippy') {
+        oval(0.16*u, -0.06*u, 0.16*u, 0.11*u, s);
       }
       eye(0.25*u, -0.04*u, 0.03*u);
       break;
     }
 
     case 'turtle':
-      oval(0.14*u, 0.18*u, 0.11*u, 0.14*u, a);
-      oval(-0.22*u, 0.16*u, 0.09*u, 0.10*u, a);
-      oval(0.39*u, -0.02*u, 0.12*u, 0.09*u, a);
-      oval(0, -0.02*u, 0.35*u, 0.21*u, p);
-      oval(0, -0.03*u, 0.23*u, 0.12*u, s);
-      eye(0.44*u, -0.03*u, 0.025*u);
+      oval(0.14*u, 0.18*u, 0.11*u, 0.14*u, a); oval(-0.22*u, 0.16*u, 0.09*u, 0.10*u, a); oval(0.39*u, -0.02*u, 0.12*u, 0.09*u, a);
+      oval(0, -0.02*u, 0.35*u, 0.21*u, p); oval(0, -0.03*u, 0.23*u, 0.12*u, s); eye(0.44*u, -0.03*u, 0.025*u);
       break;
 
     case 'manta': {
       const flap = Math.sin(phase * 1.6) * 0.08 * u;
       ctx.fillStyle = p;
-      ctx.beginPath();
-      ctx.moveTo(0.42*u, 0);
-      ctx.quadraticCurveTo(0.18*u, -0.28*u, -0.05*u, -0.42*u + flap);
-      ctx.quadraticCurveTo(-0.22*u, -0.10*u, -0.36*u, 0);
-      ctx.quadraticCurveTo(-0.22*u, 0.10*u, -0.05*u, 0.42*u - flap);
-      ctx.closePath();
-      ctx.fill();
-      oval(0.05*u, 0, 0.18*u, 0.09*u, s);
-      eye(0.28*u, -0.05*u, 0.024*u, '#FFFFFF');
+      ctx.beginPath(); ctx.moveTo(0.42*u, 0); ctx.quadraticCurveTo(0.18*u, -0.28*u, -0.05*u, -0.42*u + flap); ctx.quadraticCurveTo(-0.22*u, -0.10*u, -0.36*u, 0); ctx.quadraticCurveTo(-0.22*u, 0.10*u, -0.05*u, 0.42*u - flap); ctx.closePath(); ctx.fill();
+      oval(0.05*u, 0, 0.18*u, 0.09*u, s); eye(0.28*u, -0.05*u, 0.024*u, '#FFFFFF');
       break;
     }
 
     case 'seahorse':
-      oval(0, 0, 0.12*u, 0.19*u, p);
-      oval(0.04*u, -0.28*u, 0.12*u, 0.11*u, p);
-      ctx.fillStyle = p;
-      ctx.fillRect(0.10*u, -0.31*u, 0.14*u, 0.06*u);
-      ctx.strokeStyle = p;
-      ctx.lineWidth = 0.07*u;
-      ctx.beginPath();
-      ctx.moveTo(0, 0.16*u);
-      ctx.quadraticCurveTo(-0.10*u, 0.36*u, 0.12*u, 0.34*u);
-      ctx.stroke();
+      oval(0, 0, 0.12*u, 0.19*u, p); oval(0.04*u, -0.28*u, 0.12*u, 0.11*u, p); ctx.fillStyle = p; ctx.fillRect(0.10*u, -0.31*u, 0.14*u, 0.06*u);
+      ctx.strokeStyle = p; ctx.lineWidth = 0.07*u; ctx.beginPath(); ctx.moveTo(0, 0.16*u); ctx.quadraticCurveTo(-0.10*u, 0.36*u, 0.12*u, 0.34*u); ctx.stroke();
       eye(0.07*u, -0.29*u, 0.024*u);
       break;
 
     case 'octopus':
-      oval(0, -0.14*u, 0.22*u, 0.20*u, p);
-      ctx.strokeStyle = s;
-      ctx.lineWidth = 0.07*u;
-      ctx.lineCap = 'round';
-      for (let i = -2; i <= 2; i++) {
-        const xo = i * 0.10 * u;
-        ctx.beginPath();
-        ctx.moveTo(xo, 0);
-        ctx.quadraticCurveTo(xo + Math.sin(phase + i)*0.06*u, 0.18*u, xo*1.4, 0.28*u);
-        ctx.stroke();
-      }
+      oval(0, -0.14*u, 0.22*u, 0.20*u, p); ctx.strokeStyle = s; ctx.lineWidth = 0.07*u; ctx.lineCap = 'round';
+      for (let i = -2; i <= 2; i++) { const xo = i * 0.10 * u; ctx.beginPath(); ctx.moveTo(xo, 0); ctx.quadraticCurveTo(xo + Math.sin(phase + i)*0.06*u, 0.18*u, xo*1.4, 0.28*u); ctx.stroke(); }
       eye(0.09*u, -0.14*u, 0.028*u);
       break;
 
     case 'starfish':
-      ctx.fillStyle = p;
-      ctx.beginPath();
-      for (let i = 0; i < 10; i++) {
-        const ang = (i * Math.PI / 5) - Math.PI / 2;
-        const rad = (i % 2 === 0) ? 0.34*u : 0.15*u;
-        const x = Math.cos(ang) * rad, y = Math.sin(ang) * rad;
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-      ctx.fill();
-      oval(0, 0, 0.06*u, 0.06*u, s);
+      ctx.fillStyle = p; ctx.beginPath();
+      for (let i = 0; i < 10; i++) { const ang = (i * Math.PI / 5) - Math.PI / 2, rad = (i % 2 === 0) ? 0.34*u : 0.15*u; const x = Math.cos(ang)*rad, y = Math.sin(ang)*rad; if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+      ctx.closePath(); ctx.fill(); oval(0, 0, 0.06*u, 0.06*u, s);
       break;
 
     case 'crab':
-      oval(0, 0.02*u, 0.26*u, 0.16*u, p);
-      oval(0.26*u, -0.18*u, 0.08*u, 0.08*u, s);
-      oval(-0.26*u, -0.18*u, 0.08*u, 0.08*u, s);
-      eye(0.09*u, -0.10*u, 0.024*u);
-      eye(-0.09*u, -0.10*u, 0.024*u);
+      oval(0, 0.02*u, 0.26*u, 0.16*u, p); oval(0.26*u, -0.18*u, 0.08*u, 0.08*u, s); oval(-0.26*u, -0.18*u, 0.08*u, 0.08*u, s);
+      eye(0.09*u, -0.10*u, 0.024*u); eye(-0.09*u, -0.10*u, 0.024*u);
       break;
 
     case 'foxLike':
     case 'kitsune':
+    case 'acornSquirrel':
+    case 'eevee':
+    case 'zuzu':
       if (arch === 'kitsune') {
-        [-0.16, -0.04, 0.09].forEach(yo => {
-          oval(-0.44*u, yo*u, 0.18*u, 0.07*u, p);
-          oval(-0.58*u, yo*u, 0.05*u, 0.05*u, a);
-        });
+        [-0.16, -0.04, 0.09].forEach(yo => { oval(-0.44*u, yo*u, 0.18*u, 0.07*u, p); oval(-0.58*u, yo*u, 0.05*u, 0.05*u, a); });
+      } else if (arch === 'zuzu') {
+        oval(-0.37*u, -0.07*u, 0.09*u, 0.09*u, p);
       } else {
-        oval(-0.40*u, -0.04*u, 0.17*u, 0.10*u, p);
-        oval(-0.52*u, -0.04*u, 0.06*u, 0.07*u, s);
+        oval(-0.40*u, -0.06*u, 0.17*u, 0.12*u, p); oval(-0.52*u, -0.06*u, 0.06*u, 0.07*u, s);
       }
-      legs(-0.20*u, 0.10*u, 0.10*u, 0.08*u, 0.24*u, arch === 'kitsune' ? s : a);
+      legs(-0.20*u, 0.10*u, 0.10*u, 0.08*u, 0.24*u, (arch === 'eevee' || arch === 'zuzu') ? p : a);
       oval(-0.02*u, 0.02*u, 0.28*u, 0.16*u, p);
+      if (arch === 'eevee') oval(0.16*u, -0.06*u, 0.14*u, 0.12*u, s);
       oval(0.27*u, -0.15*u, 0.14*u, 0.12*u, p);
-      oval(0.33*u, -0.11*u, 0.09*u, 0.06*u, s);
-      tri(0.19*u, -0.23*u, 0.25*u, -0.40*u, 0.31*u, -0.23*u, arch === 'kitsune' ? s : p);
+      if (arch === 'zuzu') {
+        oval(0.19*u, -0.13*u, 0.07*u, 0.10*u, s); oval(0.27*u, -0.29*u, 0.05*u, 0.04*u, a);
+      } else {
+        tri(0.18*u, -0.23*u, 0.24*u, arch === 'eevee' ? -0.48*u : -0.40*u, 0.31*u, -0.23*u, p);
+      }
+      if (arch === 'acornSquirrel') {
+        oval(0.42*u, 0.04*u, 0.09*u, 0.10*u, s); ctx.fillStyle = '#4A2E16'; ctx.fillRect(0.33*u, -0.09*u, 0.18*u, 0.06*u);
+      }
       eye(0.32*u, -0.17*u, 0.025*u);
       break;
 
@@ -1198,348 +1218,431 @@ function drawArchetype(sp, u, phase) {
     case 'moose':
     case 'reindeer':
     case 'redNoseReindeer':
-      legs(-0.25*u, 0.14*u, 0.08*u, 0.08*u, 0.32*u, p);
-      oval(-0.02*u, 0.01*u, 0.34*u, 0.17*u, p);
-      oval(0.30*u, -0.22*u, 0.14*u, 0.12*u, p);
-      if (arch === 'moose') {
-        oval(0.22*u, -0.42*u, 0.14*u, 0.10*u, s);
-      } else if (arch === 'deer') {
-        [-0.14, 0.0, 0.10].forEach(dx => oval(dx*u, -0.02*u, 0.028*u, 0.028*u, s));
-      } else {
-        ctx.strokeStyle = s;
-        ctx.lineWidth = 0.04*u;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(0.25*u, -0.32*u);
-        ctx.lineTo(0.17*u, -0.56*u);
-        ctx.moveTo(0.21*u, -0.44*u);
-        ctx.lineTo(0.30*u, -0.51*u);
-        ctx.stroke();
-        ctx.fillStyle = a;
-        ctx.fillRect(0.15*u, -0.14*u, 0.12*u, 0.055*u);
-        if (arch === 'redNoseReindeer') {
-          oval(0.45*u, -0.21*u, 0.08*u, 0.08*u, 'rgba(255,59,59,0.35)');
-          oval(0.45*u, -0.21*u, 0.045*u, 0.045*u, a);
-        }
+      legs(-0.25*u, 0.14*u, 0.08*u, 0.08*u, 0.32*u, p); oval(-0.02*u, 0.01*u, 0.34*u, 0.17*u, p); oval(0.30*u, -0.22*u, 0.14*u, 0.12*u, p);
+      if (arch === 'moose') oval(0.22*u, -0.42*u, 0.14*u, 0.10*u, s);
+      else if (arch === 'deer') [-0.14, 0.0, 0.10].forEach(dx => oval(dx*u, -0.02*u, 0.028*u, 0.028*u, s));
+      else {
+        ctx.strokeStyle = s; ctx.lineWidth = 0.04*u; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(0.25*u, -0.32*u); ctx.lineTo(0.17*u, -0.56*u); ctx.moveTo(0.21*u, -0.44*u); ctx.lineTo(0.30*u, -0.51*u); ctx.stroke();
+        ctx.fillStyle = a; ctx.fillRect(0.15*u, -0.14*u, 0.12*u, 0.055*u);
+        if (arch === 'redNoseReindeer') { oval(0.45*u, -0.21*u, 0.08*u, 0.08*u, 'rgba(255,59,59,0.35)'); oval(0.45*u, -0.21*u, 0.045*u, 0.045*u, a); }
       }
       eye(0.35*u, -0.24*u, 0.025*u);
       break;
 
     case 'rabbit':
     case 'jackalope':
-      oval(0.20*u, -0.38*u, 0.04*u, 0.14*u, p);
-      oval(0.27*u, -0.36*u, 0.04*u, 0.13*u, a);
-      oval(-0.34*u, 0.04*u, 0.07*u, 0.07*u, s);
-      if (arch === 'jackalope') {
-        ctx.strokeStyle = a;
-        ctx.lineWidth = 0.035*u;
-        ctx.beginPath();
-        ctx.moveTo(0.26*u, -0.26*u);
-        ctx.lineTo(0.35*u, -0.52*u);
-        ctx.stroke();
-      }
-      oval(-0.02*u, 0.04*u, 0.30*u, 0.20*u, p);
-      oval(0.25*u, -0.12*u, 0.14*u, 0.13*u, p);
-      eye(0.30*u, -0.14*u, 0.026*u);
+      oval(0.20*u, -0.38*u, 0.04*u, 0.14*u, p); oval(0.27*u, -0.36*u, 0.04*u, 0.13*u, a); oval(-0.34*u, 0.04*u, 0.07*u, 0.07*u, s);
+      if (arch === 'jackalope') { ctx.strokeStyle = a; ctx.lineWidth = 0.035*u; ctx.beginPath(); ctx.moveTo(0.26*u, -0.26*u); ctx.lineTo(0.35*u, -0.52*u); ctx.stroke(); }
+      oval(-0.02*u, 0.04*u, 0.30*u, 0.20*u, p); oval(0.25*u, -0.12*u, 0.14*u, 0.13*u, p); eye(0.30*u, -0.14*u, 0.026*u);
       break;
 
     case 'bear':
     case 'polarBear':
-      legs(-0.24*u, 0.10*u, 0.12*u, 0.12*u, 0.24*u, p);
-      oval(-0.02*u, 0.02*u, 0.34*u, 0.21*u, p);
-      oval(0.26*u, -0.13*u, 0.15*u, 0.14*u, p);
-      oval(0.22*u, -0.26*u, 0.05*u, 0.05*u, p);
-      if (arch === 'polarBear') {
-        ctx.fillStyle = s;
-        ctx.fillRect(0.12*u, -0.06*u, 0.16*u, 0.08*u);
-        ctx.fillStyle = a;
-        ctx.fillRect(0.15*u, 0.01*u, 0.07*u, 0.16*u);
-      } else {
-        oval(0.35*u, -0.11*u, 0.07*u, 0.06*u, s);
-      }
+      legs(-0.24*u, 0.10*u, 0.12*u, 0.12*u, 0.24*u, p); oval(-0.02*u, 0.02*u, 0.34*u, 0.21*u, p); oval(0.26*u, -0.13*u, 0.15*u, 0.14*u, p); oval(0.22*u, -0.26*u, 0.05*u, 0.05*u, p);
+      if (arch === 'polarBear') { ctx.fillStyle = s; ctx.fillRect(0.12*u, -0.06*u, 0.16*u, 0.08*u); ctx.fillStyle = a; ctx.fillRect(0.15*u, 0.01*u, 0.07*u, 0.16*u); }
+      else oval(0.35*u, -0.11*u, 0.07*u, 0.06*u, s);
       eye(0.31*u, -0.15*u, 0.025*u);
       break;
 
     case 'moth':
-    case 'moonSprite': {
+    case 'moonSprite':
+    case 'fruitBat': {
       const fl = Math.sin(phase * 3.0) * 0.05 * u;
       if (arch === 'moonSprite') oval(0, 0, 0.34*u, 0.34*u, 'rgba(255,234,166,0.28)');
-      oval(-0.10*u, fl, 0.17*u, 0.22*u, arch === 'moonSprite' ? s : p);
-      oval(0.12*u, -fl, 0.17*u, 0.22*u, s);
-      oval(0.01*u, 0, 0.055*u, 0.17*u, arch === 'moonSprite' ? p : a);
+      oval(-0.14*u, fl, 0.18*u, 0.20*u, arch === 'moonSprite' ? s : p);
+      oval(0.14*u, -fl, 0.18*u, 0.20*u, s);
+      oval(0.0, 0, 0.08*u, 0.16*u, arch === 'moonSprite' ? p : p);
+      if (arch === 'fruitBat') { eye(-0.03*u, -0.05*u, 0.02*u, a); eye(0.04*u, -0.05*u, 0.02*u, a); }
       break;
     }
 
-    // --- PREHISTORIC DINOSAURS ---
+    // --- PREHISTORIC & CHARMANDER / LAPRAS ---
     case 'brachiosaurus':
-      legs(-0.26*u, 0.12*u, 0.08*u, 0.13*u, 0.32*u, p);
-      tri(-0.32*u, -0.04*u, -0.66*u, 0.16*u, -0.28*u, 0.14*u, p);
-      oval(-0.03*u, 0.02*u, 0.33*u, 0.20*u, p);
-      ctx.strokeStyle = p;
-      ctx.lineWidth = 0.13*u;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(0.18*u, -0.04*u);
-      ctx.quadraticCurveTo(0.28*u, -0.38*u, 0.34*u, -0.68*u);
-      ctx.stroke();
-      oval(0.40*u, -0.70*u, 0.12*u, 0.08*u, p);
-      oval(0.38*u, -0.77*u, 0.055*u, 0.045*u, s);
-      eye(0.45*u, -0.70*u, 0.025*u);
+      legs(-0.26*u, 0.12*u, 0.08*u, 0.13*u, 0.32*u, p); tri(-0.32*u, -0.04*u, -0.66*u, 0.16*u, -0.28*u, 0.14*u, p); oval(-0.03*u, 0.02*u, 0.33*u, 0.20*u, p);
+      ctx.strokeStyle = p; ctx.lineWidth = 0.13*u; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0.18*u, -0.04*u); ctx.quadraticCurveTo(0.28*u, -0.38*u, 0.34*u, -0.68*u); ctx.stroke();
+      oval(0.40*u, -0.70*u, 0.12*u, 0.08*u, p); oval(0.38*u, -0.77*u, 0.055*u, 0.045*u, s); eye(0.45*u, -0.70*u, 0.025*u);
       break;
 
     case 'triceratops':
-      legs(-0.28*u, 0.10*u, 0.10*u, 0.12*u, 0.28*u, p);
-      tri(-0.34*u, -0.04*u, -0.58*u, 0.12*u, -0.30*u, 0.14*u, p);
-      oval(-0.03*u, 0.01*u, 0.35*u, 0.21*u, p);
-      oval(0.20*u, -0.16*u, 0.13*u, 0.19*u, s);
-      oval(0.33*u, -0.11*u, 0.16*u, 0.13*u, p);
-      tri(0.35*u, -0.20*u, 0.56*u, -0.33*u, 0.39*u, -0.13*u, a);
-      tri(0.44*u, -0.13*u, 0.55*u, -0.19*u, 0.47*u, -0.07*u, a);
-      eye(0.36*u, -0.13*u, 0.025*u);
+      legs(-0.28*u, 0.10*u, 0.10*u, 0.12*u, 0.28*u, p); tri(-0.34*u, -0.04*u, -0.58*u, 0.12*u, -0.30*u, 0.14*u, p); oval(-0.03*u, 0.01*u, 0.35*u, 0.21*u, p);
+      oval(0.20*u, -0.16*u, 0.13*u, 0.19*u, s); oval(0.33*u, -0.11*u, 0.16*u, 0.13*u, p);
+      tri(0.35*u, -0.20*u, 0.56*u, -0.33*u, 0.39*u, -0.13*u, a); tri(0.44*u, -0.13*u, 0.55*u, -0.19*u, 0.47*u, -0.07*u, a); eye(0.36*u, -0.13*u, 0.025*u);
       break;
 
     case 'stegosaurus':
     case 'ankylosaurus':
     case 'spinosaurus':
       legs(-0.26*u, 0.10*u, 0.10*u, 0.11*u, 0.26*u, p);
-      if (arch === 'spinosaurus') {
-        oval(-0.03*u, -0.22*u, 0.25*u, 0.19*u, s);
-      } else {
-        [-0.22, -0.08, 0.05, 0.17].forEach(dx => {
-          tri((dx - 0.06)*u, -0.15*u, dx*u, -0.36*u, (dx + 0.06)*u, -0.15*u, s);
-        });
-      }
-      oval(-0.03*u, 0.0, 0.35*u, 0.19*u, p);
-      tri(-0.34*u, -0.05*u, -0.64*u, 0.04*u, -0.32*u, 0.10*u, p);
+      if (arch === 'spinosaurus') oval(-0.03*u, -0.22*u, 0.25*u, 0.19*u, s);
+      else [-0.22, -0.08, 0.05, 0.17].forEach(dx => tri((dx - 0.06)*u, -0.15*u, dx*u, -0.36*u, (dx + 0.06)*u, -0.15*u, s));
+      oval(-0.03*u, 0, 0.35*u, 0.19*u, p); tri(-0.34*u, -0.05*u, -0.64*u, 0.04*u, -0.32*u, 0.10*u, p);
       if (arch === 'ankylosaurus') oval(-0.64*u, 0.04*u, 0.07*u, 0.06*u, s);
-      oval(0.36*u, -0.08*u, 0.13*u, 0.10*u, p);
-      eye(0.41*u, -0.10*u, 0.024*u);
+      oval(0.36*u, -0.08*u, 0.13*u, 0.10*u, p); eye(0.41*u, -0.10*u, 0.024*u);
       break;
 
     case 'trex':
     case 'bipedDino':
     case 'parasaur':
-      legs(-0.10*u, 0.06*u, 0.10*u, 0.10*u, 0.30*u, p);
-      tri(-0.22*u, -0.10*u, -0.66*u, 0.06*u, -0.18*u, 0.12*u, p);
-      oval(0, -0.03*u, 0.26*u, 0.19*u, p);
-      oval(0.03*u, 0.02*u, 0.17*u, 0.10*u, s);
-      oval(0.28*u, -0.27*u, arch === 'trex' ? 0.18*u : 0.14*u, arch === 'trex' ? 0.13*u : 0.10*u, p);
-      if (arch === 'parasaur') {
-        ctx.strokeStyle = s;
-        ctx.lineWidth = 0.065*u;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(0.22*u, -0.33*u);
-        ctx.lineTo(-0.04*u, -0.50*u);
-        ctx.stroke();
-      }
-      ctx.fillStyle = p;
-      ctx.fillRect(0.18*u, -0.10*u, 0.11*u, 0.045*u);
-      eye(0.33*u, -0.30*u, 0.026*u);
+    case 'charmander':
+      legs(-0.10*u, 0.06*u, 0.10*u, 0.10*u, 0.30*u, p); tri(-0.22*u, -0.10*u, -0.62*u, 0.04*u, -0.18*u, 0.12*u, p);
+      if (arch === 'charmander') oval(-0.64*u, -0.02*u, 0.08*u, 0.11*u, a);
+      oval(0, -0.03*u, 0.26*u, 0.19*u, p); oval(0.04*u, 0.02*u, 0.16*u, 0.11*u, s);
+      oval(0.26*u, -0.27*u, arch === 'trex' ? 0.18*u : 0.14*u, arch === 'trex' ? 0.13*u : 0.11*u, p);
+      if (arch === 'parasaur') { ctx.strokeStyle = s; ctx.lineWidth = 0.065*u; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0.22*u, -0.33*u); ctx.lineTo(-0.04*u, -0.50*u); ctx.stroke(); }
+      ctx.fillStyle = p; ctx.fillRect(0.18*u, -0.10*u, 0.11*u, 0.045*u); eye(0.31*u, -0.30*u, 0.026*u);
       break;
 
     case 'pterosaur': {
       const flap = Math.sin(phase * 1.8) * 0.10 * u;
-      tri(0.05*u, 0, -0.36*u, -0.44*u + flap, -0.24*u, 0.08*u, p);
-      tri(0.05*u, 0, -0.22*u, 0.38*u - flap, 0.22*u, 0.06*u, s);
-      oval(0.01*u, 0, 0.19*u, 0.10*u, p);
-      tri(0.16*u, -0.13*u, -0.05*u, -0.25*u, 0.24*u, -0.04*u, s);
-      tri(0.18*u, -0.13*u, 0.56*u, -0.05*u, 0.18*u, 0.01*u, a);
+      tri(0.05*u, 0, -0.36*u, -0.44*u + flap, -0.24*u, 0.08*u, p); tri(0.05*u, 0, -0.22*u, 0.38*u - flap, 0.22*u, 0.06*u, s);
+      oval(0.01*u, 0, 0.19*u, 0.10*u, p); tri(0.16*u, -0.13*u, -0.05*u, -0.25*u, 0.24*u, -0.04*u, s); tri(0.18*u, -0.13*u, 0.56*u, -0.05*u, 0.18*u, 0.01*u, a);
       eye(0.24*u, -0.07*u, 0.024*u);
       break;
     }
 
     case 'plesiosaur':
     case 'hippocamp':
+    case 'lapras':
       oval(-0.05*u, 0.05*u, 0.29*u, 0.15*u, p);
-      oval(-0.12*u, 0.16*u, 0.10*u, 0.06*u, s);
-      oval(0.12*u, 0.16*u, 0.11*u, 0.06*u, s);
-      ctx.strokeStyle = p;
-      ctx.lineWidth = 0.10*u;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(0.16*u, -0.01*u);
-      ctx.quadraticCurveTo(0.30*u, -0.20*u, 0.32*u, -0.42*u);
-      ctx.stroke();
+      if (arch === 'lapras') oval(-0.08*u, -0.10*u, 0.22*u, 0.13*u, s);
+      oval(-0.12*u, 0.16*u, 0.10*u, 0.06*u, arch === 'lapras' ? p : s);
+      oval(0.12*u, 0.16*u, 0.11*u, 0.06*u, arch === 'lapras' ? p : s);
+      ctx.strokeStyle = p; ctx.lineWidth = 0.10*u; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0.16*u, -0.01*u); ctx.quadraticCurveTo(0.30*u, -0.20*u, 0.32*u, -0.42*u); ctx.stroke();
       oval(0.36*u, -0.44*u, 0.12*u, 0.08*u, p);
-      if (arch === 'hippocamp') {
-        ctx.strokeStyle = a;
-        ctx.lineWidth = 0.08*u;
-        ctx.beginPath();
-        ctx.moveTo(-0.32*u, 0.03*u);
-        ctx.quadraticCurveTo(-0.56*u, 0.15*u, -0.52*u, -0.16*u);
-        ctx.stroke();
-      }
+      if (arch === 'hippocamp') { ctx.strokeStyle = a; ctx.lineWidth = 0.08*u; ctx.beginPath(); ctx.moveTo(-0.32*u, 0.03*u); ctx.quadraticCurveTo(-0.56*u, 0.15*u, -0.52*u, -0.16*u); ctx.stroke(); }
       eye(0.40*u, -0.45*u, 0.024*u);
       break;
 
-    // --- MYTHICAL REALM ---
+    // --- MYTHICAL, CHARIZARD & HALLOWEEN STEED ---
     case 'unicorn':
     case 'pegasus':
-      oval(-0.41*u, -0.05*u, 0.13*u, 0.09*u, s);
+    case 'pumpkinSteed':
+      oval(-0.41*u, -0.05*u, 0.13*u, 0.09*u, arch === 'pumpkinSteed' ? p : s);
       legs(-0.25*u, 0.14*u, 0.10*u, 0.085*u, 0.30*u, p);
-      if (arch === 'pegasus') {
-        const flap = Math.sin(phase * 1.9) * 0.08 * u;
-        oval(-0.03*u, -0.28*u + flap, 0.19*u, 0.18*u, s);
-      }
-      oval(-0.03*u, 0.01*u, 0.33*u, 0.17*u, p);
-      oval(0.24*u, -0.22*u, 0.10*u, 0.16*u, p);
-      oval(0.16*u, -0.24*u, 0.05*u, 0.13*u, s);
-      oval(0.35*u, -0.35*u, 0.13*u, 0.09*u, p);
+      if (arch === 'pegasus') oval(-0.03*u, -0.28*u + Math.sin(phase * 1.9)*0.08*u, 0.19*u, 0.18*u, s);
+      oval(-0.03*u, 0.01*u, 0.33*u, 0.17*u, p); oval(0.24*u, -0.22*u, 0.10*u, 0.16*u, p); oval(0.35*u, -0.35*u, 0.13*u, 0.09*u, p);
       if (arch === 'unicorn') {
-        tri(0.35*u, -0.41*u, 0.52*u, -0.63*u, 0.43*u, -0.37*u, a);
+        oval(0.16*u, -0.24*u, 0.05*u, 0.13*u, s); tri(0.35*u, -0.41*u, 0.52*u, -0.63*u, 0.43*u, -0.37*u, a);
+      } else if (arch === 'pumpkinSteed') {
+        tri(-0.18*u, -0.14*u, -0.02*u, -0.54*u, 0.12*u, -0.14*u, p);
+        oval(0.16*u, -0.52*u, 0.11*u, 0.10*u, s); oval(0.18*u, -0.53*u, 0.03*u, 0.03*u, a);
       }
-      eye(0.39*u, -0.36*u, 0.025*u);
+      eye(0.39*u, -0.36*u, 0.025*u, arch === 'pumpkinSteed' ? a : '#1A181C');
       break;
 
     case 'dragon':
-    case 'griffin': {
-      const flap = Math.sin(phase * 1.7) * 0.07 * u;
-      tri(-0.06*u, -0.10*u, -0.30*u, -0.52*u + flap, 0.16*u, -0.24*u, s);
-      legs(-0.26*u, 0.12*u, 0.10*u, 0.11*u, 0.28*u, p);
-      tri(-0.32*u, -0.04*u, -0.64*u, 0.08*u, -0.28*u, 0.12*u, p);
-      oval(-0.02*u, 0.01*u, 0.34*u, 0.19*u, p);
-      oval(0.32*u, -0.22*u, 0.14*u, 0.12*u, arch === 'griffin' ? s : p);
-      if (arch === 'dragon') {
-        tri(0.22*u, -0.31*u, 0.12*u, -0.49*u, 0.30*u, -0.31*u, a);
-        oval(0.53*u, -0.21*u, 0.036*u, 0.036*u, a);
-      } else {
-        tri(0.42*u, -0.27*u, 0.54*u, -0.20*u, 0.42*u, -0.16*u, a);
-      }
-      eye(0.36*u, -0.24*u, 0.026*u);
+    case 'griffin':
+    case 'charizard': {
+      const flap = Math.sin(phase * 1.7) * 0.08 * u;
+      tri(-0.06*u, -0.10*u, -0.32*u, -0.56*u + flap, 0.18*u, -0.24*u, s);
+      legs(-0.26*u, 0.12*u, 0.10*u, 0.11*u, 0.28*u, p); tri(-0.32*u, -0.04*u, -0.64*u, 0.08*u, -0.28*u, 0.12*u, p);
+      if (arch === 'charizard') oval(-0.66*u, 0.04*u, 0.08*u, 0.11*u, a);
+      oval(-0.02*u, 0.01*u, 0.34*u, 0.19*u, p); oval(0.32*u, -0.23*u, 0.14*u, 0.12*u, arch === 'griffin' ? s : p);
+      if (arch === 'dragon') { tri(0.22*u, -0.31*u, 0.12*u, -0.49*u, 0.30*u, -0.31*u, a); oval(0.53*u, -0.21*u, 0.036*u, 0.036*u, a); }
+      else if (arch === 'griffin') tri(0.42*u, -0.27*u, 0.54*u, -0.20*u, 0.42*u, -0.16*u, a);
+      eye(0.36*u, -0.25*u, 0.026*u);
       break;
     }
 
     case 'phoenix': {
       const flap = Math.sin(phase * 2.1) * 0.09 * u;
       [-0.06, 0.03, 0.12].forEach(dy => oval(-0.42*u, dy*u, 0.19*u, 0.045*u, s));
-      oval(-0.01*u, -0.26*u + flap, 0.21*u, 0.18*u, p);
-      oval(0.01*u, 0, 0.25*u, 0.16*u, p);
-      oval(0.26*u, -0.17*u, 0.12*u, 0.11*u, s);
-      tri(0.35*u, -0.21*u, 0.47*u, -0.16*u, 0.35*u, -0.12*u, a);
-      eye(0.30*u, -0.19*u, 0.024*u);
+      oval(-0.01*u, -0.26*u + flap, 0.21*u, 0.18*u, p); oval(0.01*u, 0, 0.25*u, 0.16*u, p); oval(0.26*u, -0.17*u, 0.12*u, 0.11*u, s);
+      tri(0.35*u, -0.21*u, 0.47*u, -0.16*u, 0.35*u, -0.12*u, a); eye(0.30*u, -0.19*u, 0.024*u);
       break;
     }
 
-    // --- CHRISTMAS VILLAGE ---
+    // --- CHRISTMAS, HALLOWEEN & THANKSGIVING ---
     case 'snowman':
-      oval(0, 0.20*u, 0.26*u, 0.20*u, p);
-      oval(0, -0.11*u, 0.20*u, 0.17*u, p);
-      oval(0, -0.38*u, 0.15*u, 0.14*u, p);
-      ctx.fillStyle = '#22262E';
-      ctx.fillRect(-0.18*u, -0.55*u, 0.36*u, 0.05*u);
-      ctx.fillRect(-0.12*u, -0.73*u, 0.24*u, 0.19*u);
-      ctx.fillStyle = s;
-      ctx.fillRect(-0.16*u, -0.28*u, 0.32*u, 0.075*u);
-      ctx.fillRect(0.04*u, -0.23*u, 0.075*u, 0.18*u);
-      tri(0.08*u, -0.41*u, 0.27*u, -0.37*u, 0.08*u, -0.33*u, a);
-      eye(0.05*u, -0.42*u, 0.024*u);
+      oval(0, 0.20*u, 0.26*u, 0.20*u, p); oval(0, -0.11*u, 0.20*u, 0.17*u, p); oval(0, -0.38*u, 0.15*u, 0.14*u, p);
+      ctx.fillStyle = '#22262E'; ctx.fillRect(-0.18*u, -0.55*u, 0.36*u, 0.05*u); ctx.fillRect(-0.12*u, -0.73*u, 0.24*u, 0.19*u);
+      ctx.fillStyle = s; ctx.fillRect(-0.16*u, -0.28*u, 0.32*u, 0.075*u); ctx.fillRect(0.04*u, -0.23*u, 0.075*u, 0.18*u);
+      tri(0.08*u, -0.41*u, 0.27*u, -0.37*u, 0.08*u, -0.33*u, a); eye(0.05*u, -0.42*u, 0.024*u);
       break;
 
     case 'gingerbread':
-      legs(-0.16*u, 0.04*u, 0.10*u, 0.12*u, 0.26*u, p);
-      ctx.fillStyle = p;
-      ctx.fillRect(-0.34*u, -0.16*u, 0.68*u, 0.12*u);
-      oval(0, -0.03*u, 0.18*u, 0.19*u, p);
-      oval(0, -0.35*u, 0.17*u, 0.15*u, p);
-      oval(0, -0.08*u, 0.04*u, 0.04*u, a);
-      oval(0, 0.04*u, 0.04*u, 0.04*u, s);
-      eye(-0.05*u, -0.37*u, 0.024*u, s);
-      eye(0.06*u, -0.37*u, 0.024*u, s);
+      legs(-0.16*u, 0.04*u, 0.10*u, 0.12*u, 0.26*u, p); ctx.fillStyle = p; ctx.fillRect(-0.34*u, -0.16*u, 0.68*u, 0.12*u);
+      oval(0, -0.03*u, 0.18*u, 0.19*u, p); oval(0, -0.35*u, 0.17*u, 0.15*u, p); oval(0, -0.08*u, 0.04*u, 0.04*u, a); oval(0, 0.04*u, 0.04*u, 0.04*u, s);
+      eye(-0.05*u, -0.37*u, 0.024*u, s); eye(0.06*u, -0.37*u, 0.024*u, s);
       break;
 
     case 'penguin':
-      oval(0, 0.04*u, 0.22*u, 0.30*u, p);
-      oval(0.02*u, 0.06*u, 0.15*u, 0.22*u, s);
-      ctx.fillStyle = a;
-      ctx.fillRect(-0.18*u, -0.21*u, 0.36*u, 0.075*u);
-      tri(0.15*u, -0.31*u, 0.28*u, -0.27*u, 0.15*u, -0.23*u, '#F59E28');
-      eye(0.09*u, -0.31*u, 0.024*u, '#FFFFFF');
+      oval(0, 0.04*u, 0.22*u, 0.30*u, p); oval(0.02*u, 0.06*u, 0.15*u, 0.22*u, s); ctx.fillStyle = a; ctx.fillRect(-0.18*u, -0.21*u, 0.36*u, 0.075*u);
+      tri(0.15*u, -0.31*u, 0.28*u, -0.27*u, 0.15*u, -0.23*u, '#F59E28'); eye(0.09*u, -0.31*u, 0.024*u, '#FFFFFF');
       break;
 
     case 'elf':
     case 'nutcracker':
-      legs(-0.14*u, 0.04*u, 0.12*u, 0.10*u, 0.26*u, arch === 'nutcracker' ? s : a);
-      ctx.fillStyle = p;
+    case 'scarecrow':
+    case 'skeleton':
+    case 'chief':
+    case 'reporter':
+      legs(-0.14*u, 0.04*u, 0.12*u, 0.10*u, 0.26*u, arch === 'skeleton' ? p : s);
+      if (arch === 'scarecrow') { ctx.fillStyle = p; ctx.fillRect(-0.38*u, -0.18*u, 0.76*u, 0.10*u); }
+      ctx.fillStyle = arch === 'scarecrow' ? s : p;
       ctx.fillRect(-0.18*u, -0.22*u, 0.36*u, 0.38*u);
-      oval(0, -0.33*u, 0.15*u, 0.13*u, arch === 'elf' ? s : '#F5D5B8');
+      if (arch === 'skeleton') {
+        ctx.fillStyle = '#262136';
+        [-0.14, -0.04, 0.06].forEach(ry => ctx.fillRect(-0.14*u, ry*u, 0.28*u, 0.04*u));
+        oval(0, -0.20*u, 0.07*u, 0.04*u, a);
+      }
+      oval(0, -0.33*u, 0.15*u, 0.13*u, (arch === 'nutcracker') ? '#F5D5B8' : (arch === 'scarecrow' || arch === 'skeleton') ? p : s);
       if (arch === 'elf') {
-        tri(-0.17*u, -0.43*u, -0.04*u, -0.74*u, 0.16*u, -0.43*u, p);
-        oval(-0.04*u, -0.76*u, 0.045*u, 0.045*u, '#F5C842');
-      } else {
-        ctx.fillStyle = s;
-        ctx.fillRect(-0.16*u, -0.73*u, 0.32*u, 0.29*u);
-        oval(0, -0.09*u, 0.036*u, 0.036*u, a);
-        oval(0, 0.03*u, 0.036*u, 0.036*u, a);
+        tri(-0.17*u, -0.43*u, -0.04*u, -0.74*u, 0.16*u, -0.43*u, p); oval(-0.04*u, -0.76*u, 0.045*u, 0.045*u, '#F5C842');
+      } else if (arch === 'nutcracker') {
+        ctx.fillStyle = s; ctx.fillRect(-0.16*u, -0.73*u, 0.32*u, 0.29*u); oval(0, -0.09*u, 0.036*u, 0.036*u, a); oval(0, 0.03*u, 0.036*u, 0.036*u, a);
+      } else if (arch === 'scarecrow') {
+        ctx.fillStyle = a; ctx.fillRect(-0.24*u, -0.46*u, 0.48*u, 0.055*u); tri(-0.16*u, -0.44*u, 0, -0.72*u, 0.16*u, -0.44*u, a);
+      } else if (arch === 'chief') {
+        ctx.fillStyle = p; ctx.fillRect(-0.17*u, -0.53*u, 0.36*u, 0.11*u);
+        ctx.fillStyle = '#241C18'; ctx.fillRect(0.01*u, -0.29*u, 0.13*u, 0.045*u);
+        ctx.fillStyle = a; ctx.fillRect(-0.03*u, -0.18*u, 0.06*u, 0.19*u);
+      } else if (arch === 'reporter') {
+        oval(-0.05*u, -0.40*u, 0.13*u, 0.10*u, a);
+        ctx.fillStyle = '#333640'; ctx.fillRect(0.22*u, -0.16*u, 0.055*u, 0.15*u); oval(0.25*u, -0.19*u, 0.05*u, 0.05*u, '#57A8F2');
       }
       eye(0.06*u, -0.34*u, 0.023*u);
       break;
 
     case 'sleigh':
-      ctx.strokeStyle = s;
-      ctx.lineWidth = 0.05*u;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(-0.46*u, 0.18*u);
-      ctx.lineTo(0.34*u, 0.18*u);
-      ctx.quadraticCurveTo(0.48*u, 0.18*u, 0.50*u, -0.04*u);
-      ctx.stroke();
-      oval(-0.21*u, -0.12*u, 0.17*u, 0.16*u, a);
-      ctx.fillStyle = p;
-      ctx.fillRect(-0.42*u, -0.12*u, 0.76*u, 0.24*u);
-      oval(0.28*u, -0.09*u, 0.12*u, 0.13*u, p);
-      ctx.fillStyle = s;
-      ctx.fillRect(-0.38*u, -0.04*u, 0.66*u, 0.045*u);
+      ctx.strokeStyle = s; ctx.lineWidth = 0.05*u; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-0.46*u, 0.18*u); ctx.lineTo(0.34*u, 0.18*u); ctx.quadraticCurveTo(0.48*u, 0.18*u, 0.50*u, -0.04*u); ctx.stroke();
+      oval(-0.21*u, -0.12*u, 0.17*u, 0.16*u, a); ctx.fillStyle = p; ctx.fillRect(-0.42*u, -0.12*u, 0.76*u, 0.24*u);
+      oval(0.28*u, -0.09*u, 0.12*u, 0.13*u, p); ctx.fillStyle = s; ctx.fillRect(-0.38*u, -0.04*u, 0.66*u, 0.045*u);
       break;
 
-    // --- DEEP SPACE ---
+    case 'jackOLantern':
+    case 'harvestGourd':
+      ctx.fillStyle = a; ctx.fillRect(-0.05*u, -0.34*u, 0.10*u, 0.14*u);
+      oval(0, 0.02*u, 0.32*u, 0.24*u, p);
+      if (arch === 'jackOLantern') {
+        tri(-0.16*u, -0.03*u, -0.09*u, -0.13*u, -0.02*u, -0.03*u, s);
+        tri(0.04*u, -0.03*u, 0.11*u, -0.13*u, 0.18*u, -0.03*u, s);
+        oval(0.01*u, 0.09*u, 0.15*u, 0.055*u, s);
+      } else {
+        oval(0.22*u, 0.09*u, 0.15*u, 0.17*u, s);
+      }
+      break;
+
+    case 'ghost':
+      oval(0, -0.05*u, 0.24*u, 0.28*u, p);
+      [-0.14, 0, 0.14].forEach(wx => oval(wx*u, 0.20*u, 0.07*u, 0.08*u, p));
+      eye(-0.02*u, -0.11*u, 0.03*u, a); eye(0.11*u, -0.11*u, 0.03*u, a);
+      break;
+
+    case 'candyCorn':
+    case 'pumpkinPie':
+      if (arch === 'candyCorn') {
+        tri(-0.26*u, 0.24*u, 0, -0.36*u, 0.26*u, 0.24*u, s);
+        tri(-0.18*u, 0.06*u, 0, -0.36*u, 0.18*u, 0.06*u, p);
+        tri(-0.09*u, -0.15*u, 0, -0.36*u, 0.09*u, -0.15*u, a);
+        eye(-0.05*u, 0.03*u, 0.022*u); eye(0.06*u, 0.03*u, 0.022*u);
+      } else {
+        ctx.fillStyle = s; ctx.fillRect(-0.32*u, -0.15*u, 0.10*u, 0.35*u);
+        tri(-0.24*u, -0.14*u, 0.34*u, 0.06*u, -0.24*u, 0.20*u, p);
+        oval(0, -0.06*u, 0.09*u, 0.08*u, a); eye(0.09*u, 0.04*u, 0.022*u);
+      }
+      break;
+
+    case 'moonWitch':
+      ctx.strokeStyle = s; ctx.lineWidth = 0.05*u; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-0.52*u, 0.12*u); ctx.lineTo(0.44*u, -0.04*u); ctx.stroke();
+      tri(-0.46*u, 0.10*u, -0.70*u, 0, -0.66*u, 0.24*u, a);
+      tri(-0.14*u, 0.08*u, 0.02*u, -0.32*u, 0.18*u, 0.04*u, p);
+      oval(0.04*u, -0.35*u, 0.09*u, 0.09*u, a);
+      tri(-0.14*u, -0.42*u, 0.02*u, -0.70*u, 0.18*u, -0.42*u, p);
+      break;
+
+    case 'turkey':
+    case 'paradeTurkey':
+      oval(-0.10*u, -0.10*u, 0.34*u, 0.31*u, s); oval(-0.10*u, -0.09*u, 0.24*u, 0.22*u, p);
+      legs(-0.08*u, 0.06*u, 0.14*u, 0.04*u, 0.20*u, '#E69D35');
+      oval(0.01*u, 0.04*u, 0.23*u, 0.18*u, p); oval(0.23*u, -0.21*u, 0.11*u, 0.11*u, p);
+      oval(0.30*u, -0.15*u, 0.04*u, 0.065*u, '#E03E3E');
+      if (arch === 'paradeTurkey') {
+        ctx.fillStyle = a; ctx.fillRect(0.08*u, -0.34*u, 0.30*u, 0.05*u); ctx.fillRect(0.13*u, -0.52*u, 0.20*u, 0.19*u);
+      }
+      eye(0.26*u, -0.24*u, 0.024*u);
+      break;
+
+    case 'cornucopia':
+      tri(0.18*u, -0.24*u, -0.52*u, -0.04*u, 0.18*u, 0.22*u, p);
+      oval(0.19*u, -0.01*u, 0.13*u, 0.23*u, p); oval(0.28*u, 0.02*u, 0.12*u, 0.12*u, s); oval(0.36*u, 0.10*u, 0.08*u, 0.08*u, a);
+      break;
+
+    // --- POKÉMON MEADOW ---
+    case 'pikachu':
+      tri(-0.22*u, 0.04*u, -0.56*u, -0.30*u, -0.34*u, -0.06*u, p);
+      legs(-0.18*u, 0.06*u, 0.14*u, 0.10*u, 0.18*u, p);
+      oval(0, 0.03*u, 0.24*u, 0.19*u, p); oval(0.01*u, -0.26*u, 0.19*u, 0.16*u, p);
+      tri(-0.14*u, -0.36*u, -0.25*u, -0.70*u, -0.02*u, -0.38*u, p);
+      tri(0.04*u, -0.38*u, 0.20*u, -0.70*u, 0.16*u, -0.36*u, p);
+      oval(-0.23*u, -0.68*u, 0.04*u, 0.04*u, s); oval(0.19*u, -0.68*u, 0.04*u, 0.04*u, s);
+      oval(0.10*u, -0.21*u, 0.045*u, 0.045*u, a); eye(0.08*u, -0.29*u, 0.026*u);
+      break;
+
+    case 'bulbasaur':
+      legs(-0.24*u, 0.10*u, 0.10*u, 0.12*u, 0.22*u, p);
+      oval(-0.08*u, -0.20*u, 0.22*u, 0.17*u, s);
+      oval(0, 0.01*u, 0.28*u, 0.17*u, p); oval(0.22*u, -0.11*u, 0.14*u, 0.12*u, p);
+      eye(0.28*u, -0.13*u, 0.028*u, a);
+      break;
+
+    case 'squirtle':
+      oval(-0.35*u, 0.05*u, 0.11*u, 0.11*u, p);
+      legs(-0.16*u, 0.04*u, 0.12*u, 0.10*u, 0.22*u, p);
+      oval(-0.08*u, -0.01*u, 0.20*u, 0.21*u, s); oval(0, 0, 0.16*u, 0.18*u, a);
+      oval(0.10*u, -0.28*u, 0.14*u, 0.13*u, p); eye(0.15*u, -0.30*u, 0.026*u);
+      break;
+
+    case 'jigglypuff':
+      tri(-0.22*u, -0.16*u, -0.28*u, -0.42*u, -0.06*u, -0.26*u, p);
+      tri(0.06*u, -0.26*u, 0.28*u, -0.42*u, 0.22*u, -0.16*u, p);
+      oval(0, 0, 0.28*u, 0.27*u, p);
+      eye(-0.05*u, -0.05*u, 0.045*u, s); eye(0.12*u, -0.05*u, 0.045*u, s);
+      break;
+
+    case 'snorlax':
+      oval(0, 0.04*u, 0.40*u, 0.30*u, p); oval(0, 0.06*u, 0.28*u, 0.22*u, s);
+      oval(0, -0.32*u, 0.22*u, 0.16*u, p); oval(0, -0.31*u, 0.14*u, 0.11*u, s);
+      tri(-0.20*u, -0.42*u, -0.14*u, -0.56*u, -0.06*u, -0.42*u, p);
+      tri(0.06*u, -0.42*u, 0.14*u, -0.56*u, 0.20*u, -0.42*u, p);
+      ctx.fillStyle = a; ctx.fillRect(-0.08*u, -0.32*u, 0.06*u, 0.025*u); ctx.fillRect(0.03*u, -0.32*u, 0.06*u, 0.025*u);
+      break;
+
+    case 'gengar':
+      tri(-0.26*u, -0.18*u, -0.34*u, -0.48*u, -0.08*u, -0.28*u, p);
+      tri(0.08*u, -0.28*u, 0.32*u, -0.48*u, 0.26*u, -0.18*u, p);
+      oval(0, 0, 0.32*u, 0.30*u, p); oval(0.02*u, 0.06*u, 0.16*u, 0.06*u, s);
+      eye(-0.05*u, -0.10*u, 0.03*u, a); eye(0.12*u, -0.10*u, 0.03*u, a);
+      break;
+
+    case 'togepi':
+      [-0.14, 0, 0.14].forEach(sx => tri((sx - 0.07)*u, -0.22*u, sx*u, -0.44*u, (sx + 0.07)*u, -0.22*u, s));
+      oval(0, -0.13*u, 0.22*u, 0.17*u, s); oval(0, 0.09*u, 0.26*u, 0.21*u, p);
+      tri(-0.10*u, 0.12*u, -0.03*u, 0.01*u, 0.04*u, 0.12*u, a);
+      eye(-0.05*u, -0.17*u, 0.022*u); eye(0.07*u, -0.17*u, 0.022*u);
+      break;
+
+    case 'mew':
+      ctx.strokeStyle = p; ctx.lineWidth = 0.045*u; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-0.14*u, 0.06*u); ctx.quadraticCurveTo(-0.52*u, 0.10*u, -0.46*u, -0.34*u); ctx.stroke();
+      oval(-0.46*u, -0.36*u, 0.055*u, 0.045*u, p);
+      oval(0, 0.06*u, 0.17*u, 0.18*u, p); oval(0.03*u, -0.22*u, 0.15*u, 0.13*u, p);
+      eye(0.08*u, -0.23*u, 0.032*u, s);
+      break;
+
+    // --- DOG MAN PATROL ---
+    case 'dogManHero':
+    case 'barkKnight':
+      if (arch === 'barkKnight') tri(-0.06*u, -0.22*u, -0.56*u, 0.18*u, -0.04*u, 0.16*u, s);
+      legs(-0.14*u, 0.04*u, 0.12*u, 0.10*u, 0.24*u, s);
+      ctx.fillStyle = s; ctx.fillRect(-0.18*u, -0.22*u, 0.36*u, 0.36*u);
+      oval(0.06*u, -0.09*u, 0.045*u, 0.05*u, a);
+      oval(0, -0.34*u, 0.16*u, 0.14*u, p); oval(0.17*u, -0.30*u, 0.11*u, 0.08*u, p);
+      oval(0.26*u, -0.33*u, 0.035*u, 0.03*u, '#1E1A18');
+      oval(-0.12*u, -0.29*u, 0.055*u, 0.11*u, '#8F5B28');
+      ctx.fillStyle = s; ctx.fillRect(-0.16*u, -0.54*u, 0.34*u, 0.09*u);
+      oval(0.01*u, -0.50*u, 0.03*u, 0.03*u, a);
+      eye(0.06*u, -0.37*u, 0.024*u);
+      break;
+
+    case 'lilPetey':
+    case 'catKid':
+    case 'blackCat':
+      if (arch === 'catKid') tri(-0.06*u, -0.18*u, -0.48*u, 0.16*u, -0.04*u, 0.14*u, s);
+      ctx.strokeStyle = p; ctx.lineWidth = 0.07*u; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-0.18*u, 0.08*u); ctx.quadraticCurveTo(-0.38*u, 0.12*u, -0.42*u, -0.16*u); ctx.stroke();
+      legs(-0.14*u, 0.04*u, 0.12*u, 0.09*u, 0.22*u, p);
+      oval(0, -0.02*u, 0.18*u, 0.18*u, p); oval(0, -0.31*u, 0.18*u, 0.15*u, p);
+      tri(-0.16*u, -0.40*u, -0.18*u, -0.60*u, -0.02*u, -0.43*u, p);
+      tri(0.02*u, -0.43*u, 0.18*u, -0.60*u, 0.16*u, -0.40*u, p);
+      if (arch === 'blackCat') {
+        ctx.fillStyle = s; ctx.fillRect(-0.18*u, -0.48*u, 0.36*u, 0.045*u);
+        tri(-0.11*u, -0.47*u, 0, -0.73*u, 0.11*u, -0.47*u, s);
+        eye(0.08*u, -0.31*u, 0.028*u, a);
+      } else {
+        ctx.fillStyle = arch === 'catKid' ? a : s;
+        ctx.fillRect(-0.13*u, -0.08*u, 0.26*u, 0.038*u); ctx.fillRect(-0.13*u, 0.01*u, 0.26*u, 0.038*u);
+        if (arch === 'catKid') ctx.fillRect(-0.10*u, -0.36*u, 0.25*u, 0.075*u);
+        eye(0.08*u, -0.32*u, 0.024*u, arch === 'catKid' ? '#FFFFFF' : '#1A181C');
+      }
+      break;
+
+    case 'eightyHD':
+    case 'lightningDude':
+      if (arch === 'lightningDude') tri(-0.10*u, -0.22*u, -0.54*u, 0.18*u, -0.06*u, 0.14*u, s);
+      legs(-0.14*u, 0.04*u, 0.14*u, 0.10*u, 0.22*u, s);
+      ctx.fillStyle = p; ctx.fillRect(-0.22*u, -0.24*u, 0.44*u, 0.40*u);
+      oval(0, -0.34*u, 0.18*u, 0.14*u, p);
+      ctx.fillStyle = s; ctx.fillRect(-0.02*u, -0.60*u, 0.04*u, 0.14*u);
+      oval(0, -0.61*u, 0.05*u, 0.05*u, a);
+      ctx.fillStyle = '#1D2733'; ctx.fillRect(-0.08*u, -0.38*u, 0.22*u, 0.08*u);
+      oval(0.07*u, -0.34*u, 0.026*u, 0.026*u, a);
+      if (arch === 'lightningDude') tri(-0.04*u, -0.14*u, 0.08*u, -0.04*u, -0.02*u, 0.08*u, a);
+      break;
+
+    case 'supaCopter':
+      ctx.fillStyle = s; ctx.fillRect(-0.48*u, -0.42*u, 0.96*u, 0.045*u);
+      ctx.fillRect(-0.03*u, -0.38*u, 0.06*u, 0.12*u);
+      tri(-0.34*u, -0.14*u, 0, -0.32*u, 0.34*u, -0.14*u, s);
+      ctx.fillStyle = p; ctx.fillRect(-0.28*u, -0.14*u, 0.56*u, 0.34*u);
+      oval(0.13*u, 0.06*u, 0.09*u, 0.12*u, '#261C14');
+      oval(-0.10*u, 0.0*u, 0.055*u, 0.06*u, a);
+      break;
+
+    // --- DEEP SPACE & DEFAULTS ---
     case 'ringedPlanet':
-      oval(0, 0, 0.26*u, 0.26*u, p);
-      ctx.strokeStyle = a;
-      ctx.lineWidth = 0.06*u;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, 0.52*u, 0.10*u, -0.18, 0, Math.PI * 2);
-      ctx.stroke();
+      oval(0, 0, 0.26*u, 0.26*u, p); ctx.strokeStyle = a; ctx.lineWidth = 0.06*u;
+      ctx.beginPath(); ctx.ellipse(0, 0, 0.52*u, 0.10*u, -0.18, 0, Math.PI * 2); ctx.stroke();
       break;
 
     case 'galaxy':
-      oval(0, 0, 0.44*u, 0.26*u, p + '66');
-      oval(0, 0, 0.30*u, 0.17*u, s + '99');
-      oval(0, 0, 0.13*u, 0.10*u, a);
+      oval(0, 0, 0.44*u, 0.26*u, p + '66'); oval(0, 0, 0.30*u, 0.17*u, s + '99'); oval(0, 0, 0.13*u, 0.10*u, a);
       break;
 
     case 'comet':
-      tri(0.18*u, -0.06*u, -0.56*u, 0.16*u, 0.18*u, 0.08*u, s + '88');
-      oval(0.20*u, 0, 0.14*u, 0.14*u, p);
-      oval(0.20*u, 0, 0.08*u, 0.08*u, a);
+      tri(0.18*u, -0.06*u, -0.56*u, 0.16*u, 0.18*u, 0.08*u, s + '88'); oval(0.20*u, 0, 0.14*u, 0.14*u, p); oval(0.20*u, 0, 0.08*u, 0.08*u, a);
       break;
 
     case 'astronaut':
-      ctx.fillStyle = a;
-      ctx.fillRect(-0.22*u, -0.12*u, 0.14*u, 0.28*u);
-      oval(0, 0.05*u, 0.17*u, 0.21*u, p);
-      oval(0.01*u, -0.24*u, 0.16*u, 0.15*u, p);
-      oval(0.06*u, -0.24*u, 0.10*u, 0.09*u, s);
+      ctx.fillStyle = a; ctx.fillRect(-0.22*u, -0.12*u, 0.14*u, 0.28*u); oval(0, 0.05*u, 0.17*u, 0.21*u, p); oval(0.01*u, -0.24*u, 0.16*u, 0.15*u, p); oval(0.06*u, -0.24*u, 0.10*u, 0.09*u, s);
       break;
 
     case 'station':
-      ctx.fillStyle = s;
-      ctx.fillRect(-0.48*u, -0.12*u, 0.28*u, 0.24*u);
-      ctx.fillRect(0.20*u, -0.12*u, 0.28*u, 0.24*u);
-      oval(0, 0, 0.18*u, 0.18*u, p);
-      oval(0, 0, 0.07*u, 0.07*u, a);
+      ctx.fillStyle = s; ctx.fillRect(-0.48*u, -0.12*u, 0.28*u, 0.24*u); ctx.fillRect(0.20*u, -0.12*u, 0.28*u, 0.24*u); oval(0, 0, 0.18*u, 0.18*u, p); oval(0, 0, 0.07*u, 0.07*u, a);
       break;
 
     case 'cluster':
-      [[-0.16, -0.08, 0.07], [0.12, -0.12, 0.09], [0.04, 0.12, 0.08], [-0.08, 0.13, 0.06]].forEach(([dx, dy, r]) => {
-        oval(dx*u, dy*u, r*u, r*u, p);
-      });
+      [[-0.16, -0.08, 0.07], [0.12, -0.12, 0.09], [0.04, 0.12, 0.08], [-0.08, 0.13, 0.06]].forEach(([dx, dy, r]) => oval(dx*u, dy*u, r*u, r*u, p));
       break;
 
     case 'orb':
-      oval(0, 0, 0.24*u, 0.24*u, p);
-      oval(-0.05*u, -0.06*u, 0.06*u, 0.06*u, s);
-      oval(0.08*u, 0.06*u, 0.045*u, 0.045*u, s);
+      oval(0, 0, 0.24*u, 0.24*u, p); oval(-0.05*u, -0.06*u, 0.06*u, 0.06*u, s); oval(0.08*u, 0.06*u, 0.045*u, 0.045*u, s);
+      break;
+
+    case 'wizardToad':
+    case 'orchardHedgehog':
+      oval(-0.02*u, 0.04*u, 0.32*u, 0.20*u, p);
+      if (arch === 'orchardHedgehog') oval(-0.06*u, -0.20*u, 0.11*u, 0.10*u, a);
+      oval(0.26*u, -0.12*u, 0.14*u, 0.13*u, arch === 'orchardHedgehog' ? s : p);
+      if (arch === 'wizardToad') tri(0.12*u, -0.22*u, 0.26*u, -0.54*u, 0.40*u, -0.22*u, s);
+      eye(0.32*u, -0.14*u, 0.025*u);
+      break;
+
+    case 'barnMouse':
+    case 'mummyPup':
+      legs(-0.24*u, 0.12*u, 0.10*u, 0.10*u, 0.24*u, p);
+      oval(-0.02*u, 0.02*u, 0.34*u, 0.20*u, p);
+      oval(0.28*u, -0.14*u, 0.14*u, 0.13*u, p);
+      if (arch === 'barnMouse') {
+        oval(0.24*u, -0.28*u, 0.07*u, 0.07*u, a); oval(0.46*u, -0.09*u, 0.07*u, 0.035*u, s);
+      } else {
+        ctx.fillStyle = s; [-0.20, -0.04, 0.10].forEach(sx => ctx.fillRect(sx*u, -0.16*u, 0.045*u, 0.34*u));
+        ctx.fillStyle = a; ctx.fillRect(0.16*u, -0.10*u, 0.12*u, 0.055*u);
+      }
+      eye(0.34*u, -0.16*u, 0.026*u);
       break;
 
     default:
@@ -1553,48 +1656,44 @@ function drawArchetype(sp, u, phase) {
 
 function drawWeatherHaze(style, intensity, w, h, clock) {
   if (style === 'dustyHarmattan') {
-    ctx.fillStyle = `rgba(212, 155, 84, ${(0.52 * intensity).toFixed(2)})`;
-    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = `rgba(212, 155, 84, ${(0.52 * intensity).toFixed(2)})`; ctx.fillRect(0, 0, w, h);
     drawClouds(w, h, `rgba(232, 190, 130, ${(0.42 * intensity).toFixed(2)})`, clock, 44);
   } else if (style === 'murkySilt') {
-    ctx.fillStyle = `rgba(22, 78, 84, ${(0.58 * intensity).toFixed(2)})`;
-    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = `rgba(22, 78, 84, ${(0.58 * intensity).toFixed(2)})`; ctx.fillRect(0, 0, w, h);
     drawClouds(w, h, `rgba(78, 140, 138, ${(0.38 * intensity).toFixed(2)})`, clock, 30);
   } else if (style === 'woodlandFog') {
-    ctx.fillStyle = `rgba(206, 217, 210, ${(0.54 * intensity).toFixed(2)})`;
-    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = `rgba(206, 217, 210, ${(0.54 * intensity).toFixed(2)})`; ctx.fillRect(0, 0, w, h);
     drawClouds(w, h, `rgba(255, 255, 255, ${(0.46 * intensity).toFixed(2)})`, clock, 22);
   } else if (style === 'cosmicStatic') {
-    ctx.fillStyle = `rgba(36, 27, 69, ${(0.54 * intensity).toFixed(2)})`;
-    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = `rgba(36, 27, 69, ${(0.54 * intensity).toFixed(2)})`; ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = `rgba(140, 224, 255, ${(0.18 * intensity).toFixed(2)})`;
-    for (let b = 0; b < 14; b++) {
-      const y = ((b / 14 + clock * 0.09) % 1.0) * h;
-      ctx.fillRect(0, y, w, 4);
-    }
+    for (let b = 0; b < 14; b++) ctx.fillRect(0, ((b / 14 + clock * 0.09) % 1.0) * h, w, 4);
   } else if (style === 'prehistoricMist') {
-    ctx.fillStyle = `rgba(184, 196, 180, ${(0.56 * intensity).toFixed(2)})`;
-    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = `rgba(184, 196, 180, ${(0.56 * intensity).toFixed(2)})`; ctx.fillRect(0, 0, w, h);
     drawClouds(w, h, `rgba(230, 237, 226, ${(0.46 * intensity).toFixed(2)})`, clock, 24);
   } else if (style === 'enchantedShimmerFog') {
-    ctx.fillStyle = `rgba(115, 82, 158, ${(0.54 * intensity).toFixed(2)})`;
-    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = `rgba(115, 82, 158, ${(0.54 * intensity).toFixed(2)})`; ctx.fillRect(0, 0, w, h);
     drawClouds(w, h, `rgba(224, 194, 255, ${(0.42 * intensity).toFixed(2)})`, clock, 22);
   } else if (style === 'christmasBlizzard') {
-    ctx.fillStyle = `rgba(220, 234, 247, ${(0.60 * intensity).toFixed(2)})`;
-    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = `rgba(220, 234, 247, ${(0.60 * intensity).toFixed(2)})`; ctx.fillRect(0, 0, w, h);
     drawClouds(w, h, `rgba(255, 255, 255, ${(0.52 * intensity).toFixed(2)})`, clock, 54);
-    ctx.strokeStyle = `rgba(255, 255, 255, ${(0.68 * intensity).toFixed(2)})`;
-    ctx.lineWidth = 2.6;
-    ctx.lineCap = 'round';
+    ctx.strokeStyle = `rgba(255, 255, 255, ${(0.68 * intensity).toFixed(2)})`; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
     for (let s = 0; s < 26; s++) {
-      const sx = (clock * 230 + s * 73) % w;
-      const sy = h * (s / 26);
-      ctx.beginPath();
-      ctx.moveTo(sx, sy);
-      ctx.lineTo(sx + 28, sy + 9);
-      ctx.stroke();
+      const sx = (clock * 230 + s * 73) % w, sy = h * (s / 26);
+      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + 28, sy + 9); ctx.stroke();
     }
+  } else if (style === 'spookyCobwebFog') {
+    ctx.fillStyle = `rgba(56, 32, 77, ${(0.58 * intensity).toFixed(2)})`; ctx.fillRect(0, 0, w, h);
+    drawClouds(w, h, `rgba(124, 217, 146, ${(0.34 * intensity).toFixed(2)})`, clock, 28);
+  } else if (style === 'autumnGust') {
+    ctx.fillStyle = `rgba(201, 130, 66, ${(0.50 * intensity).toFixed(2)})`; ctx.fillRect(0, 0, w, h);
+    drawClouds(w, h, `rgba(240, 186, 117, ${(0.40 * intensity).toFixed(2)})`, clock, 48);
+  } else if (style === 'tallGrassRustle') {
+    ctx.fillStyle = `rgba(109, 184, 120, ${(0.50 * intensity).toFixed(2)})`; ctx.fillRect(0, 0, w, h);
+    drawClouds(w, h, `rgba(255, 240, 138, ${(0.40 * intensity).toFixed(2)})`, clock, 44);
+  } else if (style === 'comicChaosCloud') {
+    ctx.fillStyle = `rgba(214, 207, 194, ${(0.56 * intensity).toFixed(2)})`; ctx.fillRect(0, 0, w, h);
+    drawClouds(w, h, `rgba(255, 255, 255, ${(0.50 * intensity).toFixed(2)})`, clock, 50);
   }
 }
 
@@ -1832,13 +1931,14 @@ async function beginSession(demo) {
   } else {
     stopRealMicrophone();
   }
+  // Always start a fresh quiet game with 0 leftover animals from prior runs
+  resetQuietGame(false);
   state.isListening = true;
   state.chromeHidden = false;
   document.getElementById('topBar').classList.remove('chrome-hidden');
   document.getElementById('bottomBar').classList.remove('chrome-hidden');
   document.getElementById('welcomeCardWrap').classList.add('hidden');
   document.getElementById('bottomBar').classList.remove('hidden');
-  resetSpawnTimerForBiome();
   syncDemoControls();
   requestWakeLock();
 }
@@ -1848,6 +1948,8 @@ function endSession() {
   state.chromeHidden = false;
   stopRealMicrophone();
   releaseWakeLock();
+  // Clear active visitors when ending a run so animals never persist into the next game
+  resetQuietGame(false);
   document.getElementById('topBar').classList.remove('chrome-hidden');
   document.getElementById('bottomBar').classList.remove('chrome-hidden');
   document.getElementById('bottomBar').classList.add('hidden');
@@ -1862,6 +1964,10 @@ document.getElementById('btnStartDemo').onclick = () => {
   state.spawnInterval = 9.0;
   document.getElementById('paceSelect').value = '9';
   beginSession(true);
+};
+document.getElementById('btnResetGame').onclick = e => {
+  e.stopPropagation();
+  resetQuietGame(true);
 };
 document.getElementById('btnEndSession').onclick = e => {
   e.stopPropagation();
@@ -1960,10 +2066,17 @@ document.getElementById('toggleDemoMode').onchange = async e => {
 };
 
 document.getElementById('btnResetScene').onclick = () => {
-  state.herds[state.biome] = [];
-  resetSpawnTimerForBiome();
-  renderBiomeTabs();
+  resetQuietGame(true);
   closeModal('settingsModal');
+};
+
+document.getElementById('btnResetSpottedSettings').onclick = () => {
+  resetSpottedCollection();
+  closeModal('settingsModal');
+};
+
+document.getElementById('btnResetSpottedModal').onclick = () => {
+  resetSpottedCollection();
 };
 
 document.getElementById('btnOpenCalibration').onclick = () => {

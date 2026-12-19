@@ -30,12 +30,12 @@ enum CreatureRarity: String, Codable, CaseIterable, Identifiable {
 // MARK: - Creature Placement Zone
 
 enum HabitatZone: String, Codable {
-    case ground      // Lower meadow / savanna grass / seabed / snowdrift
-    case midWater    // Mid-height swim / tall giraffe / brachiosaurus / tree branch
-    case skyOrCanopy // Upper canopy / soaring bird / pterosaur / Santa's sleigh / deep space
+    case ground      // Lower meadow / savanna grass / seabed / snowdrift / city lawn
+    case midWater    // Mid-height swim / tall giraffe / brachiosaurus / robot / tree branch
+    case skyOrCanopy // Upper canopy / soaring bird / broomstick / Charizard / Supa Copter
 }
 
-// MARK: - Creature Visual Archetype (for custom vector Canvas drawing)
+// MARK: - Creature Visual Archetype (132 Distinct Archetypes across 11 Biomes)
 
 enum CreatureArchetype: String, Codable {
     // 1. Savanna (12)
@@ -72,6 +72,26 @@ enum CreatureArchetype: String, Codable {
     case snowman, gingerbread, scarfPenguin, holidayElf, winterCardinal, arcticBunny
     case reindeer, polarBear, nutcracker, snowyOwl
     case redNoseReindeer, santaSleigh
+
+    // 8. Halloween Hollow (12)
+    case jackOLantern, friendlyGhost, blackCat, fruitBat, candyCorn, wizardToad
+    case scarecrow, mummyPup, witchOwl, friendlySkeleton
+    case pumpkinSteed, moonWitch
+
+    // 9. Thanksgiving Harvest (12)
+    case acornSquirrel, harvestGourd, orchardHedgehog, pheasant, barnMouse, woodchuck
+    case turkey, autumnFox, harvestStag, pumpkinPie
+    case cornucopia, paradeTurkey
+
+    // 10. Pokémon Meadow (12)
+    case pikachu, eevee, bulbasaur, charmander, squirtle, jigglypuff
+    case snorlax, gengar, togepi, lapras
+    case charizard, mew
+
+    // 11. Dog Man Patrol (12)
+    case dogManHero, lilPetey, eightyHD, chief, zuzu, reporter
+    case petey, barkKnight, catKid, lightningDude
+    case flippy, supaCopter
 }
 
 // MARK: - Creature Species Definition
@@ -104,9 +124,13 @@ enum WeatherHazeStyle: String, Codable {
     case prehistoricMist      // Prehistoric Valley: steamy river mist & volcanic haze
     case enchantedShimmerFog  // Mythical Realm: swirling lavender illusion veil
     case christmasBlizzard    // Christmas Village: blowing winter snow squall
+    case spookyCobwebFog      // Halloween Hollow: eerie green-violet cauldron mist
+    case autumnGust           // Thanksgiving Harvest: blustery amber wind & swirling leaves
+    case tallGrassRustle      // Pokémon Meadow: crackling electric static & rustling leaves
+    case comicChaosCloud      // Dog Man Patrol: swirling cartoon dust clouds
 }
 
-// MARK: - Seven Polished Biomes
+// MARK: - Eleven Polished Biomes
 
 enum BiomeType: String, Codable, CaseIterable, Identifiable {
     case savanna = "savanna"
@@ -116,6 +140,10 @@ enum BiomeType: String, Codable, CaseIterable, Identifiable {
     case prehistoric = "prehistoric"
     case mythicalRealm = "mythicalRealm"
     case christmasTheme = "christmasTheme"
+    case halloween = "halloween"
+    case thanksgiving = "thanksgiving"
+    case pokemon = "pokemon"
+    case dogMan = "dogMan"
 
     var id: String { rawValue }
 
@@ -128,6 +156,10 @@ enum BiomeType: String, Codable, CaseIterable, Identifiable {
         case .prehistoric: return "Prehistoric Valley"
         case .mythicalRealm: return "Mythical Realm"
         case .christmasTheme: return "Christmas Village"
+        case .halloween: return "Halloween Hollow"
+        case .thanksgiving: return "Thanksgiving Harvest"
+        case .pokemon: return "Pokémon Meadow"
+        case .dogMan: return "Dog Man Patrol"
         }
     }
 
@@ -140,6 +172,10 @@ enum BiomeType: String, Codable, CaseIterable, Identifiable {
         case .prehistoric: return "Triceratops, brachiosaurs & gentle dinosaurs"
         case .mythicalRealm: return "Unicorns, pegasus, phoenixes & sleepy dragons"
         case .christmasTheme: return "Reindeer, snowmen & Santa's sleigh under the aurora"
+        case .halloween: return "Friendly ghosts, pumpkins & witch cats by moonlight"
+        case .thanksgiving: return "Turkeys, pumpkins, acorns & falling autumn leaves"
+        case .pokemon: return "Pikachu, Eevee, Snorlax & shy pocket monsters"
+        case .dogMan: return "Dog Man, Li'l Petey, 80-HD & the Supa Buddies"
         }
     }
 
@@ -152,6 +188,10 @@ enum BiomeType: String, Codable, CaseIterable, Identifiable {
         case .prehistoric: return "leaf.fill"
         case .mythicalRealm: return "wand.and.stars"
         case .christmasTheme: return "snowflake"
+        case .halloween: return "moon.stars.fill"
+        case .thanksgiving: return "carrot.fill"
+        case .pokemon: return "bolt.circle.fill"
+        case .dogMan: return "shield.lefthalf.filled"
         }
     }
 
@@ -164,6 +204,10 @@ enum BiomeType: String, Codable, CaseIterable, Identifiable {
         case .prehistoric: return .prehistoricMist
         case .mythicalRealm: return .enchantedShimmerFog
         case .christmasTheme: return .christmasBlizzard
+        case .halloween: return .spookyCobwebFog
+        case .thanksgiving: return .autumnGust
+        case .pokemon: return .tallGrassRustle
+        case .dogMan: return .comicChaosCloud
         }
     }
 
@@ -176,6 +220,10 @@ enum BiomeType: String, Codable, CaseIterable, Identifiable {
         case .prehistoric: return "Steamy river mist rolled over the valley… quiet down so the dinosaurs stay."
         case .mythicalRealm: return "Enchanted lavender fog veiled the realm… whisper softly so magic returns."
         case .christmasTheme: return "A snowy flurry blew across the village… keep cozy and calm to clear the sky."
+        case .halloween: return "Spooky cauldron mist crept into the hollow… whisper softly so friendly ghosts stay!"
+        case .thanksgiving: return "A blustery autumn gust swirled the leaves… calm voices keep the harvest cozy."
+        case .pokemon: return "The tall grass is rustling too loudly… stay quiet like a trainer so Pokémon appear!"
+        case .dogMan: return "A loud comic ruckus stirred up dust… keep the city calm for Dog Man & Li'l Petey!"
         }
     }
 
@@ -188,6 +236,10 @@ enum BiomeType: String, Codable, CaseIterable, Identifiable {
         case .prehistoric: return Color(hex: 0x3E7B70)
         case .mythicalRealm: return Color(hex: 0x362266)
         case .christmasTheme: return Color(hex: 0x0D2240)
+        case .halloween: return Color(hex: 0x1E1236)
+        case .thanksgiving: return Color(hex: 0xC4652D)
+        case .pokemon: return Color(hex: 0x348CE8)
+        case .dogMan: return Color(hex: 0x2876F0)
         }
     }
 
@@ -200,6 +252,10 @@ enum BiomeType: String, Codable, CaseIterable, Identifiable {
         case .prehistoric: return Color(hex: 0xE8C787)
         case .mythicalRealm: return Color(hex: 0xD488B8)
         case .christmasTheme: return Color(hex: 0x265578)
+        case .halloween: return Color(hex: 0x7A3E68)
+        case .thanksgiving: return Color(hex: 0xF7D488)
+        case .pokemon: return Color(hex: 0xBDE8FA)
+        case .dogMan: return Color(hex: 0x8ED2FF)
         }
     }
 
@@ -212,6 +268,10 @@ enum BiomeType: String, Codable, CaseIterable, Identifiable {
         case .prehistoric: return Color(hex: 0x4B6B3B)
         case .mythicalRealm: return Color(hex: 0x315955)
         case .christmasTheme: return Color(hex: 0xE6F1FA)
+        case .halloween: return Color(hex: 0x262136)
+        case .thanksgiving: return Color(hex: 0x7D552E)
+        case .pokemon: return Color(hex: 0x56B559)
+        case .dogMan: return Color(hex: 0x56A649)
         }
     }
 
@@ -220,12 +280,13 @@ enum BiomeType: String, Codable, CaseIterable, Identifiable {
     }
 }
 
-// MARK: - Complete 84-Creature Catalog (12 per Biome across 7 Biomes)
+// MARK: - Complete 132-Creature Catalog (12 per Biome across 11 Biomes)
 
 enum BiomeCatalog {
     static let allSpecies: [CreatureSpecies] =
         savannaSpecies + reefSpecies + forestSpecies + spaceSpecies +
-        prehistoricSpecies + mythicalSpecies + christmasSpecies
+        prehistoricSpecies + mythicalSpecies + christmasSpecies +
+        halloweenSpecies + thanksgivingSpecies + pokemonSpecies + dogManSpecies
 
     static func species(for biome: BiomeType) -> [CreatureSpecies] {
         switch biome {
@@ -236,6 +297,10 @@ enum BiomeCatalog {
         case .prehistoric: return prehistoricSpecies
         case .mythicalRealm: return mythicalSpecies
         case .christmasTheme: return christmasSpecies
+        case .halloween: return halloweenSpecies
+        case .thanksgiving: return thanksgivingSpecies
+        case .pokemon: return pokemonSpecies
+        case .dogMan: return dogManSpecies
         }
     }
 
@@ -349,6 +414,70 @@ enum BiomeCatalog {
         CreatureSpecies(id: "xms_snowyowl", name: "Aurora Snowy Owl", biome: .christmasTheme, rarity: .uncommon, zone: .skyOrCanopy, archetype: .snowyOwl, scale: 0.96, primaryHex: 0xFAFDFE, secondaryHex: 0x8A99AD, accentHex: 0xF2C12E, cozyFact: "Snowy owls glide silently beneath northern lights on soft white-feathered wings."),
         CreatureSpecies(id: "xms_rudolph", name: "Red-Nosed Reindeer", biome: .christmasTheme, rarity: .rare, zone: .ground, archetype: .redNoseReindeer, scale: 1.16, primaryHex: 0xA8744F, secondaryHex: 0xF5DEC2, accentHex: 0xFF3B3B, cozyFact: "His warm glowing nose lights a gentle path through misty winter skies when everyone is tucked in."),
         CreatureSpecies(id: "xms_sleigh", name: "Santa's Starlight Sleigh", biome: .christmasTheme, rarity: .rare, zone: .skyOrCanopy, archetype: .santaSleigh, scale: 1.34, primaryHex: 0xC92A2A, secondaryHex: 0xF2C94C, accentHex: 0xFAF7F2, cozyFact: "You only spot the starlight sleigh gliding overhead when the whole house is hushed and peaceful!")
+    ]
+
+    // 8. Halloween Hollow (12)
+    static let halloweenSpecies: [CreatureSpecies] = [
+        CreatureSpecies(id: "hal_pumpkin", name: "Smiling Jack-o'-Lantern", biome: .halloween, rarity: .common, zone: .ground, archetype: .jackOLantern, scale: 0.88, primaryHex: 0xF27924, secondaryHex: 0xFFF394, accentHex: 0x3D7A3A, cozyFact: "Friendly jack-o'-lanterns glow warmest on crisp October nights when trick-or-treaters whisper."),
+        CreatureSpecies(id: "hal_ghost", name: "Shy Sheet Ghost", biome: .halloween, rarity: .common, zone: .midWater, archetype: .friendlyGhost, scale: 0.90, primaryHex: 0xF5F8FF, secondaryHex: 0xD6E4FF, accentHex: 0x22202E, cozyFact: "This bashful little ghost floats silently out from behind tombstones whenever the room is calm."),
+        CreatureSpecies(id: "hal_cat", name: "Witch's Midnight Cat", biome: .halloween, rarity: .common, zone: .ground, archetype: .blackCat, scale: 0.88, primaryHex: 0x23202E, secondaryHex: 0x7E4BC4, accentHex: 0x7CF29C, cozyFact: "Wearing a tiny crooked witch hat, midnight cats purr softly by the hearth after moonlight strolls."),
+        CreatureSpecies(id: "hal_bat", name: "Velvet Fruit Bat", biome: .halloween, rarity: .common, zone: .skyOrCanopy, archetype: .fruitBat, scale: 0.82, primaryHex: 0x4E3869, secondaryHex: 0x7B59A3, accentHex: 0xFFD966, cozyFact: "Little fruit bats wrap their wings around themselves like cozy umbrellas when taking daytime naps."),
+        CreatureSpecies(id: "hal_candycorn", name: "Candy Corn Sprite", biome: .halloween, rarity: .common, zone: .ground, archetype: .candyCorn, scale: 0.76, primaryHex: 0xFF8826, secondaryHex: 0xFFD93B, accentHex: 0xFFFFFF, cozyFact: "Sweet candy corn sprites hop quietly out of treat bowls when nobody is making a racket."),
+        CreatureSpecies(id: "hal_toad", name: "Wizard Toad", biome: .halloween, rarity: .common, zone: .ground, archetype: .wizardToad, scale: 0.78, primaryHex: 0x5BA358, secondaryHex: 0x6B42B8, accentHex: 0xF5D442, cozyFact: "Perched beside warm bubbling cauldrons, wizard toads blink slowly and practice silent spells."),
+        CreatureSpecies(id: "hal_scarecrow", name: "Patchwork Scarecrow", biome: .halloween, rarity: .uncommon, zone: .ground, archetype: .scarecrow, scale: 1.08, primaryHex: 0xD99E5B, secondaryHex: 0x52739E, accentHex: 0x7A4B2A, cozyFact: "Stuffed with sweet autumn hay, this friendly scarecrow loves peaceful moonlit pumpkin patches."),
+        CreatureSpecies(id: "hal_mummypup", name: "Cozy Mummy Pup", biome: .halloween, rarity: .uncommon, zone: .ground, archetype: .mummyPup, scale: 0.90, primaryHex: 0xF2EAD9, secondaryHex: 0xC9BEA8, accentHex: 0xE05A47, cozyFact: "Wrapped in soft linen ribbons, this playful puppy wags its tail whenever the hollow stays quiet."),
+        CreatureSpecies(id: "hal_owl", name: "Spellbook Owlet", biome: .halloween, rarity: .uncommon, zone: .skyOrCanopy, archetype: .witchOwl, scale: 0.94, primaryHex: 0x8F6D54, secondaryHex: 0x6E3FA3, accentHex: 0xF5C84C, cozyFact: "Spellbook owlets snooze atop dusty library shelves and glide without a single feather rustle."),
+        CreatureSpecies(id: "hal_skeleton", name: "Bowtie Skeleton", biome: .halloween, rarity: .uncommon, zone: .ground, archetype: .friendlySkeleton, scale: 1.02, primaryHex: 0xFAF7F0, secondaryHex: 0xD8D2C5, accentHex: 0xE04848, cozyFact: "Polite and dapper in his red bowtie, he tiptoes carefully so his bones never rattle or clack."),
+        CreatureSpecies(id: "hal_rider", name: "Lantern Pumpkin Steed", biome: .halloween, rarity: .rare, zone: .ground, archetype: .pumpkinSteed, scale: 1.24, primaryHex: 0x322C47, secondaryHex: 0xF58025, accentHex: 0xFFF08A, cozyFact: "Holding a glowing pumpkin lantern high, this shy midnight steed only trots through hushed hollows."),
+        CreatureSpecies(id: "hal_witch", name: "Moonlight Broom Glider", biome: .halloween, rarity: .rare, zone: .skyOrCanopy, archetype: .moonWitch, scale: 1.28, primaryHex: 0x5E3894, secondaryHex: 0xC99846, accentHex: 0xFFE885, cozyFact: "High across the harvest moon, a friendly witch and her kitten soar silently through starry skies.")
+    ]
+
+    // 9. Thanksgiving Harvest (12)
+    static let thanksgivingSpecies: [CreatureSpecies] = [
+        CreatureSpecies(id: "thx_squirrel", name: "Acorn Squirrel", biome: .thanksgiving, rarity: .common, zone: .ground, archetype: .acornSquirrel, scale: 0.80, primaryHex: 0xB86F39, secondaryHex: 0x7A4621, accentHex: 0xF2D4AD, cozyFact: "Busy autumn squirrels tuck hundreds of shiny oak acorns away for cozy November snacks."),
+        CreatureSpecies(id: "thx_gourd", name: "Heirloom Pumpkin Duo", biome: .thanksgiving, rarity: .common, zone: .ground, archetype: .harvestGourd, scale: 0.84, primaryHex: 0xE87A2E, secondaryHex: 0xF5DEC0, accentHex: 0x4A7838, cozyFact: "Ripened on crisp autumn vines, harvest pumpkins bask peacefully in golden afternoon sunshine."),
+        CreatureSpecies(id: "thx_hedgehog", name: "Orchard Apple Hedgehog", biome: .thanksgiving, rarity: .common, zone: .ground, archetype: .orchardHedgehog, scale: 0.78, primaryHex: 0x876246, secondaryHex: 0xE3C6A4, accentHex: 0xD9383A, cozyFact: "This little orchard visitor trots home through crunchy leaves carrying a sweet red apple."),
+        CreatureSpecies(id: "thx_pheasant", name: "Golden Ring Pheasant", biome: .thanksgiving, rarity: .common, zone: .ground, archetype: .pheasant, scale: 0.94, primaryHex: 0xC96D32, secondaryHex: 0x386B58, accentHex: 0xF5D061, cozyFact: "Copper-feathered pheasants step quietly between golden wheat sheaves at sunset."),
+        CreatureSpecies(id: "thx_mouse", name: "Harvest Wheat Mouse", biome: .thanksgiving, rarity: .common, zone: .ground, archetype: .barnMouse, scale: 0.72, primaryHex: 0xA68E7B, secondaryHex: 0xF5D378, accentHex: 0xF2B8C0, cozyFact: "Snug inside the red barn loft, tiny field mice weave warm nests from sweet golden straw."),
+        CreatureSpecies(id: "thx_woodchuck", name: "Meadow Woodchuck", biome: .thanksgiving, rarity: .common, zone: .ground, archetype: .woodchuck, scale: 0.86, primaryHex: 0x7D583B, secondaryHex: 0xC49A76, accentHex: 0x2B1E14, cozyFact: "Plump autumn woodchucks peek calmly beside hay bales before settling in for long winter snoozes."),
+        CreatureSpecies(id: "thx_turkey", name: "Plumed Tom Turkey", biome: .thanksgiving, rarity: .uncommon, zone: .ground, archetype: .turkey, scale: 1.12, primaryHex: 0x6E4730, secondaryHex: 0xD96B27, accentHex: 0xE03E3E, cozyFact: "When relaxed and proud, wild turkeys fan out bronze and amber tail feathers like a sunset wheel."),
+        CreatureSpecies(id: "thx_fox", name: "Cranberry Russet Fox", biome: .thanksgiving, rarity: .uncommon, zone: .ground, archetype: .autumnFox, scale: 0.98, primaryHex: 0xC95227, secondaryHex: 0xFAF0E4, accentHex: 0x2E221D, cozyFact: "His russet coat matches falling maple leaves so closely he blends right into the quiet orchard."),
+        CreatureSpecies(id: "thx_stag", name: "Orchard Harvest Buck", biome: .thanksgiving, rarity: .uncommon, zone: .midWater, archetype: .harvestStag, scale: 1.16, primaryHex: 0xA87648, secondaryHex: 0xE6CCA8, accentHex: 0xFAF2E6, cozyFact: "At twilight, shy orchard deer tiptoe out to nibble fallen sweet cider apples."),
+        CreatureSpecies(id: "thx_pie", name: "Warm Pumpkin Pie", biome: .thanksgiving, rarity: .uncommon, zone: .ground, archetype: .pumpkinPie, scale: 0.84, primaryHex: 0xD46B28, secondaryHex: 0xE8C28E, accentHex: 0xFFFFFF, cozyFact: "Topped with a cloud of whipped cream and cinnamon, nothing says cozy family quiet time like pie!"),
+        CreatureSpecies(id: "thx_cornucopia", name: "Golden Cornucopia", biome: .thanksgiving, rarity: .rare, zone: .ground, archetype: .cornucopia, scale: 1.22, primaryHex: 0xC9964C, secondaryHex: 0xE8752A, accentHex: 0xD9383A, cozyFact: "The woven horn of plenty overflows with autumn gratitude, ruby apples, and golden gourds."),
+        CreatureSpecies(id: "thx_parade", name: "Grand Parade Gobbler", biome: .thanksgiving, rarity: .rare, zone: .ground, archetype: .paradeTurkey, scale: 1.28, primaryHex: 0x7A4928, secondaryHex: 0xF5B335, accentHex: 0x2B2830, cozyFact: "Tipping his festive buckle hat, the Grand Gobbler only struts out for the calmest Thanksgiving crews!")
+    ]
+
+    // 10. Pokémon Meadow (12)
+    static let pokemonSpecies: [CreatureSpecies] = [
+        CreatureSpecies(id: "pkm_pikachu", name: "Pikachu", biome: .pokemon, rarity: .common, zone: .ground, archetype: .pikachu, scale: 0.88, primaryHex: 0xFAD637, secondaryHex: 0x242220, accentHex: 0xE84848, cozyFact: "Pikachu stores gentle static in its rosy cheeks and naps peacefully in sunny forest clearings."),
+        CreatureSpecies(id: "pkm_eevee", name: "Eevee", biome: .pokemon, rarity: .common, zone: .ground, archetype: .eevee, scale: 0.86, primaryHex: 0xBA7E48, secondaryHex: 0xF7EAD2, accentHex: 0x3B281A, cozyFact: "Fluffy-ruffed Eevee loves calm trainers and curls its cream-tipped tail around its paws to snooze."),
+        CreatureSpecies(id: "pkm_bulbasaur", name: "Bulbasaur", biome: .pokemon, rarity: .common, zone: .ground, archetype: .bulbasaur, scale: 0.88, primaryHex: 0x62C4B0, secondaryHex: 0x4EA35A, accentHex: 0xD94854, cozyFact: "Soaking up quiet afternoon sunbeams makes the green plant bulb on Bulbasaur's back grow."),
+        CreatureSpecies(id: "pkm_charmander", name: "Charmander", biome: .pokemon, rarity: .common, zone: .ground, archetype: .charmander, scale: 0.88, primaryHex: 0xF28033, secondaryHex: 0xFCE6B8, accentHex: 0xFFD43B, cozyFact: "When Charmander feels peaceful and safe, the little warm flame on its tail flickers like a candle."),
+        CreatureSpecies(id: "pkm_squirtle", name: "Squirtle", biome: .pokemon, rarity: .common, zone: .ground, archetype: .squirtle, scale: 0.86, primaryHex: 0x6BC4E8, secondaryHex: 0xA86E44, accentHex: 0xFCE8B8, cozyFact: "Shy Squirtle tucks into its smooth shell whenever it gets noisy and peeks out when calm returns."),
+        CreatureSpecies(id: "pkm_jigglypuff", name: "Jigglypuff", biome: .pokemon, rarity: .common, zone: .ground, archetype: .jigglypuff, scale: 0.82, primaryHex: 0xF7B2D2, secondaryHex: 0x4AA8B8, accentHex: 0xFFFFFF, cozyFact: "Jigglypuff hums the sweetest, sleepiest bedtime lullabies when everyone settles down quietly."),
+        CreatureSpecies(id: "pkm_snorlax", name: "Snorlax", biome: .pokemon, rarity: .uncommon, zone: .ground, archetype: .snorlax, scale: 1.24, primaryHex: 0x35697A, secondaryHex: 0xF5EAD4, accentHex: 0x242428, cozyFact: "The ultimate quiet-time champion—Snorlax happily snoozes through sunny afternoons on full tummies."),
+        CreatureSpecies(id: "pkm_gengar", name: "Gengar", biome: .pokemon, rarity: .uncommon, zone: .ground, archetype: .gengar, scale: 1.00, primaryHex: 0x6D529E, secondaryHex: 0xFFFFFF, accentHex: 0xE03E52, cozyFact: "Playful Gengar hides inside cool room shadows and pops out with a friendly grin when it's hushed."),
+        CreatureSpecies(id: "pkm_togepi", name: "Togepi", biome: .pokemon, rarity: .uncommon, zone: .ground, archetype: .togepi, scale: 0.76, primaryHex: 0xFAF6E8, secondaryHex: 0xF5E0A6, accentHex: 0xE04B4B, cozyFact: "Togepi stores peaceful happiness inside its patterned shell to share with kind, gentle families."),
+        CreatureSpecies(id: "pkm_lapras", name: "Lapras", biome: .pokemon, rarity: .uncommon, zone: .midWater, archetype: .lapras, scale: 1.14, primaryHex: 0x57A8D9, secondaryHex: 0x8F949E, accentHex: 0xFAF2D9, cozyFact: "Gentle Lapras glides smoothly across calm meadow ponds humming tranquil evening melodies."),
+        CreatureSpecies(id: "pkm_charizard", name: "Charizard", biome: .pokemon, rarity: .rare, zone: .skyOrCanopy, archetype: .charizard, scale: 1.32, primaryHex: 0xF07D30, secondaryHex: 0x2E8C8A, accentHex: 0xFFD94A, cozyFact: "Soaring high above quiet meadows, noble Charizard circles peacefully on warm golden updrafts."),
+        CreatureSpecies(id: "pkm_mew", name: "Mythical Mew", biome: .pokemon, rarity: .rare, zone: .skyOrCanopy, archetype: .mew, scale: 0.96, primaryHex: 0xF7B8D8, secondaryHex: 0x7CC4F5, accentHex: 0xFFFFFF, cozyFact: "Ultra-shy Mew only reveals itself floating in rosy bubbles to trainers with the calmest hearts!")
+    ]
+
+    // 11. Dog Man Patrol (12)
+    static let dogManSpecies: [CreatureSpecies] = [
+        CreatureSpecies(id: "dgm_dogman", name: "Dog Man", biome: .dogMan, rarity: .common, zone: .ground, archetype: .dogManHero, scale: 1.04, primaryHex: 0xE3A44E, secondaryHex: 0x2B66C4, accentHex: 0xF5CE42, cozyFact: "Part dog, part policeman, and all hero—Dog Man patrols quietly with a wagging tail!"),
+        CreatureSpecies(id: "dgm_lilpetey", name: "Li'l Petey", biome: .dogMan, rarity: .common, zone: .ground, archetype: .lilPetey, scale: 0.78, primaryHex: 0xF28C33, secondaryHex: 0x242020, accentHex: 0xFAF0E6, cozyFact: "Kindhearted Li'l Petey loves drawing comic books, writing haikus, and cheering on quiet readers!"),
+        CreatureSpecies(id: "dgm_80hd", name: "80-HD", biome: .dogMan, rarity: .common, zone: .ground, archetype: .eightyHD, scale: 1.08, primaryHex: 0x99B4CC, secondaryHex: 0x4E7396, accentHex: 0x7CF2D4, cozyFact: "Li'l Petey's loyal robot best buddy communicates through gentle drawings and helpful inventions."),
+        CreatureSpecies(id: "dgm_chief", name: "Chief", biome: .dogMan, rarity: .common, zone: .ground, archetype: .chief, scale: 0.98, primaryHex: 0x2B66C4, secondaryHex: 0x8C5E45, accentHex: 0xD93B3B, cozyFact: "Nothing makes Chief happier than a peaceful, quiet precinct where nobody is chewing on his office sofa!"),
+        CreatureSpecies(id: "dgm_zuzu", name: "Zuzu", biome: .dogMan, rarity: .common, zone: .ground, archetype: .zuzu, scale: 0.80, primaryHex: 0xFAF9FC, secondaryHex: 0xE3DCEB, accentHex: 0xF28CA8, cozyFact: "Fluffy little poodle Zuzu trots softly across the park lawn whenever the neighborhood is calm."),
+        CreatureSpecies(id: "dgm_sarah", name: "Sarah Hatoff", biome: .dogMan, rarity: .common, zone: .ground, archetype: .reporter, scale: 0.96, primaryHex: 0xD9414E, secondaryHex: 0xF5D0B5, accentHex: 0x6E4730, cozyFact: "Reporting live in a whisper voice so she doesn't disturb the Supa Buddies' quiet reading hour!"),
+        CreatureSpecies(id: "dgm_petey", name: "Petey the Cat", biome: .dogMan, rarity: .uncommon, zone: .ground, archetype: .petey, scale: 1.06, primaryHex: 0xEB8028, secondaryHex: 0x242020, accentHex: 0xF7E8D4, cozyFact: "Once the world's most mischievous cat, Petey secretly loves quiet time building inventions with Li'l Petey."),
+        CreatureSpecies(id: "dgm_barkknight", name: "The Bark Knight", biome: .dogMan, rarity: .uncommon, zone: .ground, archetype: .barkKnight, scale: 1.10, primaryHex: 0xE3A44E, secondaryHex: 0x2E3244, accentHex: 0xF5CE42, cozyFact: "With his heroic cape billowing gently, the Bark Knight keeps silent watch over Supa City!"),
+        CreatureSpecies(id: "dgm_catkid", name: "Cat Kid", biome: .dogMan, rarity: .uncommon, zone: .ground, archetype: .catKid, scale: 0.84, primaryHex: 0xF28C33, secondaryHex: 0xE03A3A, accentHex: 0x242020, cozyFact: "Masked and caped, Cat Kid leads the Comic Club during cozy afternoon drawing and homework sessions!"),
+        CreatureSpecies(id: "dgm_lightning", name: "Lightning Dude (80-HD)", biome: .dogMan, rarity: .uncommon, zone: .midWater, archetype: .lightningDude, scale: 1.14, primaryHex: 0x8AAAC7, secondaryHex: 0xE03A3A, accentHex: 0xFFD93B, cozyFact: "Powered up in superhero mode, Lightning Dude hovers silently without waking a single napping puppy."),
+        CreatureSpecies(id: "dgm_flippy", name: "Flippy the Bionic Fish", biome: .dogMan, rarity: .rare, zone: .skyOrCanopy, archetype: .flippy, scale: 1.02, primaryHex: 0x72B896, secondaryHex: 0xB8C4D0, accentHex: 0xC678FF, cozyFact: "Thanks to Li'l Petey's kind comics, Flippy uses his floating mind-powers for peaceful good deeds!"),
+        CreatureSpecies(id: "dgm_copter", name: "Supa Doghouse Copter", biome: .dogMan, rarity: .rare, zone: .skyOrCanopy, archetype: .supaCopter, scale: 1.32, primaryHex: 0xC97A3E, secondaryHex: 0x2B66C4, accentHex: 0xF5CE42, cozyFact: "Whirring in whisper-quiet stealth mode overhead—only the calmest Supa Buddies spot the Doghouse Copter!")
     ]
 }
 

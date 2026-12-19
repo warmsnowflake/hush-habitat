@@ -8,7 +8,7 @@ Instead of showing a bouncing noise meter that turns being loud into a game, Hus
 
 ## Highlights
 
-- **7 Layered Procedural Biomes & 84 Collectible Visitors**
+- **11 Layered Procedural Biomes & 132 Collectible Visitors**
   - **Golden Savanna**: Meerkats, Zebras, Giraffes, Flamingos, Sleepy Lions & Elephants (*swirling dusty Harmattan haze when too loud*).
   - **Coral Reef**: Clownfish, Seahorses, Green Sea Turtles, Daydream Octopuses, Giant Manta Rays & Whale Sharks (*murky silt swirl when too loud*).
   - **Woodland Forest**: Hedgehogs, Red Foxes, Spotted Fawns, Barn Owls, Moose & Black Bears (*rolling silver woodland fog when too loud*).
@@ -16,6 +16,11 @@ Instead of showing a bouncing noise meter that turns being loud into a game, Hus
   - **Prehistoric Valley**: Triceratops, Stegosaurus, Ankylosaurus, Brachiosaurus, Crested Pteranodons, Sleepy Tyrannosaurus & Quetzalcoatlus (*steamy river mist & volcanic haze when too loud*).
   - **Mythical Realm**: Starlight Unicorns, Winged Pegasus, Fledgling Griffins, Cloud Kitsune, Radiant Phoenixes & Slumbering Star Dragons (*enchanted lavender shimmer fog when too loud*).
   - **Christmas Village**: Jolly Snowmen, Gingerbread Friends, Scarf Penguins, Toyshop Elves, Cozy Polar Bears, Red-Nosed Reindeer & Santa's Starlight Sleigh under the Aurora Borealis (*blowing winter snow squall when too loud*).
+  - **Halloween Hollow**: Smiling Jack-o'-Lanterns, Shy Sheet Ghosts, Witch's Midnight Cats, Candy Corn Sprites, Bowtie Skeletons & Moonlight Broom Gliders (*eerie green-violet cauldron mist when too loud*).
+  - **Thanksgiving Harvest**: Acorn Squirrels, Orchard Apple Hedgehogs, Plumed Tom Turkeys, Warm Pumpkin Pie, Golden Cornucopias & Grand Parade Gobblers (*blustery autumn leaf gust when too loud*).
+  - **Pokémon Meadow**: Pikachu, Eevee, Bulbasaur, Charmander, Squirtle, Jigglypuff, Snorlax, Gengar, Lapras, Charizard & Mythical Mew (*rustling tall-grass static when too loud*).
+  - **Dog Man Patrol**: Dog Man, Li'l Petey, 80-HD, Chief, Zuzu, Petey the Cat, The Bark Knight, Cat Kid, Flippy & the Supa Doghouse Copter (*swirling comic-book dust cloud when too loud*).
+- **Clean Game Reset**: Ending or starting a quiet game automatically clears active visitors from the previous run, with a one-tap **Reset** button right on the live HUD and an optional **Reset Spotted Friends Collection** control.
 - **Core Shy Safari Sustained-Noise Mechanics**
   - **Anti-Spike Filtering**: Brief sounds like a dropped book, cough, or door knock never scare animals away.
   - **Sustained Threshold Curves**: Slightly over the goal requires **~6 seconds** to cloud over; much louder noise clouds over in **~1 second**; calming back down clears the weather within **~3 seconds**.

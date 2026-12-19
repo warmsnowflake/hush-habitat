@@ -28,7 +28,7 @@
       <div class="top-actions">
         <button id="btnCollection" type="button" class="glass-pill action-pill" aria-label="Spotted Friends Field Guide">
           <span aria-hidden="true">🐾</span>
-          <span id="spottedCountLabel" class="mono">0/84</span>
+          <span id="spottedCountLabel" class="mono">0/132</span>
         </button>
         <button id="btnSettings" type="button" class="glass-pill icon-pill" aria-label="Quiet Time Settings" title="Quiet Time Settings">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
@@ -101,10 +101,16 @@
 
         <span class="tap-hint">Tap scene to hide controls</span>
 
-        <button id="btnEndSession" type="button" class="glass-pill end-pill">
-          <span class="stop-dot" aria-hidden="true"></span>
-          <span>End</span>
-        </button>
+        <div class="hud-actions">
+          <button id="btnResetGame" type="button" class="glass-pill end-pill" title="Clear active animals and restart this quiet game">
+            <span aria-hidden="true">↺</span>
+            <span>Reset</span>
+          </button>
+          <button id="btnEndSession" type="button" class="glass-pill end-pill">
+            <span class="stop-dot" aria-hidden="true"></span>
+            <span>End</span>
+          </button>
+        </div>
       </div>
     </footer>
   </main>
@@ -178,9 +184,9 @@
           </p>
         </section>
 
-        <!-- Calibration & Utilities -->
+        <!-- Calibration & Reset Controls -->
         <section class="sheet-section">
-          <h3>Microphone &amp; Scene</h3>
+          <h3>Microphone &amp; Game Reset</h3>
           <div class="utility-actions">
             <button id="btnOpenCalibration" type="button" class="utility-btn">
               <span>🎙️ 10-Second Room Calibration</span>
@@ -191,7 +197,10 @@
               <input id="toggleDemoMode" type="checkbox" />
             </label>
             <button id="btnResetScene" type="button" class="utility-btn danger-text">
-              <span>↺ Reset Visitors in Current Scene</span>
+              <span>↺ Reset Quiet Game (Clear All Active Visitors)</span>
+            </button>
+            <button id="btnResetSpottedSettings" type="button" class="utility-btn danger-text">
+              <span>🗑️ Reset Spotted Friends Collection (0/132)</span>
             </button>
           </div>
         </section>
@@ -235,7 +244,10 @@
           <h2 id="collectionTitle">Spotted Friends</h2>
           <p id="collectionSubheading" class="sheet-subtitle">Saved on this device across quiet sessions</p>
         </div>
-        <button data-close="collectionModal" type="button" class="btn-done">Done</button>
+        <div class="sheet-header-actions">
+          <button id="btnResetSpottedModal" type="button" class="btn-danger-pill">↺ Reset</button>
+          <button data-close="collectionModal" type="button" class="btn-done">Done</button>
+        </div>
       </div>
 
       <div class="sheet-body">

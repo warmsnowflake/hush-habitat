@@ -82,6 +82,13 @@ struct SpottedCollectionSheet: View {
             }
             .navigationTitle("Spotted Friends")
             .toolbar {
+                if !viewModel.spottedSpeciesIDs.isEmpty {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Reset", role: .destructive) {
+                            viewModel.resetSpottedCollection()
+                        }
+                    }
+                }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }
                 }

@@ -261,18 +261,18 @@ const SPECIES = [
   { id: 'pkm_mew', biome: 'pokemon', name: 'Mythical Mew', rarity: 'Rare', zone: 'sky', arch: 'mew', scale: 0.96, p: '#F7B8D8', s: '#7CC4F5', a: '#FFFFFF', fact: 'Ultra-shy Mew only reveals itself floating in rosy bubbles to trainers with the calmest hearts!' },
 
   // 11. Dog Man Patrol (12)
-  { id: 'dgm_dogman', biome: 'dogMan', name: 'Dog Man', rarity: 'Common', zone: 'ground', arch: 'dogManHero', scale: 1.04, p: '#E3A44E', s: '#2B66C4', a: '#F5CE42', fact: 'Part dog, part policeman, and all hero—Dog Man patrols quietly with a wagging tail!' },
-  { id: 'dgm_lilpetey', biome: 'dogMan', name: "Li'l Petey", rarity: 'Common', zone: 'ground', arch: 'lilPetey', scale: 0.78, p: '#F28C33', s: '#242020', a: '#FAF0E6', fact: "Kindhearted Li'l Petey loves drawing comic books, writing haikus, and cheering on quiet readers!" },
-  { id: 'dgm_80hd', biome: 'dogMan', name: '80-HD', rarity: 'Common', zone: 'ground', arch: 'eightyHD', scale: 1.08, p: '#99B4CC', s: '#4E7396', a: '#7CF2D4', fact: "Li'l Petey's loyal robot best buddy communicates through gentle drawings and helpful inventions." },
-  { id: 'dgm_chief', biome: 'dogMan', name: 'Chief', rarity: 'Common', zone: 'ground', arch: 'chief', scale: 0.98, p: '#2B66C4', s: '#8C5E45', a: '#D93B3B', fact: 'Nothing makes Chief happier than a peaceful, quiet precinct where nobody is chewing on his office sofa!' },
-  { id: 'dgm_zuzu', biome: 'dogMan', name: 'Zuzu', rarity: 'Common', zone: 'ground', arch: 'zuzu', scale: 0.80, p: '#FAF9FC', s: '#E3DCEB', a: '#F28CA8', fact: 'Fluffy little poodle Zuzu trots softly across the park lawn whenever the neighborhood is calm.' },
-  { id: 'dgm_sarah', biome: 'dogMan', name: 'Sarah Hatoff', rarity: 'Common', zone: 'ground', arch: 'reporter', scale: 0.96, p: '#D9414E', s: '#F5D0B5', a: '#6E4730', fact: 'Reporting live in a whisper voice so she does not disturb the Supa Buddies’ quiet reading hour!' },
-  { id: 'dgm_petey', biome: 'dogMan', name: 'Petey the Cat', rarity: 'Uncommon', zone: 'ground', arch: 'lilPetey', scale: 1.06, p: '#EB8028', s: '#242020', a: '#F7E8D4', fact: 'Once mischievous, Petey secretly loves quiet time building inventions for Li’l Petey.' },
-  { id: 'dgm_barkknight', biome: 'dogMan', name: 'The Bark Knight', rarity: 'Uncommon', zone: 'ground', arch: 'barkKnight', scale: 1.10, p: '#E3A44E', s: '#2E3244', a: '#F5CE42', fact: 'With his heroic cape billowing gently, the Bark Knight keeps silent watch over Supa City!' },
-  { id: 'dgm_catkid', biome: 'dogMan', name: 'Cat Kid', rarity: 'Uncommon', zone: 'ground', arch: 'catKid', scale: 0.84, p: '#F28C33', s: '#E03A3A', a: '#242020', fact: 'Masked and caped, Cat Kid leads the Comic Club during cozy afternoon drawing and homework sessions!' },
-  { id: 'dgm_lightning', biome: 'dogMan', name: 'Lightning Dude (80-HD)', rarity: 'Uncommon', zone: 'mid', arch: 'lightningDude', scale: 1.14, p: '#8AAAC7', s: '#E03A3A', a: '#FFD93B', fact: 'Powered up in superhero mode, Lightning Dude hovers silently without waking a single napping puppy.' },
-  { id: 'dgm_flippy', biome: 'dogMan', name: 'Flippy the Bionic Fish', rarity: 'Rare', zone: 'sky', arch: 'flippy', scale: 1.02, p: '#72B896', s: '#B8C4D0', a: '#C678FF', fact: "Thanks to Li'l Petey's kind comics, Flippy uses his floating mind-powers for peaceful good deeds!" },
-  { id: 'dgm_copter', biome: 'dogMan', name: 'Supa Doghouse Copter', rarity: 'Rare', zone: 'sky', arch: 'supaCopter', scale: 1.32, p: '#C97A3E', s: '#2B66C4', a: '#F5CE42', fact: 'Whirring in whisper-quiet stealth mode overhead—only the calmest Supa Buddies spot the Doghouse Copter!' }
+  { id: 'dgm_dogman', biome: 'dogMan', name: 'Dog Man', rarity: 'Common', zone: 'ground', arch: 'dogManHero', scale: 1.04, p: '#D99B52', s: '#2B72C7', a: '#FFD43B', fact: 'Part dog, part policeman, and all hero—Dog Man patrols quietly with his stitched collar and police badge!' },
+  { id: 'dgm_lilpetey', biome: 'dogMan', name: "Li'l Petey", rarity: 'Common', zone: 'ground', arch: 'lilPetey', scale: 0.78, p: '#F79433', s: '#1A1615', a: '#F598A8', fact: "Kindhearted Li'l Petey loves drawing comic books, writing haikus, and cheering on quiet readers!" },
+  { id: 'dgm_80hd', biome: 'dogMan', name: '80-HD', rarity: 'Common', zone: 'ground', arch: 'eightyHD', scale: 1.08, p: '#F5F7FA', s: '#F28029', a: '#BFEFFF', fact: 'Flip-flop-wearing, sphere-bodied robot buddy 80-HD communicates through gentle drawings and creativity.' },
+  { id: 'dgm_chief', biome: 'dogMan', name: 'Chief', rarity: 'Common', zone: 'ground', arch: 'chief', scale: 0.98, p: '#2B72C7', s: '#7A4B31', a: '#FFD43B', fact: 'Nothing makes Chief happier than a peaceful, quiet precinct where nobody is chewing on his office sofa!' },
+  { id: 'dgm_zuzu', biome: 'dogMan', name: 'Zuzu', rarity: 'Common', zone: 'ground', arch: 'zuzu', scale: 0.80, p: '#C8CED8', s: '#F4F6FA', a: '#1A1615', fact: "Sarah Hatoff's fluffy gray poodle Zuzu trots softly across the park lawn whenever the neighborhood is calm." },
+  { id: 'dgm_sarah', biome: 'dogMan', name: 'Sarah Hatoff', rarity: 'Common', zone: 'ground', arch: 'reporter', scale: 0.96, p: '#E85338', s: '#FAD8C0', a: '#9E3B24', fact: 'With her trusty lavender purse and mic, Sarah Hatoff reports live in a whisper during quiet reading hour!' },
+  { id: 'dgm_petey', biome: 'dogMan', name: 'Petey the Cat', rarity: 'Uncommon', zone: 'ground', arch: 'petey', scale: 1.08, p: '#F28524', s: '#1A1615', a: '#FFFFFF', fact: 'Tall ginger tabby Petey—flat-tipped tail and all—secretly loves quiet time building inventions with Li’l Petey.' },
+  { id: 'dgm_barkknight', biome: 'dogMan', name: 'The Bark Knight', rarity: 'Uncommon', zone: 'ground', arch: 'barkKnight', scale: 1.10, p: '#D99B52', s: '#1D3F8A', a: '#2898A8', fact: 'In his dark-blue bat cape and teal dog-bone suit, the Bark Knight keeps silent watch over Supa City!' },
+  { id: 'dgm_catkid', biome: 'dogMan', name: 'Cat Kid', rarity: 'Uncommon', zone: 'ground', arch: 'catKid', scale: 0.84, p: '#F79433', s: '#E03131', a: '#1A1615', fact: 'With his red cape, domino mask, and steel claws, Cat Kid leads the Comic Club during quiet drawing time!' },
+  { id: 'dgm_lightning', biome: 'dogMan', name: 'Lightning Dude (80-HD)', rarity: 'Uncommon', zone: 'mid', arch: 'lightningDude', scale: 1.14, p: '#F5F7FA', s: '#F28029', a: '#E03131', fact: "Wearing Li'l Petey's handmade Flip-O-Rama paper mask, Lightning Dude hovers silently over calm rooms." },
+  { id: 'dgm_flippy', biome: 'dogMan', name: 'Flippy the Bionic Fish', rarity: 'Rare', zone: 'sky', arch: 'flippy', scale: 1.04, p: '#9E6BC9', s: '#B8C6D4', a: '#5EC8E8', fact: "Thanks to Li'l Petey's kind comics, cybernetic Flippy uses his floating mind-powers for peaceful good deeds!" },
+  { id: 'dgm_copter', biome: 'dogMan', name: 'Supa Doghouse Copter', rarity: 'Rare', zone: 'sky', arch: 'supaCopter', scale: 1.32, p: '#C97D3E', s: '#E03A3A', a: '#FFD43B', fact: 'Whirring in whisper-quiet stealth mode overhead—only the calmest Supa Buddies spot the flying Dogmobile!' }
 ];
 
 const PRESETS = [
@@ -1034,14 +1034,14 @@ function drawCreature(c, w, h, isPausedFreeze) {
     ctx.fill();
   }
 
-  drawArchetype(sp, u, phase);
+  drawArchetype(sp, u, phase, c.facingRight);
   ctx.restore();
 }
 
 function oval(x, y, rx, ry, color) {
   ctx.fillStyle = color;
   ctx.beginPath();
-  ctx.ellipse(x, y, Math.max(1, rx), Math.max(1, ry), 0, 0, Math.PI * 2);
+  ctx.ellipse(x, y, Math.max(0.5, rx), Math.max(0.5, ry), 0, 0, Math.PI * 2);
   ctx.fill();
 }
 
@@ -1073,7 +1073,685 @@ function legs(x1, x2, y, lw, lh, color) {
   ctx.fill();
 }
 
-function drawArchetype(sp, u, phase) {
+function drawDogManCharacter(sp, u, phase, facingRight = true) {
+  const { p, s, a, arch } = sp;
+  const ink = '#181414';
+  const lw = Math.max(1.4, 0.028 * u);
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+
+  const inkedOval = (cx, cy, rx, ry, fill, stroke = ink, w = lw) => {
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, Math.max(0.5, rx), Math.max(0.5, ry), 0, 0, Math.PI * 2);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = w; ctx.stroke(); }
+  };
+
+  const inkedRoundRect = (x, y, rw, rh, r, fill, stroke = ink, w = lw) => {
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(x, y, rw, rh, r);
+    else ctx.rect(x, y, rw, rh);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = w; ctx.stroke(); }
+  };
+
+  const inkedPoly = (pts, fill, stroke = ink, close = true, w = lw) => {
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    if (close) ctx.closePath();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = w; ctx.stroke(); }
+  };
+
+  const pilkeyEye = (ex, ey, h = 0.055 * u) => {
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = Math.max(1.6, 0.028 * u);
+    ctx.beginPath();
+    ctx.moveTo(ex, ey - h * 0.5);
+    ctx.lineTo(ex, ey + h * 0.5);
+    ctx.stroke();
+  };
+
+  const drawLabelUpright = (text, lx, ly, fontPx, color) => {
+    ctx.save();
+    ctx.translate(lx, ly);
+    if (!facingRight) ctx.scale(-1, 1);
+    ctx.fillStyle = color;
+    ctx.font = `900 ${Math.max(6, fontPx)}px system-ui, -apple-system, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, 0, 0);
+    ctx.restore();
+  };
+
+  switch (arch) {
+    case 'dogManHero':
+    case 'barkKnight': {
+      const isKnight = arch === 'barkKnight';
+      if (isKnight) {
+        ctx.beginPath();
+        ctx.moveTo(-0.06 * u, -0.18 * u);
+        ctx.quadraticCurveTo(-0.46 * u, -0.06 * u, -0.56 * u, 0.24 * u);
+        ctx.quadraticCurveTo(-0.43 * u, 0.17 * u, -0.36 * u, 0.27 * u);
+        ctx.quadraticCurveTo(-0.25 * u, 0.19 * u, -0.16 * u, 0.28 * u);
+        ctx.lineTo(-0.04 * u, 0.14 * u);
+        ctx.closePath();
+        ctx.fillStyle = s; ctx.fill();
+        ctx.strokeStyle = ink; ctx.lineWidth = lw; ctx.stroke();
+      }
+
+      const legCol = isKnight ? a : '#1C4580';
+      const bootCol = isKnight ? s : '#5C3A24';
+      inkedRoundRect(-0.15 * u, 0.12 * u, 0.11 * u, 0.22 * u, 0.04 * u, legCol);
+      inkedRoundRect(0.03 * u, 0.12 * u, 0.11 * u, 0.22 * u, 0.04 * u, legCol);
+      inkedOval(-0.08 * u, 0.36 * u, 0.08 * u, 0.045 * u, bootCol);
+      inkedOval(0.10 * u, 0.36 * u, 0.08 * u, 0.045 * u, bootCol);
+
+      const suitCol = isKnight ? a : s;
+      inkedRoundRect(-0.25 * u, -0.15 * u, 0.10 * u, 0.23 * u, 0.05 * u, suitCol);
+      inkedOval(-0.20 * u, 0.10 * u, 0.048 * u, 0.048 * u, isKnight ? s : '#F5CCA8');
+      inkedRoundRect(-0.18 * u, -0.18 * u, 0.36 * u, 0.33 * u, 0.07 * u, suitCol);
+
+      if (isKnight) {
+        for (const [bx, by] of [[-0.055, -0.055], [-0.055, -0.022], [0.065, -0.055], [0.065, -0.022]]) {
+          inkedOval(bx * u, by * u, 0.024 * u, 0.021 * u, '#FFFFFF', ink, lw * 0.75);
+        }
+        inkedRoundRect(-0.058 * u, -0.054 * u, 0.126 * u, 0.031 * u, 0.01 * u, '#FFFFFF', null);
+        ctx.strokeStyle = ink; ctx.lineWidth = lw * 0.7;
+        ctx.beginPath();
+        ctx.moveTo(-0.038 * u, -0.055 * u); ctx.lineTo(0.048 * u, -0.055 * u);
+        ctx.moveTo(-0.038 * u, -0.022 * u); ctx.lineTo(0.048 * u, -0.022 * u);
+        ctx.stroke();
+
+        inkedRoundRect(-0.185 * u, 0.07 * u, 0.37 * u, 0.065 * u, 0.02 * u, '#FFD43B');
+        inkedOval(0.01 * u, 0.102 * u, 0.045 * u, 0.038 * u, '#FFF3B0');
+        drawLabelUpright('D', 0.01 * u, 0.104 * u, 0.052 * u, ink);
+      } else {
+        inkedPoly([[-0.11 * u, -0.18 * u], [-0.02 * u, -0.10 * u], [0.0 * u, -0.18 * u]], '#1E56A0');
+        inkedPoly([[0.11 * u, -0.18 * u], [0.02 * u, -0.10 * u], [0.0 * u, -0.18 * u]], '#1E56A0');
+        inkedRoundRect(-0.185 * u, 0.08 * u, 0.37 * u, 0.058 * u, 0.02 * u, '#222024');
+        inkedRoundRect(-0.02 * u, 0.075 * u, 0.07 * u, 0.068 * u, 0.015 * u, a);
+        inkedPoly([
+          [0.04 * u, -0.12 * u], [0.12 * u, -0.12 * u], [0.13 * u, -0.05 * u],
+          [0.08 * u, -0.01 * u], [0.03 * u, -0.05 * u]
+        ], a);
+      }
+
+      inkedRoundRect(0.14 * u, -0.14 * u, 0.10 * u, 0.22 * u, 0.05 * u, suitCol);
+      inkedOval(0.19 * u, 0.10 * u, 0.048 * u, 0.048 * u, isKnight ? s : '#F5CCA8');
+
+      // Neck with Dog Man's surgical stitches
+      inkedRoundRect(-0.09 * u, -0.255 * u, 0.18 * u, 0.095 * u, 0.03 * u, p);
+      ctx.strokeStyle = ink; ctx.lineWidth = lw * 0.85;
+      ctx.beginPath();
+      ctx.moveTo(-0.095 * u, -0.205 * u); ctx.lineTo(0.095 * u, -0.205 * u);
+      for (const sx of [-0.06, -0.02, 0.02, 0.06]) {
+        ctx.moveTo(sx * u, -0.23 * u); ctx.lineTo(sx * u, -0.18 * u);
+      }
+      ctx.stroke();
+
+      // Seamless single-contour Dog Head + Long Rounded Snout
+      ctx.beginPath();
+      ctx.moveTo(-0.18 * u, -0.38 * u);
+      ctx.bezierCurveTo(-0.19 * u, -0.55 * u, 0.07 * u, -0.56 * u, 0.11 * u, -0.45 * u);
+      ctx.quadraticCurveTo(0.32 * u, -0.45 * u, 0.32 * u, -0.355 * u);
+      ctx.quadraticCurveTo(0.32 * u, -0.265 * u, 0.11 * u, -0.265 * u);
+      ctx.quadraticCurveTo(-0.17 * u, -0.25 * u, -0.18 * u, -0.38 * u);
+      ctx.closePath();
+      ctx.fillStyle = p; ctx.fill();
+      ctx.strokeStyle = ink; ctx.lineWidth = lw; ctx.stroke();
+
+      if (isKnight) {
+        inkedPoly([[-0.15 * u, -0.49 * u], [-0.17 * u, -0.66 * u], [-0.05 * u, -0.53 * u]], s);
+        inkedPoly([[-0.03 * u, -0.54 * u], [0.02 * u, -0.68 * u], [0.07 * u, -0.52 * u]], s);
+        ctx.beginPath();
+        ctx.moveTo(-0.18 * u, -0.38 * u);
+        ctx.bezierCurveTo(-0.19 * u, -0.55 * u, 0.07 * u, -0.56 * u, 0.12 * u, -0.44 * u);
+        ctx.lineTo(0.13 * u, -0.36 * u);
+        ctx.quadraticCurveTo(0.02 * u, -0.34 * u, -0.18 * u, -0.38 * u);
+        ctx.closePath();
+        ctx.fillStyle = s; ctx.fill();
+        ctx.strokeStyle = ink; ctx.lineWidth = lw; ctx.stroke();
+        inkedOval(0.02 * u, -0.415 * u, 0.028 * u, 0.038 * u, '#FFFFFF');
+        inkedOval(0.085 * u, -0.415 * u, 0.026 * u, 0.036 * u, '#FFFFFF');
+      } else {
+        pilkeyEye(0.03 * u, -0.425 * u, 0.055 * u);
+        pilkeyEye(0.085 * u, -0.425 * u, 0.055 * u);
+      }
+
+      inkedOval(0.305 * u, -0.385 * u, 0.048 * u, 0.038 * u, '#181414');
+      oval(0.292 * u, -0.397 * u, 0.014 * u, 0.009 * u, '#FFFFFF');
+      ctx.strokeStyle = ink; ctx.lineWidth = lw * 0.9;
+      ctx.beginPath();
+      ctx.moveTo(0.07 * u, -0.315 * u);
+      ctx.quadraticCurveTo(0.18 * u, -0.28 * u, 0.26 * u, -0.32 * u);
+      ctx.stroke();
+      inkedOval(0.165 * u, -0.29 * u, 0.030 * u, 0.022 * u, '#F2798F', ink, lw * 0.75);
+      for (const [dx, dy] of [[0.19, -0.355], [0.225, -0.345], [0.208, -0.375]]) {
+        oval(dx * u, dy * u, 0.011 * u, 0.011 * u, ink);
+      }
+
+      ctx.save();
+      ctx.translate(-0.11 * u, -0.38 * u);
+      ctx.rotate(0.10);
+      inkedOval(0, 0.095 * u, 0.062 * u, 0.145 * u, '#9A5B25');
+      ctx.restore();
+
+      if (!isKnight) {
+        inkedPoly([
+          [-0.18 * u, -0.505 * u], [-0.14 * u, -0.64 * u],
+          [0.11 * u, -0.63 * u], [0.13 * u, -0.50 * u]
+        ], s);
+        inkedPoly([
+          [0.02 * u, -0.505 * u], [0.23 * u, -0.485 * u],
+          [0.20 * u, -0.45 * u], [-0.04 * u, -0.485 * u]
+        ], '#182A4A');
+        inkedRoundRect(-0.17 * u, -0.528 * u, 0.29 * u, 0.038 * u, 0.01 * u, '#182A4A');
+        inkedPoly([
+          [0.01 * u, -0.61 * u], [0.075 * u, -0.61 * u], [0.08 * u, -0.555 * u],
+          [0.042 * u, -0.53 * u], [0.005 * u, -0.555 * u]
+        ], a);
+      }
+      break;
+    }
+
+    case 'petey': {
+      inkedPoly([
+        [-0.15 * u, 0.08 * u], [-0.48 * u, -0.10 * u],
+        [-0.45 * u, -0.17 * u], [-0.13 * u, 0.01 * u]
+      ], p);
+      for (const t of [0.32, 0.58, 0.82]) {
+        const tx = (-0.14 - 0.32 * t) * u;
+        const ty = (0.045 - 0.18 * t) * u;
+        inkedRoundRect(tx - 0.016 * u, ty - 0.035 * u, 0.032 * u, 0.07 * u, 0.01 * u, s, null);
+      }
+      inkedPoly([
+        [-0.15 * u, 0.08 * u], [-0.48 * u, -0.10 * u],
+        [-0.45 * u, -0.17 * u], [-0.13 * u, 0.01 * u]
+      ], null, ink);
+
+      inkedRoundRect(-0.13 * u, 0.12 * u, 0.095 * u, 0.25 * u, 0.045 * u, p);
+      inkedRoundRect(0.035 * u, 0.12 * u, 0.095 * u, 0.25 * u, 0.045 * u, p);
+      ctx.fillStyle = s;
+      ctx.fillRect(-0.125 * u, 0.22 * u, 0.085 * u, 0.032 * u);
+      ctx.fillRect(0.04 * u, 0.22 * u, 0.085 * u, 0.032 * u);
+      inkedOval(-0.075 * u, 0.37 * u, 0.07 * u, 0.038 * u, p);
+      inkedOval(0.09 * u, 0.37 * u, 0.07 * u, 0.038 * u, p);
+
+      inkedRoundRect(-0.23 * u, -0.15 * u, 0.085 * u, 0.24 * u, 0.04 * u, p);
+      inkedRoundRect(0.145 * u, -0.15 * u, 0.085 * u, 0.24 * u, 0.04 * u, p);
+
+      inkedRoundRect(-0.155 * u, -0.20 * u, 0.31 * u, 0.35 * u, 0.09 * u, p);
+      ctx.fillStyle = s;
+      for (const sy of [-0.12, -0.03, 0.06]) {
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(-0.14 * u, sy * u, 0.28 * u, 0.038 * u, 0.018 * u);
+        else ctx.rect(-0.14 * u, sy * u, 0.28 * u, 0.038 * u);
+        ctx.fill();
+      }
+      inkedRoundRect(-0.155 * u, -0.20 * u, 0.31 * u, 0.35 * u, 0.09 * u, null, ink);
+
+      inkedPoly([[-0.19 * u, -0.45 * u], [-0.23 * u, -0.68 * u], [-0.05 * u, -0.51 * u]], p);
+      inkedPoly([[0.05 * u, -0.51 * u], [0.22 * u, -0.68 * u], [0.19 * u, -0.45 * u]], p);
+      inkedOval(0, -0.37 * u, 0.215 * u, 0.175 * u, p);
+      ctx.fillStyle = s;
+      ctx.fillRect(-0.045 * u, -0.53 * u, 0.025 * u, 0.055 * u);
+      ctx.fillRect(0.015 * u, -0.53 * u, 0.025 * u, 0.055 * u);
+
+      pilkeyEye(-0.04 * u, -0.39 * u, 0.06 * u);
+      pilkeyEye(0.07 * u, -0.39 * u, 0.06 * u);
+      ctx.strokeStyle = ink; ctx.lineWidth = lw;
+      ctx.beginPath();
+      ctx.moveTo(-0.09 * u, -0.44 * u); ctx.lineTo(-0.01 * u, -0.42 * u);
+      ctx.moveTo(0.12 * u, -0.44 * u); ctx.lineTo(0.04 * u, -0.42 * u);
+      ctx.stroke();
+
+      inkedOval(0.02 * u, -0.335 * u, 0.034 * u, 0.026 * u, s);
+      ctx.beginPath();
+      ctx.moveTo(-0.06 * u, -0.275 * u);
+      ctx.quadraticCurveTo(0.03 * u, -0.245 * u, 0.11 * u, -0.285 * u);
+      ctx.stroke();
+
+      ctx.strokeStyle = ink; ctx.lineWidth = lw * 0.85;
+      ctx.beginPath();
+      for (const wy of [-0.39, -0.35, -0.31]) {
+        ctx.moveTo(-0.18 * u, wy * u); ctx.lineTo(-0.33 * u, (wy - 0.015) * u);
+      }
+      for (const wy of [-0.36, -0.31]) {
+        ctx.moveTo(0.18 * u, wy * u); ctx.lineTo(0.33 * u, (wy - 0.01) * u);
+      }
+      ctx.stroke();
+      break;
+    }
+
+    case 'lilPetey':
+    case 'catKid': {
+      const isCatKid = arch === 'catKid';
+      if (isCatKid) {
+        inkedPoly([
+          [-0.05 * u, -0.14 * u], [-0.48 * u, 0.10 * u],
+          [-0.36 * u, 0.27 * u], [-0.04 * u, 0.15 * u]
+        ], s);
+      }
+
+      ctx.strokeStyle = ink; ctx.lineWidth = 0.095 * u;
+      ctx.beginPath();
+      ctx.moveTo(-0.13 * u, 0.14 * u);
+      ctx.quadraticCurveTo(-0.34 * u, 0.14 * u, -0.35 * u, -0.04 * u);
+      ctx.stroke();
+      ctx.strokeStyle = p; ctx.lineWidth = 0.062 * u;
+      ctx.beginPath();
+      ctx.moveTo(-0.13 * u, 0.14 * u);
+      ctx.quadraticCurveTo(-0.34 * u, 0.14 * u, -0.35 * u, -0.04 * u);
+      ctx.stroke();
+      oval(-0.27 * u, 0.11 * u, 0.022 * u, 0.032 * u, ink);
+      oval(-0.34 * u, 0.03 * u, 0.032 * u, 0.020 * u, ink);
+
+      inkedRoundRect(-0.13 * u, 0.17 * u, 0.095 * u, 0.18 * u, 0.048 * u, p);
+      inkedRoundRect(0.035 * u, 0.17 * u, 0.095 * u, 0.18 * u, 0.048 * u, p);
+
+      inkedOval(0, 0.04 * u, 0.165 * u, 0.175 * u, p);
+      ctx.fillStyle = ink;
+      ctx.beginPath();
+      if (ctx.roundRect) {
+        ctx.roundRect(-0.13 * u, -0.02 * u, 0.26 * u, 0.036 * u, 0.018 * u);
+        ctx.roundRect(-0.135 * u, 0.055 * u, 0.27 * u, 0.036 * u, 0.018 * u);
+      } else {
+        ctx.rect(-0.13 * u, -0.02 * u, 0.26 * u, 0.036 * u);
+        ctx.rect(-0.135 * u, 0.055 * u, 0.27 * u, 0.036 * u);
+      }
+      ctx.fill();
+      inkedOval(0, 0.04 * u, 0.165 * u, 0.175 * u, null, ink);
+
+      inkedOval(-0.18 * u, 0.02 * u, 0.055 * u, 0.042 * u, p);
+      inkedOval(0.18 * u, 0.02 * u, 0.055 * u, 0.042 * u, p);
+      if (isCatKid) {
+        for (const dy of [-0.022, 0.0, 0.022]) {
+          inkedPoly([
+            [0.22 * u, (0.02 + dy) * u - 0.008 * u],
+            [0.33 * u, (0.02 + dy * 1.3) * u],
+            [0.22 * u, (0.02 + dy) * u + 0.008 * u]
+          ], '#DCE6F0', ink, true, lw * 0.65);
+          inkedPoly([
+            [-0.22 * u, (0.02 + dy) * u - 0.008 * u],
+            [-0.32 * u, (0.02 + dy * 1.3) * u],
+            [-0.22 * u, (0.02 + dy) * u + 0.008 * u]
+          ], '#DCE6F0', ink, true, lw * 0.65);
+        }
+        inkedRoundRect(-0.13 * u, -0.14 * u, 0.26 * u, 0.045 * u, 0.02 * u, s);
+      }
+
+      inkedPoly([[-0.20 * u, -0.43 * u], [-0.24 * u, -0.66 * u], [-0.05 * u, -0.50 * u]], p);
+      inkedPoly([[0.05 * u, -0.50 * u], [0.24 * u, -0.66 * u], [0.20 * u, -0.43 * u]], p);
+      inkedOval(0, -0.33 * u, 0.235 * u, 0.205 * u, p);
+      ctx.fillStyle = ink;
+      ctx.fillRect(-0.035 * u, -0.52 * u, 0.022 * u, 0.05 * u);
+      ctx.fillRect(0.015 * u, -0.52 * u, 0.022 * u, 0.05 * u);
+
+      if (isCatKid) {
+        inkedRoundRect(-0.21 * u, -0.42 * u, 0.42 * u, 0.115 * u, 0.05 * u, '#181414');
+        inkedOval(-0.065 * u, -0.362 * u, 0.036 * u, 0.028 * u, '#FFFFFF', ink, lw * 0.6);
+        inkedOval(0.085 * u, -0.362 * u, 0.036 * u, 0.028 * u, '#FFFFFF', ink, lw * 0.6);
+      } else {
+        pilkeyEye(-0.065 * u, -0.36 * u, 0.056 * u);
+        pilkeyEye(0.085 * u, -0.36 * u, 0.056 * u);
+      }
+
+      inkedOval(0.015 * u, -0.30 * u, 0.028 * u, 0.022 * u, '#181414');
+      ctx.strokeStyle = ink; ctx.lineWidth = lw * 0.9;
+      ctx.beginPath();
+      ctx.arc(0.015 * u, -0.275 * u, 0.075 * u, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+      for (const fx of [-0.11, -0.085, 0.115]) {
+        oval(fx * u, -0.285 * u, 0.009 * u, 0.009 * u, ink);
+      }
+      ctx.lineWidth = lw * 0.8;
+      ctx.beginPath();
+      for (const wy of [-0.35, -0.31, -0.27]) {
+        ctx.moveTo(-0.21 * u, wy * u); ctx.lineTo(-0.35 * u, (wy - 0.01) * u);
+        ctx.moveTo(0.21 * u, wy * u); ctx.lineTo(0.35 * u, (wy - 0.01) * u);
+      }
+      ctx.stroke();
+      break;
+    }
+
+    case 'eightyHD':
+    case 'lightningDude': {
+      const isHero = arch === 'lightningDude';
+      if (isHero) {
+        inkedPoly([
+          [-0.08 * u, -0.24 * u], [-0.56 * u, 0.10 * u],
+          [-0.40 * u, 0.28 * u], [-0.06 * u, 0.14 * u]
+        ], a);
+      }
+
+      for (const lx of [-0.11, 0.08]) {
+        inkedRoundRect((lx - 0.035) * u, 0.15 * u, 0.07 * u, 0.19 * u, 0.03 * u, '#E3E9F0');
+        ctx.strokeStyle = ink; ctx.lineWidth = lw * 0.7;
+        ctx.beginPath();
+        ctx.moveTo((lx - 0.035) * u, 0.24 * u); ctx.lineTo((lx + 0.035) * u, 0.24 * u);
+        ctx.stroke();
+        inkedOval((lx + 0.01) * u, 0.35 * u, 0.075 * u, 0.032 * u, '#E3E9F0');
+        inkedRoundRect((lx - 0.065) * u, 0.365 * u, 0.155 * u, 0.026 * u, 0.012 * u, '#181414');
+        ctx.strokeStyle = '#181414'; ctx.lineWidth = lw * 0.9;
+        ctx.beginPath();
+        ctx.moveTo((lx - 0.02) * u, 0.368 * u);
+        ctx.lineTo((lx + 0.015) * u, 0.328 * u);
+        ctx.lineTo((lx + 0.055) * u, 0.368 * u);
+        ctx.stroke();
+      }
+
+      for (const dir of [-1, 1]) {
+        const ax = dir * 0.26 * u;
+        inkedRoundRect(ax - 0.04 * u, -0.14 * u, 0.08 * u, 0.21 * u, 0.035 * u, '#E3E9F0');
+        ctx.strokeStyle = ink; ctx.lineWidth = lw * 1.1;
+        ctx.beginPath();
+        ctx.arc(ax, 0.11 * u, 0.044 * u, 0.15 * Math.PI, 0.85 * Math.PI, true);
+        ctx.stroke();
+      }
+
+      const sr = 0.235 * u;
+      const sy = -0.05 * u;
+      ctx.beginPath(); ctx.arc(0, sy, sr, Math.PI, Math.PI * 2); ctx.closePath();
+      ctx.fillStyle = p; ctx.fill();
+      ctx.beginPath(); ctx.arc(0, sy, sr, 0, Math.PI); ctx.closePath();
+      ctx.fillStyle = s; ctx.fill();
+      ctx.strokeStyle = ink; ctx.lineWidth = lw;
+      ctx.beginPath(); ctx.arc(0, sy, sr, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-sr, sy); ctx.lineTo(sr, sy); ctx.stroke();
+
+      if (isHero) {
+        inkedPoly([
+          [0.03 * u, sy - 0.16 * u], [-0.06 * u, sy - 0.02 * u], [0.00 * u, sy - 0.02 * u],
+          [-0.04 * u, sy + 0.11 * u], [0.07 * u, sy - 0.04 * u], [0.01 * u, sy - 0.04 * u]
+        ], '#FFD43B', ink, true, lw * 0.75);
+      } else {
+        inkedRoundRect(-0.085 * u, sy - 0.135 * u, 0.17 * u, 0.085 * u, 0.02 * u, '#E8EEF5', ink, lw * 0.7);
+      }
+
+      inkedRoundRect(-0.15 * u, -0.305 * u, 0.30 * u, 0.045 * u, 0.02 * u, '#BCC8D6');
+      ctx.beginPath();
+      ctx.arc(0, -0.305 * u, 0.145 * u, Math.PI, Math.PI * 2);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(182, 236, 255, 0.65)';
+      ctx.fill();
+      ctx.strokeStyle = ink; ctx.lineWidth = lw;
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)'; ctx.lineWidth = lw * 0.9;
+      ctx.beginPath();
+      ctx.arc(0, -0.305 * u, 0.11 * u, 1.18 * Math.PI, 1.55 * Math.PI);
+      ctx.stroke();
+
+      if (isHero) {
+        inkedRoundRect(-0.115 * u, -0.43 * u, 0.23 * u, 0.115 * u, 0.018 * u, '#FFFDF2', ink, lw * 0.8);
+        ctx.fillStyle = '#FFE066';
+        ctx.fillRect(-0.13 * u, -0.44 * u, 0.04 * u, 0.022 * u);
+        ctx.fillRect(0.09 * u, -0.44 * u, 0.04 * u, 0.022 * u);
+        pilkeyEye(-0.04 * u, -0.382 * u, 0.036 * u);
+        pilkeyEye(0.045 * u, -0.382 * u, 0.036 * u);
+        ctx.strokeStyle = ink; ctx.lineWidth = lw * 0.75;
+        ctx.beginPath();
+        ctx.moveTo(-0.045 * u, -0.342 * u);
+        ctx.quadraticCurveTo(0.005 * u, -0.32 * u, 0.055 * u, -0.342 * u);
+        ctx.stroke();
+      }
+      break;
+    }
+
+    case 'chief': {
+      inkedRoundRect(-0.14 * u, 0.12 * u, 0.11 * u, 0.22 * u, 0.04 * u, '#1C4580');
+      inkedRoundRect(0.03 * u, 0.12 * u, 0.11 * u, 0.22 * u, 0.04 * u, '#1C4580');
+      ctx.fillStyle = a;
+      ctx.fillRect(0.105 * u, 0.13 * u, 0.022 * u, 0.19 * u);
+      inkedOval(-0.08 * u, 0.36 * u, 0.075 * u, 0.042 * u, '#5C3A24');
+      inkedOval(0.09 * u, 0.36 * u, 0.075 * u, 0.042 * u, '#5C3A24');
+
+      inkedRoundRect(-0.25 * u, -0.15 * u, 0.095 * u, 0.22 * u, 0.045 * u, p);
+      inkedOval(-0.20 * u, 0.09 * u, 0.045 * u, 0.045 * u, s);
+      inkedRoundRect(-0.175 * u, -0.18 * u, 0.35 * u, 0.32 * u, 0.065 * u, p);
+      inkedPoly([[-0.10 * u, -0.18 * u], [-0.02 * u, -0.10 * u], [0, -0.18 * u]], '#1D5299');
+      inkedPoly([[0.10 * u, -0.18 * u], [0.02 * u, -0.10 * u], [0, -0.18 * u]], '#1D5299');
+      inkedRoundRect(-0.18 * u, 0.08 * u, 0.36 * u, 0.055 * u, 0.02 * u, '#222024');
+      inkedRoundRect(-0.02 * u, 0.075 * u, 0.065 * u, 0.065 * u, 0.015 * u, a);
+      inkedPoly([
+        [0.045 * u, -0.12 * u], [0.12 * u, -0.12 * u], [0.128 * u, -0.055 * u],
+        [0.082 * u, -0.015 * u], [0.036 * u, -0.055 * u]
+      ], a);
+      inkedRoundRect(0.155 * u, -0.15 * u, 0.095 * u, 0.22 * u, 0.045 * u, p);
+      ctx.fillStyle = a;
+      ctx.fillRect(0.165 * u, -0.08 * u, 0.075 * u, 0.024 * u);
+      inkedOval(0.20 * u, 0.09 * u, 0.045 * u, 0.045 * u, s);
+
+      inkedOval(0, -0.35 * u, 0.175 * u, 0.165 * u, s);
+      pilkeyEye(-0.025 * u, -0.39 * u, 0.052 * u);
+      pilkeyEye(0.065 * u, -0.39 * u, 0.052 * u);
+      inkedOval(0.045 * u, -0.33 * u, 0.038 * u, 0.032 * u, '#C97B6B', ink, lw * 0.85);
+      ctx.strokeStyle = '#141212';
+      ctx.lineWidth = Math.max(2.2, 0.042 * u);
+      ctx.beginPath();
+      ctx.moveTo(-0.085 * u, -0.27 * u);
+      ctx.lineTo(-0.04 * u, -0.295 * u);
+      ctx.lineTo(0.005 * u, -0.268 * u);
+      ctx.lineTo(0.05 * u, -0.295 * u);
+      ctx.lineTo(0.095 * u, -0.268 * u);
+      ctx.lineTo(0.13 * u, -0.288 * u);
+      ctx.stroke();
+
+      inkedPoly([
+        [-0.19 * u, -0.47 * u], [-0.16 * u, -0.64 * u],
+        [0.14 * u, -0.63 * u], [0.16 * u, -0.47 * u]
+      ], p);
+      inkedPoly([
+        [0.01 * u, -0.475 * u], [0.24 * u, -0.455 * u],
+        [0.21 * u, -0.42 * u], [-0.05 * u, -0.46 * u]
+      ], '#182A4A');
+      inkedRoundRect(-0.18 * u, -0.495 * u, 0.34 * u, 0.036 * u, 0.01 * u, '#182A4A');
+      drawLabelUpright('CHIEF', -0.01 * u, -0.56 * u, 0.072 * u, '#111111');
+      break;
+    }
+
+    case 'reporter': {
+      inkedOval(-0.06 * u, -0.34 * u, 0.20 * u, 0.19 * u, a);
+      inkedOval(-0.17 * u, -0.24 * u, 0.09 * u, 0.11 * u, a);
+      inkedOval(0.11 * u, -0.25 * u, 0.08 * u, 0.10 * u, a);
+
+      inkedRoundRect(-0.11 * u, 0.15 * u, 0.075 * u, 0.19 * u, 0.035 * u, s);
+      inkedRoundRect(0.025 * u, 0.15 * u, 0.075 * u, 0.19 * u, 0.035 * u, s);
+      inkedOval(-0.065 * u, 0.36 * u, 0.068 * u, 0.038 * u, '#7D3C98');
+      inkedOval(0.07 * u, 0.36 * u, 0.068 * u, 0.038 * u, '#7D3C98');
+
+      inkedPoly([
+        [-0.16 * u, -0.18 * u], [0.15 * u, -0.18 * u],
+        [0.20 * u, 0.17 * u], [-0.21 * u, 0.17 * u]
+      ], p);
+      ctx.strokeStyle = ink; ctx.lineWidth = lw * 0.75;
+      ctx.beginPath(); ctx.moveTo(0.01 * u, -0.14 * u); ctx.lineTo(0.01 * u, 0.16 * u); ctx.stroke();
+      for (const by of [-0.08, -0.01, 0.06]) {
+        oval(0.01 * u, by * u, 0.016 * u, 0.016 * u, ink);
+      }
+
+      ctx.strokeStyle = '#8E5EA2'; ctx.lineWidth = lw * 0.9;
+      ctx.beginPath();
+      ctx.moveTo(0.11 * u, -0.17 * u); ctx.lineTo(-0.15 * u, 0.06 * u);
+      ctx.stroke();
+      inkedRoundRect(-0.26 * u, 0.03 * u, 0.15 * u, 0.12 * u, 0.03 * u, '#C39BD3');
+      oval(-0.185 * u, 0.06 * u, 0.015 * u, 0.015 * u, '#FFD43B');
+
+      inkedOval(0, -0.35 * u, 0.16 * u, 0.155 * u, s);
+      ctx.beginPath();
+      ctx.moveTo(-0.16 * u, -0.38 * u);
+      ctx.quadraticCurveTo(-0.16 * u, -0.54 * u, 0.0 * u, -0.53 * u);
+      ctx.quadraticCurveTo(0.17 * u, -0.53 * u, 0.16 * u, -0.39 * u);
+      ctx.quadraticCurveTo(0.07 * u, -0.46 * u, -0.02 * u, -0.43 * u);
+      ctx.quadraticCurveTo(-0.09 * u, -0.47 * u, -0.16 * u, -0.38 * u);
+      ctx.closePath();
+      ctx.fillStyle = a; ctx.fill();
+      ctx.strokeStyle = ink; ctx.lineWidth = lw; ctx.stroke();
+
+      pilkeyEye(-0.02 * u, -0.37 * u, 0.05 * u);
+      pilkeyEye(0.065 * u, -0.37 * u, 0.05 * u);
+      inkedOval(0.04 * u, -0.32 * u, 0.024 * u, 0.02 * u, '#F2B89B', ink, lw * 0.7);
+      ctx.strokeStyle = ink; ctx.lineWidth = lw * 0.85;
+      ctx.beginPath();
+      ctx.arc(0.03 * u, -0.295 * u, 0.05 * u, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+
+      inkedRoundRect(0.12 * u, -0.13 * u, 0.16 * u, 0.08 * u, 0.035 * u, p);
+      inkedOval(0.29 * u, -0.09 * u, 0.04 * u, 0.04 * u, s);
+      inkedRoundRect(0.28 * u, -0.22 * u, 0.045 * u, 0.16 * u, 0.015 * u, '#2C3038');
+      inkedRoundRect(0.255 * u, -0.23 * u, 0.095 * u, 0.065 * u, 0.012 * u, '#3B82F6');
+      inkedOval(0.302 * u, -0.285 * u, 0.052 * u, 0.058 * u, '#525866');
+      break;
+    }
+
+    case 'zuzu': {
+      ctx.strokeStyle = ink; ctx.lineWidth = lw * 1.1;
+      ctx.beginPath(); ctx.moveTo(-0.18 * u, 0.06 * u); ctx.lineTo(-0.32 * u, -0.08 * u); ctx.stroke();
+      inkedOval(-0.34 * u, -0.11 * u, 0.075 * u, 0.072 * u, s);
+
+      for (const lx of [-0.17, -0.08, 0.05, 0.13]) {
+        inkedRoundRect(lx * u, 0.14 * u, 0.058 * u, 0.21 * u, 0.025 * u, p);
+        inkedOval((lx + 0.029) * u, 0.33 * u, 0.042 * u, 0.026 * u, s, ink, lw * 0.75);
+      }
+
+      inkedOval(-0.02 * u, 0.09 * u, 0.20 * u, 0.125 * u, p);
+
+      ctx.beginPath();
+      ctx.moveTo(-0.06 * u, -0.03 * u);
+      ctx.bezierCurveTo(-0.07 * u, -0.13 * u, 0.08 * u, -0.14 * u, 0.11 * u, -0.08 * u);
+      ctx.bezierCurveTo(0.21 * u, -0.10 * u, 0.24 * u, 0.03 * u, 0.15 * u, 0.06 * u);
+      ctx.bezierCurveTo(0.16 * u, 0.15 * u, 0.02 * u, 0.16 * u, -0.01 * u, 0.09 * u);
+      ctx.bezierCurveTo(-0.11 * u, 0.10 * u, -0.13 * u, -0.01 * u, -0.06 * u, -0.03 * u);
+      ctx.closePath();
+      ctx.fillStyle = s; ctx.fill();
+      ctx.strokeStyle = ink; ctx.lineWidth = lw; ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(-0.03 * u, -0.19 * u);
+      ctx.bezierCurveTo(-0.03 * u, -0.33 * u, 0.17 * u, -0.33 * u, 0.20 * u, -0.23 * u);
+      ctx.quadraticCurveTo(0.32 * u, -0.23 * u, 0.32 * u, -0.17 * u);
+      ctx.quadraticCurveTo(0.32 * u, -0.11 * u, 0.17 * u, -0.11 * u);
+      ctx.quadraticCurveTo(-0.03 * u, -0.09 * u, -0.03 * u, -0.19 * u);
+      ctx.closePath();
+      ctx.fillStyle = p; ctx.fill();
+      ctx.strokeStyle = ink; ctx.lineWidth = lw; ctx.stroke();
+
+      inkedOval(0.07 * u, -0.31 * u, 0.085 * u, 0.062 * u, s);
+      inkedOval(0.01 * u, -0.15 * u, 0.055 * u, 0.115 * u, '#B4BCC8');
+
+      pilkeyEye(0.12 * u, -0.215 * u, 0.045 * u);
+      pilkeyEye(0.17 * u, -0.215 * u, 0.045 * u);
+      inkedOval(0.31 * u, -0.185 * u, 0.028 * u, 0.022 * u, '#181414');
+      for (const [fx, fy] of [[0.22, -0.165], [0.25, -0.155], [0.235, -0.182]]) {
+        oval(fx * u, fy * u, 0.009 * u, 0.009 * u, ink);
+      }
+      break;
+    }
+
+    case 'flippy': {
+      for (let r = 0; r < 3; r++) {
+        const pulse = ((phase * 0.7 + r * 0.6) % 1.8) / 1.8;
+        ctx.strokeStyle = `rgba(186, 104, 255, ${(1 - pulse) * 0.75})`;
+        ctx.lineWidth = lw * 0.85;
+        ctx.beginPath();
+        ctx.arc(0.05 * u, -0.26 * u, (0.14 + pulse * 0.22) * u, -0.85 * Math.PI, -0.15 * Math.PI);
+        ctx.stroke();
+      }
+
+      inkedPoly([
+        [-0.23 * u, -0.01 * u], [-0.46 * u, -0.18 * u],
+        [-0.40 * u, -0.01 * u], [-0.46 * u, 0.16 * u]
+      ], '#8E9EAD');
+      inkedPoly([
+        [-0.08 * u, -0.20 * u], [0.02 * u, -0.35 * u], [0.12 * u, -0.19 * u]
+      ], '#7E4BA8');
+
+      ctx.beginPath();
+      ctx.ellipse(-0.01 * u, -0.01 * u, 0.25 * u, 0.22 * u, 0, 0.5 * Math.PI, 1.5 * Math.PI);
+      ctx.closePath();
+      ctx.fillStyle = s; ctx.fill();
+      ctx.strokeStyle = ink; ctx.lineWidth = lw; ctx.stroke();
+
+      ctx.beginPath();
+      ctx.ellipse(-0.01 * u, -0.01 * u, 0.25 * u, 0.22 * u, 0, -0.5 * Math.PI, 0.5 * Math.PI);
+      ctx.closePath();
+      ctx.fillStyle = p; ctx.fill();
+      ctx.strokeStyle = ink; ctx.lineWidth = lw; ctx.stroke();
+
+      ctx.fillStyle = a;
+      ctx.fillRect(-0.20 * u, -0.09 * u, 0.13 * u, 0.032 * u);
+      ctx.fillRect(-0.21 * u, 0.04 * u, 0.14 * u, 0.032 * u);
+      for (const ry of [-0.14, 0.0, 0.13]) {
+        oval(-0.045 * u, ry * u, 0.015 * u, 0.015 * u, '#495462');
+      }
+
+      inkedOval(0.11 * u, -0.08 * u, 0.055 * u, 0.062 * u, '#FFFFFF');
+      oval(0.125 * u, -0.08 * u, 0.024 * u, 0.028 * u, '#B82E4B');
+      oval(0.128 * u, -0.08 * u, 0.013 * u, 0.015 * u, ink);
+
+      inkedOval(0.24 * u, 0.005 * u, 0.055 * u, 0.035 * u, '#E58BB8');
+      inkedOval(0.235 * u, 0.05 * u, 0.052 * u, 0.033 * u, '#D974A8');
+
+      inkedRoundRect(-0.06 * u, 0.13 * u, 0.19 * u, 0.065 * u, 0.03 * u, '#9AA8B8');
+      ctx.strokeStyle = ink; ctx.lineWidth = lw * 1.1;
+      ctx.beginPath();
+      ctx.arc(0.165 * u, 0.162 * u, 0.044 * u, 0.35 * Math.PI, 1.65 * Math.PI);
+      ctx.stroke();
+      break;
+    }
+
+    case 'supaCopter': {
+      ctx.strokeStyle = '#333842'; ctx.lineWidth = lw * 1.1;
+      ctx.beginPath();
+      ctx.moveTo(-0.22 * u, 0.24 * u); ctx.lineTo(-0.18 * u, 0.32 * u);
+      ctx.moveTo(0.16 * u, 0.24 * u); ctx.lineTo(0.20 * u, 0.32 * u);
+      ctx.moveTo(-0.30 * u, 0.32 * u); ctx.lineTo(0.28 * u, 0.32 * u);
+      ctx.quadraticCurveTo(0.34 * u, 0.32 * u, 0.35 * u, 0.27 * u);
+      ctx.stroke();
+
+      inkedPoly([
+        [-0.25 * u, 0.02 * u], [-0.52 * u, -0.05 * u],
+        [-0.52 * u, 0.03 * u], [-0.25 * u, 0.13 * u]
+      ], p);
+      inkedOval(-0.53 * u, -0.01 * u, 0.065 * u, 0.065 * u, 'rgba(200, 220, 240, 0.55)', ink, lw * 0.75);
+
+      inkedRoundRect(-0.035 * u, -0.37 * u, 0.07 * u, 0.13 * u, 0.02 * u, '#495260');
+      const bladeSpan = (0.42 + 0.10 * Math.abs(Math.cos(phase * 3))) * u;
+      inkedRoundRect(-bladeSpan, -0.40 * u, bladeSpan * 2, 0.042 * u, 0.02 * u, '#DCE4EE');
+      inkedOval(0, -0.38 * u, 0.048 * u, 0.032 * u, a);
+
+      inkedRoundRect(-0.28 * u, -0.10 * u, 0.56 * u, 0.34 * u, 0.06 * u, p);
+      inkedOval(0.29 * u, 0.09 * u, 0.11 * u, 0.095 * u, '#DFA45A');
+      inkedOval(0.39 * u, 0.07 * u, 0.042 * u, 0.034 * u, '#181414');
+      inkedPoly([
+        [-0.34 * u, -0.08 * u], [0.0 * u, -0.28 * u], [0.34 * u, -0.08 * u]
+      ], s);
+
+      inkedRoundRect(0.02 * u, -0.05 * u, 0.21 * u, 0.16 * u, 0.05 * u, '#AEE6FF');
+      oval(0.11 * u, 0.04 * u, 0.048 * u, 0.045 * u, '#D99B52');
+      ctx.fillStyle = '#2B72C7';
+      ctx.fillRect(0.07 * u, -0.02 * u, 0.08 * u, 0.032 * u);
+
+      ctx.save();
+      ctx.translate(-0.18 * u, -0.02 * u);
+      ctx.rotate(0.32);
+      inkedOval(0, 0.08 * u, 0.055 * u, 0.125 * u, '#8C5222');
+      ctx.restore();
+      inkedPoly([
+        [-0.10 * u, 0.03 * u], [-0.03 * u, 0.03 * u], [-0.02 * u, 0.09 * u],
+        [-0.065 * u, 0.13 * u], [-0.11 * u, 0.09 * u]
+      ], a);
+      break;
+    }
+  }
+}
+
+function drawArchetype(sp, u, phase, facingRight = true) {
+  if (sp.biome === 'dogMan') {
+    drawDogManCharacter(sp, u, phase, facingRight);
+    return;
+  }
   const { p, s, a, arch } = sp;
   switch (arch) {
     case 'giraffe':

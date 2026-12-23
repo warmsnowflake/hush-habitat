@@ -1428,6 +1428,579 @@ enum CreatureVectorRenderer {
                 inkedOvalCenter(&earVar, cx: 0, cy: 0.08*u, rx: 0.055*u, ry: 0.125*u, fill: Color(hex: 0x8C5222), stroke: ink, lw: lw)
             }
             inkedPolygon(&ctx, pts: [(-0.10*u, 0.03*u), (-0.03*u, 0.03*u), (-0.02*u, 0.09*u), (-0.065*u, 0.13*u), (-0.11*u, 0.09*u)], fill: a, stroke: ink, lw: lw)
+
+        // =====================================================================
+        // 12. MOANA LAGOON — Film-Accurate Polynesian Vector Illustrations
+        // =====================================================================
+        case .moanaHero:
+            let outline = Color(hex: 0x2A1D17)
+            let lw = max(1.2, 0.022 * u)
+            let step = CGFloat(sin(phase)) * 0.03 * u
+            var backHair = Path()
+            backHair.move(to: CGPoint(x: -0.10*u, y: -0.44*u))
+            backHair.addCurve(to: CGPoint(x: -0.30*u, y: 0.08*u), control1: CGPoint(x: -0.32*u, y: -0.40*u), control2: CGPoint(x: -0.36*u, y: -0.10*u))
+            backHair.addCurve(to: CGPoint(x: -0.02*u, y: 0.02*u), control1: CGPoint(x: -0.24*u, y: 0.16*u), control2: CGPoint(x: -0.06*u, y: 0.14*u))
+            backHair.closeSubpath()
+            ctx.fill(backHair, with: .color(Color(hex: 0x1E1512)))
+            ctx.stroke(backHair, with: .color(outline), style: StrokeStyle(lineWidth: lw, lineCap: .round, lineJoin: .round))
+
+            inkedRoundRect(&ctx, x: -0.10*u, y: 0.18*u, w: 0.075*u, h: 0.20*u + step, r: 0.035*u, fill: s, stroke: outline, lw: lw)
+            inkedRoundRect(&ctx, x: 0.03*u, y: 0.18*u, w: 0.075*u, h: 0.20*u - step, r: 0.035*u, fill: s, stroke: outline, lw: lw)
+            inkedOvalCenter(&ctx, cx: -0.05*u, cy: 0.38*u + step, rx: 0.055*u, ry: 0.026*u, fill: s, stroke: outline, lw: lw)
+            inkedOvalCenter(&ctx, cx: 0.08*u, cy: 0.38*u - step, rx: 0.055*u, ry: 0.026*u, fill: s, stroke: outline, lw: lw)
+
+            strokeSegment(&ctx, x1: -0.11*u, y1: -0.10*u, x2: -0.20*u, y2: 0.06*u, color: s, lw: 0.065*u)
+            inkedOvalCenter(&ctx, cx: -0.20*u, cy: 0.07*u, rx: 0.035*u, ry: 0.032*u, fill: s, stroke: outline, lw: lw * 0.8)
+
+            inkedRoundRect(&ctx, x: -0.11*u, y: -0.14*u, w: 0.22*u, h: 0.18*u, r: 0.06*u, fill: s, stroke: outline, lw: lw)
+            inkedPolygon(&ctx, pts: [(-0.13*u, 0.02*u), (0.13*u, 0.02*u), (0.17*u, 0.23*u), (-0.17*u, 0.23*u)], fill: a, stroke: outline, lw: lw)
+            for k in -2...2 {
+                let tx = CGFloat(k) * 0.055 * u
+                inkedPolygon(&ctx, pts: [(tx - 0.022*u, 0.21*u), (tx, 0.165*u), (tx + 0.022*u, 0.21*u)], fill: Color(hex: 0x8C462B), stroke: nil, lw: 0)
+            }
+            inkedRoundRect(&ctx, x: -0.135*u, y: 0.0, w: 0.27*u, h: 0.048*u, r: 0.02*u, fill: p, stroke: outline, lw: lw)
+            inkedRoundRect(&ctx, x: -0.115*u, y: -0.13*u, w: 0.23*u, h: 0.105*u, r: 0.03*u, fill: p, stroke: outline, lw: lw)
+            strokeSegment(&ctx, x1: -0.10*u, y1: -0.075*u, x2: 0.10*u, y2: -0.075*u, color: a, lw: lw * 1.1)
+
+            var cord = Path()
+            cord.move(to: CGPoint(x: -0.06*u, y: -0.16*u))
+            cord.addQuadCurve(to: CGPoint(x: 0.06*u, y: -0.16*u), control: CGPoint(x: 0, y: -0.07*u))
+            ctx.stroke(cord, with: .color(Color(hex: 0x1E4E78)), style: StrokeStyle(lineWidth: lw * 0.85, lineCap: .round))
+            inkedOvalCenter(&ctx, cx: 0.01*u, cy: -0.11*u, rx: 0.028*u, ry: 0.032*u, fill: Color(hex: 0x3DF2B0), stroke: Color(hex: 0x136F63), lw: lw * 0.8)
+
+            inkedRoundRect(&ctx, x: -0.035*u, y: -0.21*u, w: 0.07*u, h: 0.07*u, r: 0.02*u, fill: s, stroke: nil, lw: 0)
+            inkedOvalCenter(&ctx, cx: 0.01*u, cy: -0.31*u, rx: 0.145*u, ry: 0.14*u, fill: s, stroke: outline, lw: lw)
+            inkedOvalCenter(&ctx, cx: -0.02*u, cy: -0.315*u, rx: 0.028*u, ry: 0.032*u, fill: .white, stroke: outline, lw: lw * 0.65)
+            inkedOvalCenter(&ctx, cx: 0.065*u, cy: -0.315*u, rx: 0.028*u, ry: 0.032*u, fill: .white, stroke: outline, lw: lw * 0.65)
+            inkedOvalCenter(&ctx, cx: -0.014*u, cy: -0.315*u, rx: 0.017*u, ry: 0.021*u, fill: Color(hex: 0x3B2014), stroke: nil, lw: 0)
+            inkedOvalCenter(&ctx, cx: 0.071*u, cy: -0.315*u, rx: 0.017*u, ry: 0.021*u, fill: Color(hex: 0x3B2014), stroke: nil, lw: 0)
+            strokeSegment(&ctx, x1: -0.045*u, y1: -0.358*u, x2: 0.0*u, y2: -0.364*u, color: Color(hex: 0x1E1512), lw: lw * 0.9)
+            strokeSegment(&ctx, x1: 0.045*u, y1: -0.364*u, x2: 0.09*u, y2: -0.356*u, color: Color(hex: 0x1E1512), lw: lw * 0.9)
+            strokeArc(&ctx, cx: 0.028*u, cy: -0.258*u, r: 0.038*u, startRad: 0.15, endRad: .pi - 0.15, color: Color(hex: 0x7A281E), lw: lw * 0.9)
+
+            var crownHair = Path()
+            crownHair.move(to: CGPoint(x: -0.13*u, y: -0.28*u))
+            crownHair.addCurve(to: CGPoint(x: 0.14*u, y: -0.38*u), control1: CGPoint(x: -0.17*u, y: -0.44*u), control2: CGPoint(x: 0.06*u, y: -0.50*u))
+            crownHair.addCurve(to: CGPoint(x: -0.10*u, y: -0.26*u), control1: CGPoint(x: 0.08*u, y: -0.41*u), control2: CGPoint(x: -0.04*u, y: -0.41*u))
+            crownHair.closeSubpath()
+            ctx.fill(crownHair, with: .color(Color(hex: 0x1E1512)))
+            inkedOvalCenter(&ctx, cx: -0.10*u, cy: -0.35*u, rx: 0.042*u, ry: 0.040*u, fill: Color(hex: 0xFF7AA2), stroke: outline, lw: lw * 0.7)
+            inkedOvalCenter(&ctx, cx: -0.10*u, cy: -0.35*u, rx: 0.015*u, ry: 0.015*u, fill: Color(hex: 0xFFE066), stroke: nil, lw: 0)
+
+            strokeSegment(&ctx, x1: 0.21*u, y1: -0.34*u, x2: 0.17*u, y2: 0.38*u, color: Color(hex: 0xA46A38), lw: lw * 1.9)
+            inkedPolygon(&ctx, pts: [(0.215*u, -0.28*u), (0.16*u, -0.40*u), (0.215*u, -0.53*u), (0.27*u, -0.40*u)], fill: Color(hex: 0xB97A42), stroke: outline, lw: lw)
+            strokeSegment(&ctx, x1: 0.10*u, y1: -0.10*u, x2: 0.19*u, y2: 0.0, color: s, lw: 0.062*u)
+            inkedOvalCenter(&ctx, cx: 0.19*u, cy: 0.0, rx: 0.034*u, ry: 0.030*u, fill: s, stroke: outline, lw: lw * 0.8)
+
+        case .puaPig:
+            let outline = Color(hex: 0x2A1D17)
+            let lw = max(1.2, 0.022 * u)
+            strokeArc(&ctx, cx: -0.27*u, cy: 0.02*u, r: 0.035*u, startRad: 0.3, endRad: .pi * 1.8, color: a, lw: lw * 1.2)
+            for lx: CGFloat in [-0.16, -0.08, 0.08, 0.16] {
+                inkedRoundRect(&ctx, x: lx*u - 0.028*u, y: 0.14*u, w: 0.056*u, h: 0.13*u, r: 0.024*u, fill: p, stroke: outline, lw: lw)
+                inkedRoundRect(&ctx, x: lx*u - 0.028*u, y: 0.23*u, w: 0.056*u, h: 0.04*u, r: 0.012*u, fill: Color(hex: 0x2B2628), stroke: outline, lw: lw * 0.8)
+            }
+            inkedOvalCenter(&ctx, cx: -0.03*u, cy: 0.06*u, rx: 0.23*u, ry: 0.16*u, fill: p, stroke: outline, lw: lw)
+            inkedOvalCenter(&ctx, cx: -0.02*u, cy: 0.13*u, rx: 0.15*u, ry: 0.065*u, fill: a, stroke: nil, lw: 0)
+            inkedOvalCenter(&ctx, cx: -0.13*u, cy: -0.01*u, rx: 0.085*u, ry: 0.055*u, fill: s, stroke: nil, lw: 0)
+            inkedOvalCenter(&ctx, cx: 0.02*u, cy: 0.03*u, rx: 0.048*u, ry: 0.038*u, fill: s, stroke: nil, lw: 0)
+
+            inkedPolygon(&ctx, pts: [(0.04*u, -0.17*u), (-0.07*u, -0.30*u), (-0.12*u, -0.16*u)], fill: s, stroke: outline, lw: lw)
+            inkedPolygon(&ctx, pts: [(0.02*u, -0.18*u), (-0.06*u, -0.26*u), (-0.09*u, -0.17*u)], fill: a, stroke: nil, lw: 0)
+            inkedOvalCenter(&ctx, cx: 0.13*u, cy: -0.06*u, rx: 0.165*u, ry: 0.155*u, fill: p, stroke: outline, lw: lw)
+            inkedOvalCenter(&ctx, cx: 0.06*u, cy: -0.14*u, rx: 0.065*u, ry: 0.05*u, fill: s, stroke: nil, lw: 0)
+            inkedPolygon(&ctx, pts: [(0.08*u, -0.17*u), (-0.02*u, -0.31*u), (0.16*u, -0.23*u)], fill: p, stroke: outline, lw: lw)
+            inkedPolygon(&ctx, pts: [(0.08*u, -0.19*u), (0.01*u, -0.28*u), (0.13*u, -0.22*u)], fill: a, stroke: nil, lw: 0)
+
+            inkedOvalCenter(&ctx, cx: 0.11*u, cy: -0.09*u, rx: 0.032*u, ry: 0.036*u, fill: Color(hex: 0x2B1B14), stroke: nil, lw: 0)
+            inkedOvalCenter(&ctx, cx: 0.22*u, cy: -0.09*u, rx: 0.028*u, ry: 0.032*u, fill: Color(hex: 0x2B1B14), stroke: nil, lw: 0)
+            inkedOvalCenter(&ctx, cx: 0.118*u, cy: -0.10*u, rx: 0.010*u, ry: 0.010*u, fill: .white, stroke: nil, lw: 0)
+            inkedOvalCenter(&ctx, cx: 0.226*u, cy: -0.10*u, rx: 0.009*u, ry: 0.009*u, fill: .white, stroke: nil, lw: 0)
+            inkedOvalCenter(&ctx, cx: 0.22*u, cy: -0.02*u, rx: 0.072*u, ry: 0.052*u, fill: a, stroke: outline, lw: lw)
+            inkedOvalCenter(&ctx, cx: 0.20*u, cy: -0.02*u, rx: 0.013*u, ry: 0.020*u, fill: Color(hex: 0x9E4B5A), stroke: nil, lw: 0)
+            inkedOvalCenter(&ctx, cx: 0.242*u, cy: -0.02*u, rx: 0.013*u, ry: 0.020*u, fill: Color(hex: 0x9E4B5A), stroke: nil, lw: 0)
+            strokeArc(&ctx, cx: 0.18*u, cy: 0.03*u, r: 0.035*u, startRad: 0.2, endRad: .pi - 0.3, color: Color(hex: 0x7A2E3A), lw: lw * 0.85)
+
+        case .heiheiRooster:
+            let outline = Color(hex: 0x2A1D17)
+            let lw = max(1.2, 0.022 * u)
+            let step = CGFloat(sin(phase)) * 0.03 * u
+            strokeSegment(&ctx, x1: -0.03*u, y1: 0.12*u, x2: -0.05*u, y2: 0.34*u + step, color: Color(hex: 0xC8A24B), lw: lw * 1.3)
+            strokeSegment(&ctx, x1: 0.05*u, y1: 0.12*u, x2: 0.07*u, y2: 0.34*u - step, color: Color(hex: 0xC8A24B), lw: lw * 1.3)
+            strokeSegment(&ctx, x1: -0.10*u, y1: 0.34*u + step, x2: 0.01*u, y2: 0.34*u + step, color: Color(hex: 0xC8A24B), lw: lw * 1.1)
+            strokeSegment(&ctx, x1: 0.02*u, y1: 0.34*u - step, x2: 0.13*u, y2: 0.34*u - step, color: Color(hex: 0xC8A24B), lw: lw * 1.1)
+
+            for (ang, col) in [(CGFloat(0.55), Color(hex: 0x0D5C54)), (CGFloat(0.25), p), (CGFloat(-0.05), Color(hex: 0x22B094))] {
+                var plume = Path()
+                plume.move(to: CGPoint(x: -0.08*u, y: 0.02*u))
+                plume.addQuadCurve(to: CGPoint(x: -0.34*u, y: (-0.05 + ang * 0.26)*u), control: CGPoint(x: (-0.24 - ang * 0.18)*u, y: (-0.22 - ang * 0.15)*u))
+                plume.addQuadCurve(to: CGPoint(x: -0.08*u, y: 0.08*u), control: CGPoint(x: -0.22*u, y: 0.04*u))
+                plume.closeSubpath()
+                ctx.fill(plume, with: .color(col))
+                ctx.stroke(plume, with: .color(outline), style: StrokeStyle(lineWidth: lw * 0.9, lineCap: .round, lineJoin: .round))
+            }
+            inkedOvalCenter(&ctx, cx: 0.01*u, cy: 0.06*u, rx: 0.15*u, ry: 0.12*u, fill: p, stroke: outline, lw: lw)
+            inkedOvalCenter(&ctx, cx: -0.01*u, cy: 0.06*u, rx: 0.10*u, ry: 0.07*u, fill: Color(hex: 0x24A68E), stroke: outline, lw: lw * 0.85)
+            inkedPolygon(&ctx, pts: [(0.04*u, -0.20*u), (0.15*u, -0.20*u), (0.19*u, 0.01*u), (0.10*u, -0.03*u), (0.02*u, 0.02*u)], fill: a, stroke: outline, lw: lw)
+            inkedRoundRect(&ctx, x: 0.065*u, y: -0.32*u, w: 0.065*u, h: 0.15*u, r: 0.03*u, fill: s, stroke: outline, lw: lw)
+            inkedPolygon(&ctx, pts: [(0.06*u, -0.35*u), (0.03*u, -0.47*u), (0.09*u, -0.42*u), (0.12*u, -0.49*u), (0.15*u, -0.40*u), (0.19*u, -0.45*u), (0.15*u, -0.33*u)], fill: s, stroke: outline, lw: lw)
+            inkedOvalCenter(&ctx, cx: 0.105*u, cy: -0.32*u, rx: 0.068*u, ry: 0.062*u, fill: s, stroke: outline, lw: lw)
+            inkedPolygon(&ctx, pts: [(0.16*u, -0.33*u), (0.27*u, -0.30*u), (0.16*u, -0.27*u)], fill: Color(hex: 0xF5C332), stroke: outline, lw: lw)
+            inkedOvalCenter(&ctx, cx: 0.145*u, cy: -0.24*u, rx: 0.024*u, ry: 0.040*u, fill: Color(hex: 0xD62828), stroke: outline, lw: lw * 0.8)
+            inkedOvalCenter(&ctx, cx: 0.075*u, cy: -0.33*u, rx: 0.044*u, ry: 0.046*u, fill: Color(hex: 0xFFF6CC), stroke: outline, lw: lw)
+            inkedOvalCenter(&ctx, cx: 0.155*u, cy: -0.33*u, rx: 0.044*u, ry: 0.046*u, fill: Color(hex: 0xFFF6CC), stroke: outline, lw: lw)
+            inkedOvalCenter(&ctx, cx: 0.058*u, cy: -0.342*u, rx: 0.014*u, ry: 0.014*u, fill: Color(hex: 0x181414), stroke: nil, lw: 0)
+            inkedOvalCenter(&ctx, cx: 0.172*u, cy: -0.315*u, rx: 0.014*u, ry: 0.014*u, fill: Color(hex: 0x181414), stroke: nil, lw: 0)
+
+        case .simeaSister:
+            let outline = Color(hex: 0x2A1D17)
+            let lw = max(1.2, 0.022 * u)
+            let step = CGFloat(sin(phase)) * 0.03 * u
+            inkedOvalCenter(&ctx, cx: -0.04*u, cy: -0.44*u, rx: 0.095*u, ry: 0.085*u, fill: Color(hex: 0x1E1512), stroke: outline, lw: lw)
+            inkedOvalCenter(&ctx, cx: -0.11*u, cy: -0.42*u, rx: 0.065*u, ry: 0.060*u, fill: Color(hex: 0x1E1512), stroke: outline, lw: lw)
+            inkedOvalCenter(&ctx, cx: -0.02*u, cy: -0.38*u, rx: 0.032*u, ry: 0.018*u, fill: p, stroke: outline, lw: lw * 0.7)
+
+            inkedRoundRect(&ctx, x: -0.09*u, y: 0.16*u, w: 0.07*u, h: 0.16*u + step, r: 0.03*u, fill: s, stroke: outline, lw: lw)
+            inkedRoundRect(&ctx, x: 0.025*u, y: 0.16*u, w: 0.07*u, h: 0.16*u - step, r: 0.03*u, fill: s, stroke: outline, lw: lw)
+            inkedOvalCenter(&ctx, cx: -0.045*u, cy: 0.32*u + step, rx: 0.048*u, ry: 0.024*u, fill: s, stroke: outline, lw: lw)
+            inkedOvalCenter(&ctx, cx: 0.07*u, cy: 0.32*u - step, rx: 0.048*u, ry: 0.024*u, fill: s, stroke: outline, lw: lw)
+            for dx: CGFloat in [0.035, 0.06, 0.085] {
+                inkedOvalCenter(&ctx, cx: dx*u, cy: 0.28*u - step, rx: 0.010*u, ry: 0.010*u, fill: Color(hex: 0xFFF8EE), stroke: outline, lw: lw * 0.5)
+            }
+            strokeSegment(&ctx, x1: -0.10*u, y1: -0.06*u, x2: -0.19*u, y2: -0.15*u, color: s, lw: 0.058*u)
+            strokeSegment(&ctx, x1: 0.10*u, y1: -0.06*u, x2: 0.19*u, y2: 0.03*u, color: s, lw: 0.058*u)
+            inkedRoundRect(&ctx, x: -0.105*u, y: -0.11*u, w: 0.21*u, h: 0.16*u, r: 0.05*u, fill: s, stroke: outline, lw: lw)
+            inkedPolygon(&ctx, pts: [(-0.115*u, 0.03*u), (0.115*u, 0.03*u), (0.15*u, 0.20*u), (-0.15*u, 0.20*u)], fill: a, stroke: outline, lw: lw)
+            inkedRoundRect(&ctx, x: -0.12*u, y: 0.015*u, w: 0.24*u, h: 0.042*u, r: 0.02*u, fill: p, stroke: outline, lw: lw)
+            inkedRoundRect(&ctx, x: -0.108*u, y: -0.10*u, w: 0.216*u, h: 0.09*u, r: 0.028*u, fill: p, stroke: outline, lw: lw)
+            inkedOvalCenter(&ctx, cx: 0.01*u, cy: -0.25*u, rx: 0.15*u, ry: 0.14*u, fill: s, stroke: outline, lw: lw)
+            inkedOvalCenter(&ctx, cx: -0.025*u, cy: -0.25*u, rx: 0.030*u, ry: 0.034*u, fill: .white, stroke: outline, lw: lw * 0.65)
+            inkedOvalCenter(&ctx, cx: 0.065*u, cy: -0.25*u, rx: 0.030*u, ry: 0.034*u, fill: .white, stroke: outline, lw: lw * 0.65)
+            inkedOvalCenter(&ctx, cx: -0.018*u, cy: -0.25*u, rx: 0.018*u, ry: 0.022*u, fill: Color(hex: 0x3B2014), stroke: nil, lw: 0)
+            inkedOvalCenter(&ctx, cx: 0.072*u, cy: -0.25*u, rx: 0.018*u, ry: 0.022*u, fill: Color(hex: 0x3B2014), stroke: nil, lw: 0)
+            strokeArc(&ctx, cx: 0.025*u, cy: -0.195*u, r: 0.042*u, startRad: 0.1, endRad: .pi - 0.1, color: Color(hex: 0x7A281E), lw: lw * 0.9)
+
+        case .kakamora:
+            let outline = Color(hex: 0x2A1D17)
+            let lw = max(1.2, 0.022 * u)
+            let step = CGFloat(sin(phase)) * 0.03 * u
+            inkedRoundRect(&ctx, x: -0.09*u, y: 0.15*u, w: 0.055*u, h: 0.12*u + step, r: 0.02*u, fill: Color(hex: 0x5E381E), stroke: outline, lw: lw)
+            inkedRoundRect(&ctx, x: 0.035*u, y: 0.15*u, w: 0.055*u, h: 0.12*u - step, r: 0.02*u, fill: Color(hex: 0x5E381E), stroke: outline, lw: lw)
+            inkedRoundRect(&ctx, x: -0.095*u, y: 0.20*u, w: 0.065*u, h: 0.025*u, r: 0.01*u, fill: Color(hex: 0x4E9A44), stroke: nil, lw: 0)
+            inkedRoundRect(&ctx, x: 0.03*u, y: 0.20*u, w: 0.065*u, h: 0.025*u, r: 0.01*u, fill: Color(hex: 0x4E9A44), stroke: nil, lw: 0)
+            strokeSegment(&ctx, x1: -0.18*u, y1: 0.01*u, x2: -0.25*u, y2: -0.06*u, color: Color(hex: 0x5E381E), lw: 0.05*u)
+            strokeSegment(&ctx, x1: 0.18*u, y1: 0.01*u, x2: 0.25*u, y2: -0.05*u, color: Color(hex: 0x5E381E), lw: 0.05*u)
+            strokeSegment(&ctx, x1: 0.25*u, y1: -0.26*u, x2: 0.25*u, y2: 0.25*u, color: Color(hex: 0x8C5A2B), lw: lw * 1.4)
+            inkedPolygon(&ctx, pts: [(0.25*u, -0.34*u), (0.22*u, -0.24*u), (0.28*u, -0.24*u)], fill: Color(hex: 0xD8D2C5), stroke: outline, lw: lw * 0.8)
+            inkedPolygon(&ctx, pts: [(-0.03*u, -0.31*u), (0, -0.39*u), (0.03*u, -0.31*u)], fill: Color(hex: 0xE8E0CE), stroke: outline, lw: lw * 0.8)
+            inkedPolygon(&ctx, pts: [(-0.08*u, -0.26*u), (-0.04*u, -0.19*u), (0.04*u, -0.19*u), (0.08*u, -0.26*u)], fill: Color(hex: 0x4E9A44), stroke: outline, lw: lw * 0.8)
+            inkedOvalCenter(&ctx, cx: 0, cy: -0.02*u, rx: 0.20*u, ry: 0.21*u, fill: p, stroke: outline, lw: lw)
+            inkedOvalCenter(&ctx, cx: 0.02*u, cy: -0.03*u, rx: 0.155*u, ry: 0.135*u, fill: s, stroke: outline, lw: lw * 0.85)
+            strokeSegment(&ctx, x1: -0.08*u, y1: -0.11*u, x2: -0.01*u, y2: -0.07*u, color: a, lw: lw * 1.7)
+            strokeSegment(&ctx, x1: 0.12*u, y1: -0.11*u, x2: 0.05*u, y2: -0.07*u, color: a, lw: lw * 1.7)
+            inkedOvalCenter(&ctx, cx: -0.035*u, cy: -0.04*u, rx: 0.026*u, ry: 0.028*u, fill: Color(hex: 0x1A120E), stroke: nil, lw: 0)
+            inkedOvalCenter(&ctx, cx: 0.075*u, cy: -0.04*u, rx: 0.026*u, ry: 0.028*u, fill: Color(hex: 0x1A120E), stroke: nil, lw: 0)
+            strokePolyline(&ctx, pts: [(-0.06*u, 0.04*u), (-0.02*u, 0.02*u), (0.02*u, 0.05*u), (0.06*u, 0.02*u), (0.10*u, 0.04*u)], color: a, lw: lw * 1.4)
+
+        case .motunuiTurtle:
+            let outline = Color(hex: 0x2A1D17)
+            let lw = max(1.2, 0.022 * u)
+            strokeSegment(&ctx, x1: -0.22*u, y1: 0.20*u, x2: -0.14*u, y2: -0.22*u, color: Color(hex: 0x5A7D36), lw: lw * 1.5)
+            var frond = Path()
+            frond.move(to: CGPoint(x: -0.14*u, y: -0.22*u))
+            frond.addQuadCurve(to: CGPoint(x: 0.28*u, y: -0.20*u), control: CGPoint(x: 0.06*u, y: -0.36*u))
+            frond.addQuadCurve(to: CGPoint(x: -0.14*u, y: -0.22*u), control: CGPoint(x: 0.06*u, y: -0.18*u))
+            frond.closeSubpath()
+            ctx.fill(frond, with: .color(Color(hex: 0x4B9E48)))
+            ctx.stroke(frond, with: .color(outline), style: StrokeStyle(lineWidth: lw * 0.85, lineCap: .round, lineJoin: .round))
+
+            inkedOvalCenter(&ctx, cx: -0.15*u, cy: 0.17*u, rx: 0.08*u, ry: 0.035*u, fill: p, stroke: outline, lw: lw)
+            inkedOvalCenter(&ctx, cx: 0.08*u, cy: 0.18*u, rx: 0.095*u, ry: 0.042*u, fill: p, stroke: outline, lw: lw)
+            var dome = Path()
+            dome.addArc(center: CGPoint(x: -0.04*u, y: 0.13*u), radius: 0.18*u, startAngle: .degrees(180), endAngle: .degrees(360), clockwise: false)
+            dome.closeSubpath()
+            ctx.fill(dome, with: .color(s))
+            ctx.stroke(dome, with: .color(outline), style: StrokeStyle(lineWidth: lw, lineCap: .round, lineJoin: .round))
+            inkedOvalCenter(&ctx, cx: -0.04*u, cy: 0.04*u, rx: 0.07*u, ry: 0.04*u, fill: Color(hex: 0x9C734B), stroke: outline, lw: lw * 0.7)
+            inkedOvalCenter(&ctx, cx: 0.19*u, cy: 0.08*u, rx: 0.085*u, ry: 0.072*u, fill: p, stroke: outline, lw: lw)
+            inkedOvalCenter(&ctx, cx: 0.215*u, cy: 0.065*u, rx: 0.024*u, ry: 0.026*u, fill: Color(hex: 0x1E1512), stroke: nil, lw: 0)
+            inkedOvalCenter(&ctx, cx: 0.222*u, cy: 0.057*u, rx: 0.008*u, ry: 0.008*u, fill: .white, stroke: nil, lw: 0)
+
+        case .mauiDemigod:
+            let outline = Color(hex: 0x2A1D17)
+            let lw = max(1.2, 0.022 * u)
+            let step = CGFloat(sin(phase)) * 0.03 * u
+            inkedOvalCenter(&ctx, cx: -0.04*u, cy: -0.24*u, rx: 0.22*u, ry: 0.19*u, fill: Color(hex: 0x1A1412), stroke: outline, lw: lw)
+            inkedOvalCenter(&ctx, cx: -0.18*u, cy: -0.17*u, rx: 0.11*u, ry: 0.13*u, fill: Color(hex: 0x1A1412), stroke: outline, lw: lw)
+            inkedRoundRect(&ctx, x: -0.15*u, y: 0.18*u, w: 0.11*u, h: 0.19*u + step, r: 0.045*u, fill: p, stroke: outline, lw: lw)
+            inkedRoundRect(&ctx, x: 0.04*u, y: 0.18*u, w: 0.11*u, h: 0.19*u - step, r: 0.045*u, fill: p, stroke: outline, lw: lw)
+            inkedOvalCenter(&ctx, cx: -0.09*u, cy: 0.37*u + step, rx: 0.07*u, ry: 0.03*u, fill: p, stroke: outline, lw: lw)
+            inkedOvalCenter(&ctx, cx: 0.10*u, cy: 0.37*u - step, rx: 0.07*u, ry: 0.03*u, fill: p, stroke: outline, lw: lw)
+
+            inkedPolygon(&ctx, pts: [(-0.24*u, -0.16*u), (0.24*u, -0.16*u), (0.18*u, 0.09*u), (-0.18*u, 0.09*u)], fill: p, stroke: outline, lw: lw)
+            for ty: CGFloat in [-0.12, -0.08, -0.04] {
+                strokeSegment(&ctx, x1: -0.21*u, y1: ty*u, x2: -0.06*u, y2: (ty + 0.02)*u, color: Color(hex: 0x2A333B), lw: lw * 0.9)
+            }
+            inkedOvalCenter(&ctx, cx: -0.10*u, cy: -0.09*u, rx: 0.016*u, ry: 0.016*u, fill: Color(hex: 0x2A333B), stroke: nil, lw: 0)
+            strokeSegment(&ctx, x1: -0.10*u, y1: -0.07*u, x2: -0.10*u, y2: -0.02*u, color: Color(hex: 0x2A333B), lw: lw * 0.8)
+
+            for lf in -3...3 {
+                let lx = CGFloat(lf) * 0.052 * u
+                let leafCol = (lf % 2 == 0) ? s : Color(hex: 0x2C6030)
+                inkedPolygon(&ctx, pts: [(lx - 0.038*u, 0.06*u), (lx + 0.038*u, 0.06*u), (lx + 0.022*u, 0.24*u), (lx - 0.022*u, 0.24*u)], fill: leafCol, stroke: outline, lw: lw * 0.8)
+            }
+            inkedRoundRect(&ctx, x: -0.19*u, y: 0.045*u, w: 0.38*u, h: 0.042*u, r: 0.018*u, fill: Color(hex: 0xC9A76A), stroke: outline, lw: lw)
+            for tx: CGFloat in [-0.08, -0.04, 0, 0.04, 0.08] {
+                inkedPolygon(&ctx, pts: [(tx*u - 0.012*u, -0.06*u), (tx*u + 0.012*u, -0.06*u), (tx*u, -0.025*u)], fill: Color(hex: 0xFFF9EB), stroke: outline, lw: lw * 0.55)
+            }
+
+            inkedRoundRect(&ctx, x: -0.11*u, y: -0.37*u, w: 0.23*u, h: 0.21*u, r: 0.08*u, fill: p, stroke: outline, lw: lw)
+            inkedOvalCenter(&ctx, cx: -0.10*u, cy: -0.36*u, rx: 0.06*u, ry: 0.05*u, fill: Color(hex: 0x1A1412), stroke: nil, lw: 0)
+            inkedOvalCenter(&ctx, cx: 0.01*u, cy: -0.38*u, rx: 0.08*u, ry: 0.045*u, fill: Color(hex: 0x1A1412), stroke: nil, lw: 0)
+            inkedOvalCenter(&ctx, cx: 0.11*u, cy: -0.35*u, rx: 0.055*u, ry: 0.05*u, fill: Color(hex: 0x1A1412), stroke: nil, lw: 0)
+            inkedOvalCenter(&ctx, cx: -0.025*u, cy: -0.285*u, rx: 0.018*u, ry: 0.020*u, fill: Color(hex: 0x24140E), stroke: nil, lw: 0)
+            inkedOvalCenter(&ctx, cx: 0.065*u, cy: -0.285*u, rx: 0.018*u, ry: 0.020*u, fill: Color(hex: 0x24140E), stroke: nil, lw: 0)
+            strokeArc(&ctx, cx: 0.02*u, cy: -0.22*u, r: 0.050*u, startRad: 0.1, endRad: .pi - 0.1, color: .white, lw: lw * 2.2)
+            strokeArc(&ctx, cx: 0.02*u, cy: -0.22*u, r: 0.052*u, startRad: 0.1, endRad: .pi - 0.1, color: outline, lw: lw * 0.8)
+
+            inkedOvalCenter(&ctx, cx: -0.26*u, cy: -0.05*u, rx: 0.07*u, ry: 0.11*u, fill: p, stroke: outline, lw: lw)
+            var hook = Path()
+            hook.move(to: CGPoint(x: 0.22*u, y: 0.16*u))
+            hook.addLine(to: CGPoint(x: 0.22*u, y: -0.18*u))
+            hook.addCurve(to: CGPoint(x: 0.40*u, y: -0.18*u), control1: CGPoint(x: 0.22*u, y: -0.44*u), control2: CGPoint(x: 0.46*u, y: -0.42*u))
+            hook.addCurve(to: CGPoint(x: 0.32*u, y: -0.22*u), control1: CGPoint(x: 0.37*u, y: -0.08*u), control2: CGPoint(x: 0.29*u, y: -0.12*u))
+            hook.addLine(to: CGPoint(x: 0.35*u, y: -0.20*u))
+            hook.addCurve(to: CGPoint(x: 0.28*u, y: -0.18*u), control1: CGPoint(x: 0.35*u, y: -0.32*u), control2: CGPoint(x: 0.28*u, y: -0.32*u))
+            hook.addLine(to: CGPoint(x: 0.28*u, y: 0.16*u))
+            hook.closeSubpath()
+            ctx.fill(hook, with: .color(a))
+            ctx.stroke(hook, with: .color(outline), style: StrokeStyle(lineWidth: lw, lineCap: .round, lineJoin: .round))
+            inkedRoundRect(&ctx, x: 0.205*u, y: 0.02*u, w: 0.09*u, h: 0.06*u, r: 0.015*u, fill: Color(hex: 0x8C5830), stroke: outline, lw: lw * 0.8)
+            inkedOvalCenter(&ctx, cx: 0.24*u, cy: -0.03*u, rx: 0.07*u, ry: 0.095*u, fill: p, stroke: outline, lw: lw)
+
+        case .oceanWave:
+            let lw = max(1.2, 0.022 * u)
+            inkedOvalCenter(&ctx, cx: 0, cy: 0.32*u, rx: 0.28*u, ry: 0.065*u, fill: Color(hex: 0x78E8FF), stroke: Color(hex: 0x1888A8), lw: lw * 0.9)
+            var wave = Path()
+            wave.move(to: CGPoint(x: -0.20*u, y: 0.32*u))
+            wave.addCurve(to: CGPoint(x: 0.04*u, y: -0.36*u), control1: CGPoint(x: -0.22*u, y: 0.05*u), control2: CGPoint(x: -0.18*u, y: -0.32*u))
+            wave.addCurve(to: CGPoint(x: 0.14*u, y: -0.15*u), control1: CGPoint(x: 0.20*u, y: -0.38*u), control2: CGPoint(x: 0.25*u, y: -0.22*u))
+            wave.addCurve(to: CGPoint(x: 0.16*u, y: 0.32*u), control1: CGPoint(x: 0.05*u, y: -0.11*u), control2: CGPoint(x: 0.02*u, y: 0.08*u))
+            wave.closeSubpath()
+            ctx.fill(wave, with: .color(p))
+            ctx.stroke(wave, with: .color(Color(hex: 0x107896)), style: StrokeStyle(lineWidth: lw, lineCap: .round, lineJoin: .round))
+            for (fx, fy, fr): (CGFloat, CGFloat, CGFloat) in [(0.14, -0.33, 0.038), (0.20, -0.27, 0.030), (0.07, -0.37, 0.032), (-0.18, 0.30, 0.035), (0.14, 0.30, 0.035)] {
+                inkedOvalCenter(&ctx, cx: fx*u, cy: fy*u, rx: fr*u, ry: fr*u, fill: .white, stroke: nil, lw: 0)
+            }
+            inkedOvalCenter(&ctx, cx: 0.22*u, cy: -0.16*u, rx: 0.065*u, ry: 0.065*u, fill: Color(hex: 0x4CF59B, opacity: 0.35), stroke: nil, lw: 0)
+            inkedOvalCenter(&ctx, cx: 0.22*u, cy: -0.16*u, rx: 0.038*u, ry: 0.044*u, fill: a, stroke: Color(hex: 0x0F6E48), lw: lw * 0.9)
+            strokeArc(&ctx, cx: 0.22*u, cy: -0.16*u, r: 0.018*u, startRad: 0, endRad: .pi * 1.6, color: Color(hex: 0x0B4F33), lw: lw * 0.7)
+
+        case .voyagerCanoe:
+            let outline = Color(hex: 0x2A1D17)
+            let lw = max(1.2, 0.022 * u)
+            strokeSegment(&ctx, x1: -0.02*u, y1: 0.14*u, x2: -0.02*u, y2: -0.40*u, color: Color(hex: 0x6E3F1D), lw: lw * 1.6)
+            var sail = Path()
+            sail.move(to: CGPoint(x: -0.02*u, y: -0.38*u))
+            sail.addQuadCurve(to: CGPoint(x: 0.28*u, y: -0.02*u), control: CGPoint(x: 0.24*u, y: -0.24*u))
+            sail.addQuadCurve(to: CGPoint(x: -0.02*u, y: 0.08*u), control: CGPoint(x: 0.10*u, y: 0.04*u))
+            sail.closeSubpath()
+            ctx.fill(sail, with: .color(s))
+            ctx.stroke(sail, with: .color(outline), style: StrokeStyle(lineWidth: lw, lineCap: .round, lineJoin: .round))
+            strokeArc(&ctx, cx: 0.11*u, cy: -0.13*u, r: 0.055*u, startRad: 0, endRad: .pi * 1.75, color: a, lw: lw * 1.4)
+            strokeArc(&ctx, cx: 0.11*u, cy: -0.13*u, r: 0.026*u, startRad: .pi * 0.2, endRad: .pi * 1.9, color: a, lw: lw * 1.4)
+
+            var hull = Path()
+            hull.move(to: CGPoint(x: -0.36*u, y: 0.08*u))
+            hull.addQuadCurve(to: CGPoint(x: 0, y: 0.24*u), control: CGPoint(x: -0.30*u, y: 0.24*u))
+            hull.addQuadCurve(to: CGPoint(x: 0.38*u, y: 0.05*u), control: CGPoint(x: 0.30*u, y: 0.24*u))
+            hull.addLine(to: CGPoint(x: 0.32*u, y: 0.14*u))
+            hull.addLine(to: CGPoint(x: -0.28*u, y: 0.14*u))
+            hull.closeSubpath()
+            ctx.fill(hull, with: .color(p))
+            ctx.stroke(hull, with: .color(outline), style: StrokeStyle(lineWidth: lw, lineCap: .round, lineJoin: .round))
+            inkedRoundRect(&ctx, x: -0.18*u, y: 0.11*u, w: 0.36*u, h: 0.045*u, r: 0.015*u, fill: Color(hex: 0xB9824C), stroke: outline, lw: lw * 0.85)
+            inkedOvalCenter(&ctx, cx: -0.04*u, cy: 0.28*u, rx: 0.22*u, ry: 0.032*u, fill: Color(hex: 0xA46838), stroke: outline, lw: lw * 0.85)
+
+        case .tamatoaCrab:
+            let outline = Color(hex: 0x2A1D17)
+            let lw = max(1.2, 0.022 * u)
+            for sgn: CGFloat in [-1, 1] {
+                for ly: CGFloat in [0.06, 0.14, 0.22] {
+                    strokePolyline(&ctx, pts: [(sgn * 0.16*u, ly*u), (sgn * 0.32*u, (ly + 0.02)*u), (sgn * 0.38*u, (ly + 0.11)*u)], color: p, lw: lw * 2.0)
+                }
+            }
+            inkedPolygon(&ctx, pts: [(-0.24*u, -0.02*u), (-0.18*u, -0.26*u), (-0.04*u, -0.34*u), (0.10*u, -0.30*u), (0.22*u, -0.18*u), (0.24*u, -0.02*u)], fill: s, stroke: outline, lw: lw)
+            inkedOvalCenter(&ctx, cx: -0.08*u, cy: -0.22*u, rx: 0.045*u, ry: 0.045*u, fill: Color(hex: 0xFFF066), stroke: Color(hex: 0xB8860B), lw: lw * 0.7)
+            inkedOvalCenter(&ctx, cx: 0.06*u, cy: -0.20*u, rx: 0.040*u, ry: 0.040*u, fill: Color(hex: 0xFF4D6D), stroke: outline, lw: lw * 0.7)
+            inkedOvalCenter(&ctx, cx: 0.14*u, cy: -0.12*u, rx: 0.035*u, ry: 0.035*u, fill: Color(hex: 0x4DF0FF), stroke: outline, lw: lw * 0.7)
+
+            inkedOvalCenter(&ctx, cx: 0, cy: 0.05*u, rx: 0.25*u, ry: 0.15*u, fill: p, stroke: outline, lw: lw)
+            strokeSegment(&ctx, x1: -0.08*u, y1: -0.08*u, x2: -0.10*u, y2: -0.20*u, color: p, lw: lw * 2.2)
+            strokeSegment(&ctx, x1: 0.08*u, y1: -0.08*u, x2: 0.10*u, y2: -0.20*u, color: p, lw: lw * 2.2)
+            inkedOvalCenter(&ctx, cx: -0.10*u, cy: -0.22*u, rx: 0.042*u, ry: 0.045*u, fill: Color(hex: 0xFFEE55), stroke: outline, lw: lw)
+            inkedOvalCenter(&ctx, cx: 0.10*u, cy: -0.22*u, rx: 0.042*u, ry: 0.045*u, fill: Color(hex: 0xFFEE55), stroke: outline, lw: lw)
+            inkedOvalCenter(&ctx, cx: -0.095*u, cy: -0.22*u, rx: 0.020*u, ry: 0.022*u, fill: Color(hex: 0x1D70B8), stroke: nil, lw: 0)
+            inkedOvalCenter(&ctx, cx: 0.105*u, cy: -0.22*u, rx: 0.015*u, ry: 0.017*u, fill: Color(hex: 0x1D70B8), stroke: nil, lw: 0)
+            strokeArc(&ctx, cx: 0, cy: 0.05*u, r: 0.11*u, startRad: 0.15, endRad: .pi - 0.15, color: Color(hex: 0xFFFDF5), lw: lw * 2.2)
+
+            // True V-notched giant coconut crab pincers
+            for sgn: CGFloat in [-1, 1] {
+                inkedPolygon(&ctx, pts: [
+                    (sgn * 0.20*u, -0.05*u), (sgn * 0.34*u, -0.08*u), (sgn * 0.38*u, -0.04*u),
+                    (sgn * 0.27*u, -0.01*u), (sgn * 0.37*u, 0.03*u), (sgn * 0.32*u, 0.07*u),
+                    (sgn * 0.19*u, 0.04*u)
+                ], fill: a, stroke: outline, lw: lw)
+            }
+
+        case .spiritManta:
+            let lw = max(1.2, 0.022 * u)
+            var tail = Path()
+            tail.move(to: CGPoint(x: -0.18*u, y: 0.04*u))
+            tail.addQuadCurve(to: CGPoint(x: -0.44*u, y: 0.06*u), control: CGPoint(x: -0.34*u, y: 0.14*u))
+            ctx.stroke(tail, with: .color(p), style: StrokeStyle(lineWidth: lw * 1.6, lineCap: .round))
+            inkedPolygon(&ctx, pts: [(-0.22*u, 0.02*u), (0.02*u, -0.32*u), (0.32*u, -0.03*u), (0.38*u, -0.07*u), (0.34*u, 0.01*u), (0.38*u, 0.08*u), (0.30*u, 0.05*u), (0.02*u, 0.30*u)], fill: p, stroke: Color(hex: 0x0A6E8A), lw: lw)
+            inkedPolygon(&ctx, pts: [(-0.14*u, 0.02*u), (0.02*u, -0.22*u), (0.24*u, 0.01*u), (0.02*u, 0.21*u)], fill: a, stroke: nil, lw: 0)
+            strokeArc(&ctx, cx: 0.03*u, cy: -0.08*u, r: 0.055*u, startRad: 0, endRad: .pi * 1.65, color: s, lw: lw * 1.1)
+            strokeArc(&ctx, cx: 0.03*u, cy: 0.09*u, r: 0.055*u, startRad: .pi * 0.35, endRad: .pi * 2.0, color: s, lw: lw * 1.1)
+            strokeSegment(&ctx, x1: -0.08*u, y1: 0.01*u, x2: 0.22*u, y2: 0.01*u, color: s, lw: lw * 1.1)
+
+        case .teFiti:
+            let lw = max(1.2, 0.022 * u)
+            let darkGreen = Color(hex: 0x104A23)
+            var canopy = Path()
+            canopy.move(to: CGPoint(x: -0.34*u, y: 0.32*u))
+            canopy.addCurve(to: CGPoint(x: 0, y: -0.44*u), control1: CGPoint(x: -0.38*u, y: -0.10*u), control2: CGPoint(x: -0.22*u, y: -0.44*u))
+            canopy.addCurve(to: CGPoint(x: 0.34*u, y: 0.32*u), control1: CGPoint(x: 0.22*u, y: -0.44*u), control2: CGPoint(x: 0.36*u, y: -0.10*u))
+            canopy.closeSubpath()
+            ctx.fill(canopy, with: .color(Color(hex: 0x1E7D3E)))
+            ctx.stroke(canopy, with: .color(darkGreen), style: StrokeStyle(lineWidth: lw, lineCap: .round, lineJoin: .round))
+
+            inkedPolygon(&ctx, pts: [(-0.24*u, 0.32*u), (-0.18*u, 0.0), (0.18*u, 0.0), (0.24*u, 0.32*u)], fill: p, stroke: darkGreen, lw: lw)
+            inkedOvalCenter(&ctx, cx: 0, cy: 0.14*u, rx: 0.075*u, ry: 0.075*u, fill: Color(hex: 0x72ED88, opacity: 0.40), stroke: nil, lw: 0)
+            strokeArc(&ctx, cx: 0, cy: 0.14*u, r: 0.038*u, startRad: 0, endRad: .pi * 1.75, color: Color(hex: 0xB8FFD0), lw: lw * 1.3)
+            inkedOvalCenter(&ctx, cx: 0, cy: -0.16*u, rx: 0.15*u, ry: 0.16*u, fill: p, stroke: darkGreen, lw: lw)
+            strokeArc(&ctx, cx: -0.055*u, cy: -0.17*u, r: 0.032*u, startRad: 0.2, endRad: .pi - 0.2, color: darkGreen, lw: lw)
+            strokeArc(&ctx, cx: 0.055*u, cy: -0.17*u, r: 0.032*u, startRad: 0.2, endRad: .pi - 0.2, color: darkGreen, lw: lw)
+            strokeArc(&ctx, cx: 0, cy: -0.10*u, r: 0.040*u, startRad: 0.2, endRad: .pi - 0.2, color: darkGreen, lw: lw)
+            for (fx, fy, col) in [(CGFloat(-0.12), CGFloat(-0.28), a), (CGFloat(-0.04), CGFloat(-0.32), Color(hex: 0xFFB3C6)), (CGFloat(0.04), CGFloat(-0.32), a), (CGFloat(0.12), CGFloat(-0.28), Color(hex: 0xFFB3C6))] {
+                inkedOvalCenter(&ctx, cx: fx*u, cy: fy*u, rx: 0.040*u, ry: 0.038*u, fill: col, stroke: darkGreen, lw: lw * 0.7)
+                inkedOvalCenter(&ctx, cx: fx*u, cy: fy*u, rx: 0.013*u, ry: 0.013*u, fill: Color(hex: 0xFFE066), stroke: nil, lw: 0)
+            }
+
+        // =====================================================================
+        // 13. CAT KID COMIC CLUB — Dav Pilkey Hand-Inked Book Illustrations
+        // =====================================================================
+        case .mollyTadpole:
+            let ink = Color(hex: 0x181414)
+            let lw = max(1.4, 0.028 * u)
+            let pulse = 0.55 + 0.35 * sin(phase * 2.2)
+            strokeArc(&ctx, cx: 0.02*u, cy: -0.05*u, r: 0.30*u, startRad: -0.8, endRad: 0.8, color: Color(hex: 0xA86EE8, opacity: pulse), lw: lw * 0.95)
+            strokeArc(&ctx, cx: 0.02*u, cy: -0.05*u, r: 0.36*u, startRad: 2.4, endRad: 3.9, color: Color(hex: 0xA86EE8, opacity: pulse), lw: lw * 0.95)
+
+            let wag = CGFloat(sin(phase * 2.0)) * 0.04 * u
+            var ttail = Path()
+            ttail.move(to: CGPoint(x: -0.12*u, y: -0.04*u))
+            ttail.addQuadCurve(to: CGPoint(x: -0.40*u, y: wag), control: CGPoint(x: -0.30*u, y: -0.13*u + wag))
+            ttail.addQuadCurve(to: CGPoint(x: -0.12*u, y: 0.06*u), control: CGPoint(x: -0.28*u, y: 0.12*u + wag))
+            ttail.closeSubpath()
+            ctx.fill(ttail, with: .color(s))
+            ctx.stroke(ttail, with: .color(ink), style: StrokeStyle(lineWidth: lw, lineCap: .round, lineJoin: .round))
+
+            inkedOvalCenter(&ctx, cx: 0.04*u, cy: -0.02*u, rx: 0.19*u, ry: 0.18*u, fill: p, stroke: ink, lw: lw)
+            inkedOvalCenter(&ctx, cx: -0.02*u, cy: -0.09*u, rx: 0.058*u, ry: 0.064*u, fill: .white, stroke: ink, lw: lw)
+            inkedOvalCenter(&ctx, cx: 0.11*u, cy: -0.09*u, rx: 0.058*u, ry: 0.064*u, fill: .white, stroke: ink, lw: lw)
+            inkedOvalCenter(&ctx, cx: -0.008*u, cy: -0.088*u, rx: 0.021*u, ry: 0.025*u, fill: ink, stroke: nil, lw: 0)
+            inkedOvalCenter(&ctx, cx: 0.122*u, cy: -0.088*u, rx: 0.021*u, ry: 0.025*u, fill: ink, stroke: nil, lw: 0)
+            strokeSegment(&ctx, x1: -0.07*u, y1: -0.13*u, x2: -0.105*u, y2: -0.155*u, color: ink, lw: lw * 0.9)
+            strokeSegment(&ctx, x1: 0.16*u, y1: -0.13*u, x2: 0.195*u, y2: -0.155*u, color: ink, lw: lw * 0.9)
+            strokeArc(&ctx, cx: 0.05*u, cy: 0.01*u, r: 0.085*u, startRad: 0.15, endRad: .pi - 0.15, color: ink, lw: lw)
+            inkedRoundRect(&ctx, x: 0.24*u, y: 0.06*u, w: 0.14*u, h: 0.036*u, r: 0.01*u, fill: Color(hex: 0xFFD43B), stroke: ink, lw: lw)
+            inkedPolygon(&ctx, pts: [(0.38*u, 0.06*u), (0.43*u, 0.078*u), (0.38*u, 0.096*u)], fill: Color(hex: 0xF5CBA7), stroke: ink, lw: lw)
+            inkedRoundRect(&ctx, x: 0.21*u, y: 0.06*u, w: 0.032*u, h: 0.036*u, r: 0.008*u, fill: Color(hex: 0xF78FB3), stroke: ink, lw: lw)
+
+        case .naomiFrog:
+            let ink = Color(hex: 0x181414)
+            let lw = max(1.4, 0.028 * u)
+            drawPilkeyBabyFrog(&ctx, u: u, phase: phase, bodyCol: p, eyelashes: true, freckleCol: nil, raiseHand: false)
+            inkedRoundRect(&ctx, x: 0.20*u, y: -0.04*u, w: 0.14*u, h: 0.17*u, r: 0.018*u, fill: .white, stroke: ink, lw: lw)
+            strokeSegment(&ctx, x1: 0.23*u, y1: 0.01*u, x2: 0.31*u, y2: 0.01*u, color: ink, lw: lw * 0.7)
+            strokeSegment(&ctx, x1: 0.23*u, y1: 0.05*u, x2: 0.31*u, y2: 0.05*u, color: ink, lw: lw * 0.7)
+            strokeSegment(&ctx, x1: 0.23*u, y1: 0.09*u, x2: 0.29*u, y2: 0.09*u, color: s, lw: lw * 0.8)
+
+        case .melvinFrog:
+            let ink = Color(hex: 0x181414)
+            let lw = max(1.4, 0.028 * u)
+            drawPilkeyBabyFrog(&ctx, u: u, phase: phase, bodyCol: p, eyelashes: false, freckleCol: a, raiseHand: true)
+            inkedPolygon(&ctx, pts: [(-0.10*u, 0.11*u), (0, 0.16*u), (-0.10*u, 0.21*u)], fill: s, stroke: ink, lw: lw)
+            inkedPolygon(&ctx, pts: [(0.10*u, 0.11*u), (0, 0.16*u), (0.10*u, 0.21*u)], fill: s, stroke: ink, lw: lw)
+            inkedOvalCenter(&ctx, cx: 0, cy: 0.16*u, rx: 0.026*u, ry: 0.026*u, fill: s, stroke: ink, lw: lw)
+
+        case .poppyFrog:
+            let ink = Color(hex: 0x181414)
+            let lw = max(1.4, 0.028 * u)
+            drawPilkeyBabyFrog(&ctx, u: u, phase: phase, bodyCol: p, eyelashes: true, freckleCol: s, raiseHand: false)
+            inkedRoundRect(&ctx, x: 0.20*u, y: -0.03*u, w: 0.14*u, h: 0.16*u, r: 0.018*u, fill: .white, stroke: ink, lw: lw)
+            inkedOvalCenter(&ctx, cx: 0.27*u, cy: 0.04*u, rx: 0.034*u, ry: 0.030*u, fill: Color(hex: 0xF2F4F8), stroke: ink, lw: lw * 0.65)
+            inkedOvalCenter(&ctx, cx: 0.26*u, cy: 0.038*u, rx: 0.008*u, ry: 0.008*u, fill: ink, stroke: nil, lw: 0)
+            inkedOvalCenter(&ctx, cx: 0.282*u, cy: 0.038*u, rx: 0.008*u, ry: 0.008*u, fill: ink, stroke: nil, lw: 0)
+
+        case .starlaFrog:
+            let ink = Color(hex: 0x181414)
+            let lw = max(1.4, 0.028 * u)
+            drawPilkeyBabyFrog(&ctx, u: u, phase: phase, bodyCol: p, eyelashes: true, freckleCol: s, raiseHand: false)
+            strokeSegment(&ctx, x1: 0.24*u, y1: 0.08*u, x2: 0.30*u, y2: -0.04*u, color: Color(hex: 0x7A3E18), lw: lw * 0.9)
+            inkedPolygon(&ctx, pts: [(0.30*u, -0.13*u), (0.36*u, -0.07*u), (0.33*u, 0.0), (0.26*u, -0.01*u), (0.24*u, -0.08*u)], fill: a, stroke: ink, lw: lw)
+
+        case .kipFrog:
+            let ink = Color(hex: 0x181414)
+            let lw = max(1.4, 0.028 * u)
+            drawPilkeyBabyFrog(&ctx, u: u, phase: phase, bodyCol: p, eyelashes: false, freckleCol: s, raiseHand: false)
+            inkedPolygon(&ctx, pts: [(0.15*u, 0.12*u), (0.32*u, 0.12*u), (0.36*u, 0.0), (0.21*u, 0.0)], fill: a, stroke: ink, lw: lw)
+            strokeSegment(&ctx, x1: 0.13*u, y1: 0.12*u, x2: 0.33*u, y2: 0.12*u, color: ink, lw: lw * 1.2)
+
+        case .catKidPresident:
+            let ink = Color(hex: 0x181414)
+            let lw = max(1.4, 0.028 * u)
+            let step = CGFloat(sin(phase)) * 0.03 * u
+            inkedPolygon(&ctx, pts: [(-0.08*u, -0.06*u), (-0.30*u, 0.10*u), (-0.26*u, 0.25*u), (-0.02*u, 0.18*u)], fill: s, stroke: ink, lw: lw)
+            inkedOvalCenter(&ctx, cx: -0.06*u, cy: 0.28*u + step, rx: 0.05*u, ry: 0.03*u, fill: p, stroke: ink, lw: lw)
+            inkedOvalCenter(&ctx, cx: 0.06*u, cy: 0.28*u - step, rx: 0.05*u, ry: 0.03*u, fill: p, stroke: ink, lw: lw)
+            inkedRoundRect(&ctx, x: -0.10*u, y: 0.04*u, w: 0.20*u, h: 0.22*u, r: 0.07*u, fill: p, stroke: ink, lw: lw)
+            strokeSegment(&ctx, x1: -0.07*u, y1: 0.12*u, x2: 0.07*u, y2: 0.12*u, color: ink, lw: lw * 1.15)
+            strokeSegment(&ctx, x1: -0.075*u, y1: 0.18*u, x2: 0.075*u, y2: 0.18*u, color: ink, lw: lw * 1.15)
+
+            inkedPolygon(&ctx, pts: [(-0.15*u, -0.22*u), (-0.18*u, -0.42*u), (-0.03*u, -0.30*u)], fill: p, stroke: ink, lw: lw)
+            inkedPolygon(&ctx, pts: [(0.03*u, -0.30*u), (0.18*u, -0.42*u), (0.15*u, -0.22*u)], fill: p, stroke: ink, lw: lw)
+            inkedOvalCenter(&ctx, cx: 0, cy: -0.14*u, rx: 0.19*u, ry: 0.175*u, fill: p, stroke: ink, lw: lw)
+            inkedRoundRect(&ctx, x: -0.15*u, y: -0.22*u, w: 0.30*u, h: 0.11*u, r: 0.05*u, fill: ink, stroke: ink, lw: lw)
+            inkedOvalCenter(&ctx, cx: -0.06*u, cy: -0.165*u, rx: 0.042*u, ry: 0.036*u, fill: .white, stroke: nil, lw: 0)
+            inkedOvalCenter(&ctx, cx: 0.065*u, cy: -0.165*u, rx: 0.042*u, ry: 0.036*u, fill: .white, stroke: nil, lw: 0)
+            drawPilkeyEye(&ctx, x: -0.058*u, y: -0.165*u, h: 0.042*u, lw: lw)
+            drawPilkeyEye(&ctx, x: 0.067*u, y: -0.165*u, h: 0.042*u, lw: lw)
+            inkedOvalCenter(&ctx, cx: 0.01*u, cy: -0.095*u, rx: 0.022*u, ry: 0.016*u, fill: ink, stroke: nil, lw: 0)
+            strokeArc(&ctx, cx: 0.01*u, cy: -0.065*u, r: 0.06*u, startRad: 0.15, endRad: .pi - 0.15, color: ink, lw: lw * 0.9)
+
+            inkedRoundRect(&ctx, x: 0.12*u, y: -0.02*u, w: 0.22*u, h: 0.052*u, r: 0.012*u, fill: a, stroke: ink, lw: lw)
+            inkedPolygon(&ctx, pts: [(0.34*u, -0.02*u), (0.41*u, 0.006*u), (0.34*u, 0.032*u)], fill: Color(hex: 0xF5CBA7), stroke: ink, lw: lw)
+            inkedRoundRect(&ctx, x: 0.08*u, y: -0.02*u, w: 0.042*u, h: 0.052*u, r: 0.01*u, fill: Color(hex: 0xF78FB3), stroke: ink, lw: lw)
+
+        case .flippyDad:
+            let ink = Color(hex: 0x181414)
+            let lw = max(1.4, 0.028 * u)
+            inkedPolygon(&ctx, pts: [(-0.22*u, 0), (-0.36*u, -0.13*u), (-0.32*u, 0), (-0.36*u, 0.13*u)], fill: s, stroke: ink, lw: lw)
+            inkedPolygon(&ctx, pts: [(-0.08*u, -0.16*u), (-0.02*u, -0.28*u), (0.06*u, -0.17*u)], fill: p, stroke: ink, lw: lw)
+            inkedOvalCenter(&ctx, cx: 0, cy: 0, rx: 0.23*u, ry: 0.18*u, fill: s, stroke: nil, lw: 0)
+            ctx.drawLayer { halfCtx in
+                halfCtx.clip(to: Path(CGRect(x: 0, y: -0.25*u, width: 0.30*u, height: 0.50*u)))
+                halfCtx.fill(Path(ellipseIn: CGRect(x: -0.23*u, y: -0.18*u, width: 0.46*u, height: 0.36*u)), with: .color(p))
+            }
+            inkedOvalCenter(&ctx, cx: 0, cy: 0, rx: 0.23*u, ry: 0.18*u, fill: nil, stroke: ink, lw: lw)
+            strokeSegment(&ctx, x1: 0, y1: -0.18*u, x2: 0, y2: 0.18*u, color: ink, lw: lw)
+            inkedOvalCenter(&ctx, cx: -0.10*u, cy: -0.06*u, rx: 0.020*u, ry: 0.020*u, fill: Color(hex: 0x5EC8E8), stroke: ink, lw: lw * 0.7)
+            inkedOvalCenter(&ctx, cx: -0.10*u, cy: 0.05*u, rx: 0.020*u, ry: 0.020*u, fill: Color(hex: 0x5EC8E8), stroke: ink, lw: lw * 0.7)
+            inkedOvalCenter(&ctx, cx: 0.10*u, cy: -0.05*u, rx: 0.048*u, ry: 0.052*u, fill: .white, stroke: ink, lw: lw)
+            inkedOvalCenter(&ctx, cx: 0.115*u, cy: -0.05*u, rx: 0.018*u, ry: 0.022*u, fill: ink, stroke: nil, lw: 0)
+            inkedOvalCenter(&ctx, cx: 0.23*u, cy: 0.03*u, rx: 0.036*u, ry: 0.024*u, fill: Color(hex: 0xF78FB3), stroke: ink, lw: lw)
+            inkedOvalCenter(&ctx, cx: 0.23*u, cy: 0.065*u, rx: 0.036*u, ry: 0.024*u, fill: Color(hex: 0xF78FB3), stroke: ink, lw: lw)
+            strokeSegment(&ctx, x1: -0.04*u, y1: 0.13*u, x2: 0.16*u, y2: 0.22*u, color: Color(hex: 0x8A99AD), lw: lw * 1.8)
+            inkedOvalCenter(&ctx, cx: 0.24*u, cy: 0.22*u, rx: 0.13*u, ry: 0.032*u, fill: .white, stroke: ink, lw: lw)
+            inkedPolygon(&ctx, pts: [(0.17*u, 0.21*u), (0.31*u, 0.21*u), (0.24*u, 0.12*u)], fill: a, stroke: ink, lw: lw)
+
+        case .monsterCheese:
+            let ink = Color(hex: 0x181414)
+            let lw = max(1.4, 0.028 * u)
+            for side: CGFloat in [-1, 1] {
+                for k in 0..<4 {
+                    let ly = (-0.06 + CGFloat(k) * 0.065) * u
+                    let wag = CGFloat(sin(phase * 1.8 + Double(k))) * 0.02 * u
+                    let pts: [(CGFloat, CGFloat)] = [(side * 0.18*u, ly), (side * 0.33*u, ly - 0.04*u + wag), (side * 0.39*u, ly + 0.09*u + wag)]
+                    strokePolyline(&ctx, pts: pts, color: s, lw: lw * 2.2)
+                    strokePolyline(&ctx, pts: pts, color: ink, lw: lw * 0.75)
+                }
+            }
+            inkedRoundRect(&ctx, x: -0.21*u, y: -0.14*u, w: 0.42*u, h: 0.30*u, r: 0.06*u, fill: Color(hex: 0xB87328), stroke: ink, lw: lw)
+            inkedPolygon(&ctx, pts: [(-0.22*u, -0.05*u), (0.22*u, -0.05*u), (0.24*u, 0.08*u), (0.14*u, 0.18*u), (0.04*u, 0.11*u), (-0.06*u, 0.19*u), (-0.18*u, 0.12*u), (-0.24*u, 0.05*u)], fill: s, stroke: ink, lw: lw)
+            inkedRoundRect(&ctx, x: -0.20*u, y: -0.18*u, w: 0.40*u, h: 0.27*u, r: 0.065*u, fill: p, stroke: ink, lw: lw)
+            inkedOvalCenter(&ctx, cx: -0.08*u, cy: -0.07*u, rx: 0.065*u, ry: 0.068*u, fill: a, stroke: ink, lw: lw)
+            inkedOvalCenter(&ctx, cx: 0.08*u, cy: -0.07*u, rx: 0.065*u, ry: 0.068*u, fill: a, stroke: ink, lw: lw)
+            inkedOvalCenter(&ctx, cx: -0.07*u, cy: -0.07*u, rx: 0.022*u, ry: 0.025*u, fill: ink, stroke: nil, lw: 0)
+            inkedOvalCenter(&ctx, cx: 0.09*u, cy: -0.07*u, rx: 0.022*u, ry: 0.025*u, fill: ink, stroke: nil, lw: 0)
+            inkedRoundRect(&ctx, x: -0.14*u, y: 0.01*u, w: 0.28*u, h: 0.10*u, r: 0.03*u, fill: Color(hex: 0x5A1818), stroke: ink, lw: lw)
+            for fx: CGFloat in [-0.10, -0.03, 0.04, 0.11] {
+                inkedPolygon(&ctx, pts: [(fx*u - 0.02*u, 0.01*u), (fx*u + 0.02*u, 0.01*u), (fx*u, 0.065*u)], fill: .white, stroke: ink, lw: lw * 0.8)
+            }
+
+        case .frogzilla:
+            let ink = Color(hex: 0x181414)
+            let lw = max(1.4, 0.028 * u)
+            for (sy, sx): (CGFloat, CGFloat) in [(-0.26, -0.14), (-0.14, -0.21), (-0.01, -0.22), (0.12, -0.19)] {
+                inkedPolygon(&ctx, pts: [(sx*u, (sy - 0.05)*u), ((sx - 0.12)*u, sy*u), (sx*u, (sy + 0.05)*u)], fill: s, stroke: ink, lw: lw)
+            }
+            inkedPolygon(&ctx, pts: [(-0.14*u, 0.18*u), (-0.32*u, 0.26*u), (-0.14*u, 0.27*u)], fill: p, stroke: ink, lw: lw)
+            inkedOvalCenter(&ctx, cx: -0.06*u, cy: 0.30*u, rx: 0.09*u, ry: 0.04*u, fill: p, stroke: ink, lw: lw)
+            inkedOvalCenter(&ctx, cx: 0.11*u, cy: 0.30*u, rx: 0.09*u, ry: 0.04*u, fill: p, stroke: ink, lw: lw)
+            inkedOvalCenter(&ctx, cx: -0.01*u, cy: 0.03*u, rx: 0.21*u, ry: 0.26*u, fill: p, stroke: ink, lw: lw)
+            inkedOvalCenter(&ctx, cx: 0.05*u, cy: 0.07*u, rx: 0.12*u, ry: 0.17*u, fill: a, stroke: nil, lw: 0)
+            inkedOvalCenter(&ctx, cx: -0.05*u, cy: -0.23*u, rx: 0.062*u, ry: 0.066*u, fill: .white, stroke: ink, lw: lw)
+            inkedOvalCenter(&ctx, cx: 0.09*u, cy: -0.23*u, rx: 0.062*u, ry: 0.066*u, fill: .white, stroke: ink, lw: lw)
+            inkedOvalCenter(&ctx, cx: -0.035*u, cy: -0.23*u, rx: 0.022*u, ry: 0.026*u, fill: ink, stroke: nil, lw: 0)
+            inkedOvalCenter(&ctx, cx: 0.105*u, cy: -0.23*u, rx: 0.022*u, ry: 0.026*u, fill: ink, stroke: nil, lw: 0)
+            inkedRoundRect(&ctx, x: 0.01*u, y: -0.13*u, w: 0.19*u, h: 0.09*u, r: 0.025*u, fill: Color(hex: 0x7A1E24), stroke: ink, lw: lw)
+            for tx: CGFloat in [0.04, 0.10, 0.16] {
+                inkedPolygon(&ctx, pts: [(tx*u - 0.018*u, -0.13*u), (tx*u + 0.018*u, -0.13*u), (tx*u, -0.09*u)], fill: .white, stroke: ink, lw: lw * 0.7)
+            }
+            strokeSegment(&ctx, x1: 0.14*u, y1: -0.01*u, x2: 0.26*u, y2: -0.06*u, color: ink, lw: lw * 1.6)
+            inkedRoundRect(&ctx, x: 0.22*u, y: 0.14*u, w: 0.11*u, h: 0.18*u, r: 0.01*u, fill: s, stroke: ink, lw: lw)
+            drawUprightLabel(&ctx, text: "BOX", x: 0.275*u, y: 0.23*u, fontSize: 0.055*u, color: ink, facingRight: facingRight)
+
+        case .fluffyCloud:
+            let ink = Color(hex: 0x181414)
+            let lw = max(1.4, 0.028 * u)
+            for (rx, col) in [(CGFloat(-0.08), Color(hex: 0xFF8FAB)), (CGFloat(0), Color(hex: 0xFFD166)), (CGFloat(0.08), a)] {
+                strokeSegment(&ctx, x1: rx*u, y1: 0.14*u, x2: (rx - 0.03)*u, y2: 0.28*u, color: col, lw: lw * 1.8)
+            }
+            var cld = Path()
+            cld.move(to: CGPoint(x: -0.16*u, y: 0.125*u))
+            cld.addArc(center: CGPoint(x: -0.16*u, y: 0.02*u), radius: 0.105*u, startAngle: .radians(.pi * 0.5), endAngle: .radians(.pi * 1.45), clockwise: false)
+            cld.addArc(center: CGPoint(x: -0.07*u, y: -0.10*u), radius: 0.12*u, startAngle: .radians(.pi * 0.95), endAngle: .radians(.pi * 1.85), clockwise: false)
+            cld.addArc(center: CGPoint(x: 0.08*u, y: -0.09*u), radius: 0.125*u, startAngle: .radians(.pi * 1.15), endAngle: .radians(.pi * 1.95), clockwise: false)
+            cld.addArc(center: CGPoint(x: 0.18*u, y: 0.02*u), radius: 0.105*u, startAngle: .radians(-.pi * 0.35), endAngle: .radians(.pi * 0.5), clockwise: false)
+            cld.closeSubpath()
+            ctx.fill(cld, with: .color(p))
+            ctx.stroke(cld, with: .color(ink), style: StrokeStyle(lineWidth: lw, lineCap: .round, lineJoin: .round))
+            inkedOvalCenter(&ctx, cx: -0.11*u, cy: 0.02*u, rx: 0.036*u, ry: 0.022*u, fill: s, stroke: nil, lw: 0)
+            inkedOvalCenter(&ctx, cx: 0.12*u, cy: 0.02*u, rx: 0.036*u, ry: 0.022*u, fill: s, stroke: nil, lw: 0)
+            drawPilkeyEye(&ctx, x: -0.055*u, y: -0.03*u, h: 0.055*u, lw: lw)
+            drawPilkeyEye(&ctx, x: 0.065*u, y: -0.03*u, h: 0.055*u, lw: lw)
+            strokeArc(&ctx, cx: 0.005*u, cy: 0.01*u, r: 0.05*u, startRad: 0.15, endRad: .pi - 0.15, color: ink, lw: lw)
+
+        case .mechaMolly:
+            let ink = Color(hex: 0x181414)
+            let lw = max(1.4, 0.028 * u)
+            inkedOvalCenter(&ctx, cx: -0.10*u, cy: 0.33*u, rx: 0.04*u, ry: 0.055*u, fill: Color(hex: 0x62D4F5), stroke: ink, lw: lw * 0.8)
+            inkedOvalCenter(&ctx, cx: 0.10*u, cy: 0.33*u, rx: 0.04*u, ry: 0.055*u, fill: Color(hex: 0x62D4F5), stroke: ink, lw: lw * 0.8)
+            inkedRoundRect(&ctx, x: -0.14*u, y: 0.14*u, w: 0.08*u, h: 0.13*u, r: 0.02*u, fill: s, stroke: ink, lw: lw)
+            inkedRoundRect(&ctx, x: 0.06*u, y: 0.14*u, w: 0.08*u, h: 0.13*u, r: 0.02*u, fill: s, stroke: ink, lw: lw)
+            inkedRoundRect(&ctx, x: -0.16*u, y: 0.24*u, w: 0.12*u, h: 0.06*u, r: 0.02*u, fill: p, stroke: ink, lw: lw)
+            inkedRoundRect(&ctx, x: 0.04*u, y: 0.24*u, w: 0.12*u, h: 0.06*u, r: 0.02*u, fill: p, stroke: ink, lw: lw)
+            strokeSegment(&ctx, x1: -0.20*u, y1: -0.02*u, x2: -0.31*u, y2: 0.05*u, color: s, lw: lw * 2.4)
+            strokeSegment(&ctx, x1: -0.20*u, y1: -0.02*u, x2: -0.31*u, y2: 0.05*u, color: ink, lw: lw * 0.8)
+            strokeSegment(&ctx, x1: 0.20*u, y1: -0.02*u, x2: 0.31*u, y2: -0.08*u, color: s, lw: lw * 2.4)
+            strokeSegment(&ctx, x1: 0.20*u, y1: -0.02*u, x2: 0.31*u, y2: -0.08*u, color: ink, lw: lw * 0.8)
+            strokeArc(&ctx, cx: -0.33*u, cy: 0.07*u, r: 0.036*u, startRad: 0.4, endRad: .pi * 1.6, color: ink, lw: lw * 1.2)
+            strokeArc(&ctx, cx: 0.33*u, cy: -0.10*u, r: 0.036*u, startRad: -0.6, endRad: .pi * 0.9, color: ink, lw: lw * 1.2)
+            inkedPolygon(&ctx, pts: [(-0.14*u, -0.25*u), (-0.18*u, -0.36*u), (-0.07*u, -0.28*u)], fill: p, stroke: ink, lw: lw)
+            inkedPolygon(&ctx, pts: [(0.07*u, -0.28*u), (0.18*u, -0.36*u), (0.14*u, -0.25*u)], fill: p, stroke: ink, lw: lw)
+            inkedRoundRect(&ctx, x: -0.20*u, y: -0.10*u, w: 0.40*u, h: 0.26*u, r: 0.07*u, fill: p, stroke: ink, lw: lw)
+            inkedRoundRect(&ctx, x: -0.13*u, y: 0.02*u, w: 0.26*u, h: 0.10*u, r: 0.03*u, fill: s, stroke: ink, lw: lw)
+            inkedOvalCenter(&ctx, cx: 0, cy: -0.15*u, rx: 0.17*u, ry: 0.15*u, fill: Color(hex: 0xC3F0FF, opacity: 0.78), stroke: ink, lw: lw)
+            inkedOvalCenter(&ctx, cx: 0.01*u, cy: -0.14*u, rx: 0.095*u, ry: 0.085*u, fill: a, stroke: ink, lw: lw)
+            inkedOvalCenter(&ctx, cx: -0.02*u, cy: -0.17*u, rx: 0.026*u, ry: 0.028*u, fill: .white, stroke: ink, lw: lw * 0.7)
+            inkedOvalCenter(&ctx, cx: 0.045*u, cy: -0.17*u, rx: 0.026*u, ry: 0.028*u, fill: .white, stroke: ink, lw: lw * 0.7)
+            inkedOvalCenter(&ctx, cx: -0.015*u, cy: -0.17*u, rx: 0.010*u, ry: 0.012*u, fill: ink, stroke: nil, lw: 0)
+            inkedOvalCenter(&ctx, cx: 0.05*u, cy: -0.17*u, rx: 0.010*u, ry: 0.012*u, fill: ink, stroke: nil, lw: 0)
+            strokeArc(&ctx, cx: 0.015*u, cy: -0.125*u, r: 0.038*u, startRad: 0.15, endRad: .pi - 0.15, color: ink, lw: lw * 0.8)
         }
     }
 
@@ -1482,6 +2055,68 @@ enum CreatureVectorRenderer {
         path.closeSubpath()
         if let fill { ctx.fill(path, with: .color(fill)) }
         if let stroke { ctx.stroke(path, with: .color(stroke), style: StrokeStyle(lineWidth: lw, lineCap: .round, lineJoin: .round)) }
+    }
+
+    private static func strokeSegment(_ ctx: inout GraphicsContext, x1: CGFloat, y1: CGFloat, x2: CGFloat, y2: CGFloat, color: Color, lw: CGFloat) {
+        var p = Path()
+        p.move(to: CGPoint(x: x1, y: y1))
+        p.addLine(to: CGPoint(x: x2, y: y2))
+        ctx.stroke(p, with: .color(color), style: StrokeStyle(lineWidth: lw, lineCap: .round, lineJoin: .round))
+    }
+
+    private static func strokePolyline(_ ctx: inout GraphicsContext, pts: [(CGFloat, CGFloat)], color: Color, lw: CGFloat) {
+        guard let first = pts.first else { return }
+        var p = Path()
+        p.move(to: CGPoint(x: first.0, y: first.1))
+        for pt in pts.dropFirst() { p.addLine(to: CGPoint(x: pt.0, y: pt.1)) }
+        ctx.stroke(p, with: .color(color), style: StrokeStyle(lineWidth: lw, lineCap: .round, lineJoin: .round))
+    }
+
+    private static func strokeArc(_ ctx: inout GraphicsContext, cx: CGFloat, cy: CGFloat, r: CGFloat, startRad: Double, endRad: Double, color: Color, lw: CGFloat) {
+        var p = Path()
+        p.addArc(center: CGPoint(x: cx, y: cy), radius: r, startAngle: .radians(startRad), endAngle: .radians(endRad), clockwise: false)
+        ctx.stroke(p, with: .color(color), style: StrokeStyle(lineWidth: lw, lineCap: .round, lineJoin: .round))
+    }
+
+    private static func drawPilkeyBabyFrog(_ ctx: inout GraphicsContext, u: CGFloat, phase: Double, bodyCol: Color, eyelashes: Bool, freckleCol: Color?, raiseHand: Bool) {
+        let ink = Color(hex: 0x181414)
+        let lw = max(1.4, 0.028 * u)
+        let step = CGFloat(sin(phase)) * 0.025 * u
+        for (fx, st) in [(CGFloat(-0.10), step), (CGFloat(0.10), -step)] {
+            inkedPolygon(&ctx, pts: [
+                (fx*u - 0.03*u, 0.16*u), (fx*u - 0.08*u, 0.28*u + st),
+                (fx*u - 0.04*u, 0.25*u + st), (fx*u, 0.29*u + st),
+                (fx*u + 0.04*u, 0.25*u + st), (fx*u + 0.08*u, 0.28*u + st),
+                (fx*u + 0.03*u, 0.16*u)
+            ], fill: bodyCol, stroke: ink, lw: lw)
+        }
+        if raiseHand {
+            strokeSegment(&ctx, x1: -0.18*u, y1: 0.02*u, x2: -0.26*u, y2: 0.10*u, color: ink, lw: lw * 1.3)
+            strokeSegment(&ctx, x1: 0.17*u, y1: -0.04*u, x2: 0.26*u, y2: -0.26*u, color: ink, lw: lw * 1.3)
+            for ang: Double in [-0.4, -0.15, 0.1, 0.35] {
+                strokeSegment(&ctx, x1: 0.26*u, y1: -0.26*u, x2: (0.26 + CGFloat(sin(ang)) * 0.06)*u, y2: -0.32*u, color: ink, lw: lw * 0.9)
+            }
+        } else {
+            strokeSegment(&ctx, x1: -0.18*u, y1: 0.01*u, x2: -0.27*u, y2: 0.09*u, color: ink, lw: lw * 1.3)
+            strokeSegment(&ctx, x1: 0.18*u, y1: 0.01*u, x2: 0.27*u, y2: 0.07*u, color: ink, lw: lw * 1.3)
+        }
+        inkedOvalCenter(&ctx, cx: 0, cy: 0, rx: 0.21*u, ry: 0.20*u, fill: bodyCol, stroke: ink, lw: lw)
+        inkedOvalCenter(&ctx, cx: -0.075*u, cy: -0.13*u, rx: 0.068*u, ry: 0.072*u, fill: .white, stroke: ink, lw: lw)
+        inkedOvalCenter(&ctx, cx: 0.075*u, cy: -0.13*u, rx: 0.068*u, ry: 0.072*u, fill: .white, stroke: ink, lw: lw)
+        inkedOvalCenter(&ctx, cx: -0.062*u, cy: -0.125*u, rx: 0.024*u, ry: 0.028*u, fill: ink, stroke: nil, lw: 0)
+        inkedOvalCenter(&ctx, cx: 0.085*u, cy: -0.125*u, rx: 0.024*u, ry: 0.028*u, fill: ink, stroke: nil, lw: 0)
+        if eyelashes {
+            for (ex, dir) in [(CGFloat(-0.13), CGFloat(-1)), (CGFloat(0.13), CGFloat(1))] {
+                strokeSegment(&ctx, x1: ex*u, y1: -0.17*u, x2: (ex + dir * 0.04)*u, y2: -0.20*u, color: ink, lw: lw * 0.95)
+                strokeSegment(&ctx, x1: ex*u, y1: -0.14*u, x2: (ex + dir * 0.045)*u, y2: -0.16*u, color: ink, lw: lw * 0.95)
+            }
+        }
+        if let freckleCol {
+            for (fx, fy): (CGFloat, CGFloat) in [(-0.13, -0.02), (-0.10, 0.01), (-0.14, 0.02), (0.13, -0.02), (0.10, 0.01), (0.14, 0.02)] {
+                inkedOvalCenter(&ctx, cx: fx*u, cy: fy*u, rx: 0.011*u, ry: 0.011*u, fill: freckleCol, stroke: nil, lw: 0)
+            }
+        }
+        strokeArc(&ctx, cx: 0.01*u, cy: 0, r: 0.11*u, startRad: 0.18, endRad: .pi - 0.18, color: ink, lw: lw)
     }
 
     private static func drawPilkeyEye(_ ctx: inout GraphicsContext, x: CGFloat, y: CGFloat, h: CGFloat, lw: CGFloat) {

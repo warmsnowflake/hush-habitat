@@ -116,6 +116,26 @@ const BIOMES = {
     ground: '#56A649',
     weatherStyle: 'comicChaosCloud',
     tooLoudMsg: "A loud comic ruckus stirred up dust… keep the city calm for Dog Man & Li'l Petey!"
+  },
+  moana: {
+    id: 'moana',
+    title: 'Moana Lagoon',
+    icon: '🌺',
+    skyTop: '#0E84B8',
+    skyBottom: '#8CF0E8',
+    ground: '#EAD096',
+    weatherStyle: 'tropicalSquall',
+    tooLoudMsg: 'An ocean squall splashed across the lagoon… calm the breeze so Moana & Pua return!'
+  },
+  catKidClub: {
+    id: 'catKidClub',
+    title: 'Cat Kid Comic Club',
+    icon: '🎨',
+    skyTop: '#4BA8E8',
+    skyBottom: '#FFF3C4',
+    ground: '#66B554',
+    weatherStyle: 'paperAirplaneStorm',
+    tooLoudMsg: 'Comic pages are flying everywhere… whisper softly so Cat Kid & the baby frogs can draw!'
   }
 };
 
@@ -272,7 +292,35 @@ const SPECIES = [
   { id: 'dgm_catkid', biome: 'dogMan', name: 'Cat Kid', rarity: 'Uncommon', zone: 'ground', arch: 'catKid', scale: 0.84, p: '#F79433', s: '#E03131', a: '#1A1615', fact: 'With his red cape, domino mask, and steel claws, Cat Kid leads the Comic Club during quiet drawing time!' },
   { id: 'dgm_lightning', biome: 'dogMan', name: 'Lightning Dude (80-HD)', rarity: 'Uncommon', zone: 'mid', arch: 'lightningDude', scale: 1.14, p: '#F5F7FA', s: '#F28029', a: '#E03131', fact: "Wearing Li'l Petey's handmade Flip-O-Rama paper mask, Lightning Dude hovers silently over calm rooms." },
   { id: 'dgm_flippy', biome: 'dogMan', name: 'Flippy the Bionic Fish', rarity: 'Rare', zone: 'sky', arch: 'flippy', scale: 1.04, p: '#9E6BC9', s: '#B8C6D4', a: '#5EC8E8', fact: "Thanks to Li'l Petey's kind comics, cybernetic Flippy uses his floating mind-powers for peaceful good deeds!" },
-  { id: 'dgm_copter', biome: 'dogMan', name: 'Supa Doghouse Copter', rarity: 'Rare', zone: 'sky', arch: 'supaCopter', scale: 1.32, p: '#C97D3E', s: '#E03A3A', a: '#FFD43B', fact: 'Whirring in whisper-quiet stealth mode overhead—only the calmest Supa Buddies spot the flying Dogmobile!' }
+  { id: 'dgm_copter', biome: 'dogMan', name: 'Supa Doghouse Copter', rarity: 'Rare', zone: 'sky', arch: 'supaCopter', scale: 1.32, p: '#C97D3E', s: '#E03A3A', a: '#FFD43B', fact: 'Whirring in whisper-quiet stealth mode overhead—only the calmest Supa Buddies spot the flying Dogmobile!' },
+
+  // 12. Moana Lagoon (12)
+  { id: 'moa_moana', biome: 'moana', name: 'Moana', rarity: 'Common', zone: 'ground', arch: 'moanaHero', scale: 1.04, p: '#D94832', s: '#9C5E3C', a: '#F2DFB6', fact: 'With the glowing Heart of Te Fiti and her carved wayfinder oar, Moana listens quietly to the ocean breeze.' },
+  { id: 'moa_pua', biome: 'moana', name: 'Pua', rarity: 'Common', zone: 'ground', arch: 'puaPig', scale: 0.80, p: '#F6F4F2', s: '#585860', a: '#F4A6B0', fact: "Moana's loyal spotted piglet Pua loves cozy naps on warm Motunui sand far from crashing waves." },
+  { id: 'moa_heihei', biome: 'moana', name: 'Heihei', rarity: 'Common', zone: 'ground', arch: 'heiheiRooster', scale: 0.80, p: '#168572', s: '#E6482E', a: '#F5C332', fact: 'Wide-eyed rooster Heihei wanders calmly onto the beach whenever nobody startles him!' },
+  { id: 'moa_simea', biome: 'moana', name: 'Simea', rarity: 'Common', zone: 'ground', arch: 'simeaSister', scale: 0.78, p: '#E86F88', s: '#9C5E3C', a: '#F5E6C4', fact: "Moana's bubbly little sister Simea waves barefoot from the shore with her shell anklet." },
+  { id: 'moa_kakamora', biome: 'moana', name: 'Kakamora Pirate', rarity: 'Common', zone: 'ground', arch: 'kakamora', scale: 0.76, p: '#7C4D2B', s: '#EAD8B8', a: '#D94832', fact: 'Armored in a painted coconut shell, this pint-sized Kakamora tiptoes peacefully when the sea is calm.' },
+  { id: 'moa_turtle', biome: 'moana', name: 'Baby Sea Turtle', rarity: 'Common', zone: 'ground', arch: 'motunuiTurtle', scale: 0.76, p: '#5BA86B', s: '#6E4E32', a: '#A8E090', fact: 'Shaded beneath a green palm frond just like toddler Moana held, this tiny turtle paddles gently to sea.' },
+  { id: 'moa_maui', biome: 'moana', name: 'Maui', rarity: 'Uncommon', zone: 'ground', arch: 'mauiDemigod', scale: 1.22, p: '#9A5B3A', s: '#3B7A3E', a: '#F5EDD6', fact: "Resting his giant magical fishhook on his shoulder, Maui and Mini Maui enjoy a peaceful island breeze—you're welcome!" },
+  { id: 'moa_ocean', biome: 'moana', name: 'The Ocean Spirit', rarity: 'Uncommon', zone: 'mid', arch: 'oceanWave', scale: 1.06, p: '#23B5D8', s: '#A8F5FF', a: '#4CF59B', fact: 'Rising as a friendly cresting wave, the sentient Ocean gently cradles the glowing green Heart of Te Fiti.' },
+  { id: 'moa_canoe', biome: 'moana', name: 'Voyaging Outrigger Canoe', rarity: 'Uncommon', zone: 'mid', arch: 'voyagerCanoe', scale: 1.22, p: '#8C552F', s: '#EFE0BE', a: '#C83E2B', fact: 'Its woven tan crab-claw sail carries the red spiral emblem of Motunui smoothly across glass-calm waters.' },
+  { id: 'moa_tamatoa', biome: 'moana', name: 'Tamatoa', rarity: 'Uncommon', zone: 'ground', arch: 'tamatoaCrab', scale: 1.24, p: '#7B3FA0', s: '#FFD43B', a: '#E06B3A', fact: 'Piled high with glittering gold treasure, giant coconut crab Tamatoa sparkles quietly in the sun—so shiny!' },
+  { id: 'moa_talaray', biome: 'moana', name: 'Spirit Manta Ray', rarity: 'Rare', zone: 'mid', arch: 'spiritManta', scale: 1.30, p: '#12B8D4', s: '#8CF9FF', a: '#0B4368', fact: "Gramma Tala's glowing turquoise manta ray glides silently through calm waters trailing starry light." },
+  { id: 'moa_tefiti', biome: 'moana', name: 'Te Fiti', rarity: 'Rare', zone: 'sky', arch: 'teFiti', scale: 1.32, p: '#2FA855', s: '#72ED88', a: '#FF7AA8', fact: 'Crowned with pink island hibiscus blossoms, serene mother island Te Fiti blooms when harmony fills the room!' },
+
+  // 13. Cat Kid Comic Club (12)
+  { id: 'ckc_molly', biome: 'catKidClub', name: 'Molly the Tadpole', rarity: 'Common', zone: 'mid', arch: 'mollyTadpole', scale: 0.84, p: '#9EE07E', s: '#C8F4B2', a: '#A86EE8', fact: 'Comic Club Vice President Molly floats a pencil with her gentle psychokinetic tadpole mind-powers!' },
+  { id: 'ckc_naomi', biome: 'catKidClub', name: 'Naomi', rarity: 'Common', zone: 'ground', arch: 'naomiFrog', scale: 0.80, p: '#F7D838', s: '#E04878', a: '#FFFFFF', fact: 'Ambitious yellow baby frog Naomi directs her newest comic script whenever the studio stays peaceful.' },
+  { id: 'ckc_melvin', biome: 'catKidClub', name: 'Melvin the Frog', rarity: 'Common', zone: 'ground', arch: 'melvinFrog', scale: 0.80, p: '#F28D35', s: '#32C5E8', a: '#B85418', fact: 'Wearing his dapper cyan bowtie, freckled orange frog Melvin raises his hand politely instead of shouting!' },
+  { id: 'ckc_poppy', biome: 'catKidClub', name: 'Poppy', rarity: 'Common', zone: 'ground', arch: 'poppyFrog', scale: 0.80, p: '#56B4E9', s: '#2B76A8', a: '#FFFFFF', fact: 'Sweet blue freckled frog Poppy shares happy Skelopup comics that remind everyone to be themselves.' },
+  { id: 'ckc_starla', biome: 'catKidClub', name: 'Starla', rarity: 'Common', zone: 'ground', arch: 'starlaFrog', scale: 0.80, p: '#A575E8', s: '#6B3FA8', a: '#F28524', fact: 'Left-handed purple frog Starla collects colorful autumn leaves for peaceful nature photo-comics with Summer.' },
+  { id: 'ckc_kip', biome: 'catKidClub', name: 'Kip', rarity: 'Common', zone: 'ground', arch: 'kipFrog', scale: 0.80, p: '#E84A42', s: '#9E241E', a: '#5EC8E8', fact: "Computer-wizard red frog Kip codes and letters digital comics quietly by Flippy's pond." },
+  { id: 'ckc_president', biome: 'catKidClub', name: 'Cat Kid (Club President)', rarity: 'Uncommon', zone: 'ground', arch: 'catKidPresident', scale: 0.90, p: '#F79433', s: '#E03131', a: '#FFD43B', fact: 'Holding his oversized #2 pencil, Club President Cat Kid inspires twenty-one baby frogs during quiet drawing time!' },
+  { id: 'ckc_flippydad', biome: 'catKidClub', name: 'Flippy (Comic Club Dad)', rarity: 'Uncommon', zone: 'mid', arch: 'flippyDad', scale: 1.04, p: '#9E6BC9', s: '#B8C6D4', a: '#F7C242', fact: 'Adoptive frog dad Flippy brings out a warm plate of Muenster cheese sandwiches when the class works calmly.' },
+  { id: 'ckc_cheese', biome: 'catKidClub', name: 'Monster Cheese Sandwich', rarity: 'Uncommon', zone: 'ground', arch: 'monsterCheese', scale: 0.96, p: '#D9933D', s: '#FFA024', a: '#FFF04D', fact: "Straight out of Naomi's hit comic—eight orange cheese-spider legs, two big yellow eyes, and a goofy grin!" },
+  { id: 'ckc_frogzilla', biome: 'catKidClub', name: 'Frogzilla', rarity: 'Uncommon', zone: 'ground', arch: 'frogzilla', scale: 1.12, p: '#48A84C', s: '#C89B54', a: '#A8E68E', fact: "Curly and Gilbert's cardboard-spiked kaiju Frogzilla tiptoes carefully around tiny shoebox skyscrapers!" },
+  { id: 'ckc_cloud', biome: 'catKidClub', name: 'Cute Fluffy Cloud', rarity: 'Rare', zone: 'sky', arch: 'fluffyCloud', scale: 1.08, p: '#FFFFFF', s: '#FFB3C6', a: '#62D4F5', fact: "From Poppy's beloved comic, this rosy-cheeked fluffy cloud drifts across quiet skies trailing pastel rainbows!" },
+  { id: 'ckc_mechamolly', biome: 'catKidClub', name: 'Mecha Molly', rarity: 'Rare', zone: 'sky', arch: 'mechaMolly', scale: 1.18, p: '#F28C28', s: '#B8C6D4', a: '#9EE07E', fact: 'Piloting her repurposed orange robo-suit from its bubble dome, Mecha Molly hovers silently over calm comic creators!' }
 ];
 
 const PRESETS = [
@@ -295,7 +343,9 @@ function createEmptyHerds() {
     halloween: [],
     thanksgiving: [],
     pokemon: [],
-    dogMan: []
+    dogMan: [],
+    moana: [],
+    catKidClub: []
   };
 }
 
@@ -794,7 +844,7 @@ function drawHabitat(nowSec) {
       ctx.quadraticCurveTo(w * 0.80, yOff + 32 - wave, w, yOff - 10);
       ctx.stroke();
     }
-  } else if (state.biome === 'pokemon' || state.biome === 'dogMan') {
+  } else if (state.biome === 'pokemon' || state.biome === 'dogMan' || state.biome === 'catKidClub') {
     for (let c = 0; c < 3; c++) {
       const cx = ((clock * 14 + c * (w * 0.36)) % (w + 220)) - 110;
       const cy = h * (0.14 + c * 0.08);
@@ -809,6 +859,24 @@ function drawHabitat(nowSec) {
         ctx.fillRect(w * xf, h * (0.65 - bh), w * bw, h * bh);
       });
     }
+  } else if (state.biome === 'moana') {
+    const sr = Math.min(w, h) * 0.12;
+    ctx.fillStyle = 'rgba(255, 244, 184, 0.78)';
+    ctx.beginPath(); ctx.arc(w * 0.78, h * 0.22, sr, 0, Math.PI * 2); ctx.fill();
+    for (let c = 0; c < 2; c++) {
+      const cx = ((clock * 10 + c * (w * 0.44)) % (w + 220)) - 110;
+      ctx.fillStyle = 'rgba(255,255,255,0.62)';
+      ctx.beginPath(); ctx.ellipse(cx, h * (0.15 + c * 0.09), w * 0.075, h * 0.03, 0, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = 'rgba(16, 152, 184, 0.85)';
+    ctx.fillRect(0, h * 0.48, w, h * 0.20);
+    ctx.fillStyle = 'rgba(42, 133, 78, 0.88)';
+    ctx.beginPath();
+    ctx.moveTo(w * 0.58, h * 0.56);
+    ctx.quadraticCurveTo(w * 0.68, h * 0.34, w * 0.76, h * 0.32);
+    ctx.quadraticCurveTo(w * 0.84, h * 0.38, w * 0.94, h * 0.56);
+    ctx.closePath();
+    ctx.fill();
   }
 
   // 2. Rolling Ground
@@ -940,6 +1008,30 @@ function drawHabitat(nowSec) {
     oval(dx + dw * 0.5, dy - dh * 0.20, dw * 0.09, dh * 0.10, '#F5CE42');
     ctx.fillStyle = '#E03A3A';
     ctx.fillRect(w * 0.85, h * 0.59, Math.max(12, w * 0.015), Math.max(22, h * 0.04));
+  } else if (state.biome === 'moana') {
+    ctx.fillStyle = 'rgba(28, 200, 216, 0.78)';
+    ctx.beginPath(); ctx.ellipse(w * 0.70, h * 0.77, w * 0.22, h * 0.07, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#7A4E2D'; ctx.lineWidth = Math.max(8, w * 0.011); ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(w * 0.12, h * 0.65); ctx.quadraticCurveTo(w * 0.11, h * 0.48, w * 0.18, h * 0.34); ctx.stroke();
+    const cx = w * 0.18, cy = h * 0.34;
+    ctx.strokeStyle = '#2E8F46'; ctx.lineWidth = Math.max(6, w * 0.008);
+    [-2.4, -1.6, -0.7, 0.2, 0.9].forEach(ang => {
+      const fx = cx + Math.cos(ang) * (w * 0.055), fy = cy + Math.sin(ang) * (h * 0.045) + 8;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.quadraticCurveTo((cx + fx) * 0.5, Math.min(cy, fy) - 16, fx, fy); ctx.stroke();
+    });
+    oval(cx - 4, cy + 4, 5, 5, '#5C381E'); oval(cx + 5, cy + 6, 5, 5, '#5C381E');
+  } else if (state.biome === 'catKidClub') {
+    ctx.fillStyle = 'rgba(69, 182, 219, 0.78)';
+    ctx.beginPath(); ctx.ellipse(w * 0.69, h * 0.78, w * 0.19, h * 0.06, 0, 0, Math.PI * 2); ctx.fill();
+    oval(w * 0.61, h * 0.77, 17, 6.5, '#44A84E'); oval(w * 0.75, h * 0.79, 19, 7, '#44A84E');
+    const cx = w * 0.10, cy = h * 0.49, cw = Math.max(76, w * 0.09), ch = Math.max(46, h * 0.10);
+    ctx.fillStyle = '#F4F6F8'; ctx.strokeStyle = '#181414'; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.roundRect(cx, cy, cw, ch, 14); ctx.fill();
+    ctx.fillStyle = '#38A3C7'; ctx.fillRect(cx + 2, cy + ch * 0.50, cw - 4, ch * 0.28);
+    ctx.beginPath(); ctx.roundRect(cx, cy, cw, ch, 14); ctx.stroke();
+    ctx.fillStyle = '#FFF099'; ctx.fillRect(cx + cw * 0.20, cy + ch * 0.18, cw * 0.26, ch * 0.28);
+    oval(cx + cw * 0.50, cy + ch, 10, 10, '#2B2D33');
+    ctx.fillStyle = '#8B929E'; ctx.beginPath(); ctx.ellipse(w * 0.86, h * 0.62, 22, 13, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   }
 
   // 3. Depth-Sorted Shy Creatures
@@ -960,7 +1052,9 @@ function drawHabitat(nowSec) {
       halloween: 'rgba(61, 46, 84, 0.60)',
       thanksgiving: 'rgba(186, 120, 48, 0.58)',
       pokemon: 'rgba(46, 140, 64, 0.65)',
-      dogMan: 'rgba(59, 133, 50, 0.55)'
+      dogMan: 'rgba(59, 133, 50, 0.55)',
+      moana: 'rgba(46, 158, 91, 0.52)',
+      catKidClub: 'rgba(62, 148, 56, 0.58)'
     };
     ctx.strokeStyle = bladeColors[state.biome] || 'rgba(46, 84, 41, 0.55)';
     ctx.lineWidth = Math.max(3, w * 0.0045);
@@ -1747,9 +1841,676 @@ function drawDogManCharacter(sp, u, phase, facingRight = true) {
   }
 }
 
+function drawMoanaCharacter(sp, u, phase) {
+  const { p, s, a, arch } = sp;
+  const outline = '#2A1D17';
+  const lw = Math.max(1.2, 0.022 * u);
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+
+  const mOval = (cx, cy, rx, ry, fill, stroke = null, w = lw) => {
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, Math.max(0.5, rx), Math.max(0.5, ry), 0, 0, Math.PI * 2);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = w; ctx.stroke(); }
+  };
+  const mRRect = (x, y, w, h, r, fill, stroke = null, sw = lw) => {
+    const rr = Math.min(r, Math.abs(w) * 0.5, Math.abs(h) * 0.5);
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, rr);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = sw; ctx.stroke(); }
+  };
+  const mPoly = (pts, fill, stroke = null, close = true, sw = lw) => {
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    if (close) ctx.closePath();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = sw; ctx.stroke(); }
+  };
+  const mLine = (x1, y1, x2, y2, col, w = lw) => {
+    ctx.strokeStyle = col; ctx.lineWidth = w;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  };
+
+  const step = Math.sin(phase) * 0.03 * u;
+
+  switch (arch) {
+    case 'moanaHero': {
+      ctx.beginPath();
+      ctx.moveTo(-0.10 * u, -0.44 * u);
+      ctx.bezierCurveTo(-0.32 * u, -0.40 * u, -0.36 * u, -0.10 * u, -0.30 * u, 0.08 * u);
+      ctx.bezierCurveTo(-0.24 * u, 0.16 * u, -0.06 * u, 0.14 * u, -0.02 * u, 0.02 * u);
+      ctx.closePath();
+      ctx.fillStyle = '#1E1512'; ctx.fill();
+      ctx.strokeStyle = outline; ctx.lineWidth = lw; ctx.stroke();
+
+      mRRect(-0.10 * u, 0.18 * u, 0.075 * u, 0.20 * u + step, 0.035 * u, s, outline);
+      mRRect(0.03 * u, 0.18 * u, 0.075 * u, 0.20 * u - step, 0.035 * u, s, outline);
+      mOval(-0.05 * u, 0.38 * u + step, 0.055 * u, 0.026 * u, s, outline);
+      mOval(0.08 * u, 0.38 * u - step, 0.055 * u, 0.026 * u, s, outline);
+
+      mLine(-0.11 * u, -0.10 * u, -0.20 * u, 0.06 * u, s, 0.065 * u);
+      mOval(-0.20 * u, 0.07 * u, 0.035 * u, 0.032 * u, s, outline, lw * 0.8);
+
+      mRRect(-0.11 * u, -0.14 * u, 0.22 * u, 0.18 * u, 0.06 * u, s, outline);
+      mPoly([[-0.13 * u, 0.02 * u], [0.13 * u, 0.02 * u], [0.17 * u, 0.23 * u], [-0.17 * u, 0.23 * u]], a, outline);
+      for (let k = -2; k <= 2; k++) {
+        const tx = k * 0.055 * u;
+        mPoly([[tx - 0.022 * u, 0.21 * u], [tx, 0.165 * u], [tx + 0.022 * u, 0.21 * u]], '#8C462B', null);
+      }
+      mRRect(-0.135 * u, 0.00 * u, 0.27 * u, 0.048 * u, 0.02 * u, p, outline);
+      mRRect(-0.115 * u, -0.13 * u, 0.23 * u, 0.105 * u, 0.03 * u, p, outline);
+      mLine(-0.10 * u, -0.075 * u, 0.10 * u, -0.075 * u, a, lw * 1.1);
+
+      ctx.strokeStyle = '#1E4E78'; ctx.lineWidth = lw * 0.85;
+      ctx.beginPath(); ctx.moveTo(-0.06 * u, -0.16 * u); ctx.quadraticCurveTo(0, -0.07 * u, 0.06 * u, -0.16 * u); ctx.stroke();
+      mOval(0.01 * u, -0.11 * u, 0.028 * u, 0.032 * u, '#3DF2B0', '#136F63', lw * 0.8);
+
+      mRRect(-0.035 * u, -0.21 * u, 0.07 * u, 0.07 * u, 0.02 * u, s, null);
+      mOval(0.01 * u, -0.31 * u, 0.145 * u, 0.14 * u, s, outline);
+      mOval(-0.02 * u, -0.315 * u, 0.028 * u, 0.032 * u, '#FFFFFF', outline, lw * 0.65);
+      mOval(0.065 * u, -0.315 * u, 0.028 * u, 0.032 * u, '#FFFFFF', outline, lw * 0.65);
+      mOval(-0.014 * u, -0.315 * u, 0.017 * u, 0.021 * u, '#3B2014');
+      mOval(0.071 * u, -0.315 * u, 0.017 * u, 0.021 * u, '#3B2014');
+      mOval(-0.010 * u, -0.322 * u, 0.006 * u, 0.006 * u, '#FFFFFF');
+      mOval(0.075 * u, -0.322 * u, 0.006 * u, 0.006 * u, '#FFFFFF');
+      mLine(-0.045 * u, -0.358 * u, 0.00 * u, -0.364 * u, '#1E1512', lw * 0.9);
+      mLine(0.045 * u, -0.364 * u, 0.09 * u, -0.356 * u, '#1E1512', lw * 0.9);
+      ctx.strokeStyle = '#7A281E'; ctx.lineWidth = lw * 0.9;
+      ctx.beginPath(); ctx.arc(0.028 * u, -0.258 * u, 0.038 * u, 0.15, Math.PI - 0.15); ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(-0.13 * u, -0.28 * u);
+      ctx.bezierCurveTo(-0.17 * u, -0.44 * u, 0.06 * u, -0.50 * u, 0.14 * u, -0.38 * u);
+      ctx.bezierCurveTo(0.08 * u, -0.41 * u, -0.04 * u, -0.41 * u, -0.10 * u, -0.26 * u);
+      ctx.closePath();
+      ctx.fillStyle = '#1E1512'; ctx.fill();
+      mOval(-0.10 * u, -0.35 * u, 0.042 * u, 0.040 * u, '#FF7AA2', outline, lw * 0.7);
+      mOval(-0.10 * u, -0.35 * u, 0.015 * u, 0.015 * u, '#FFE066');
+
+      mLine(0.21 * u, -0.34 * u, 0.17 * u, 0.38 * u, '#A46A38', lw * 1.9);
+      mPoly([[0.215 * u, -0.28 * u], [0.16 * u, -0.40 * u], [0.215 * u, -0.53 * u], [0.27 * u, -0.40 * u]], '#B97A42', outline);
+      mLine(0.10 * u, -0.10 * u, 0.19 * u, 0.00 * u, s, 0.062 * u);
+      mOval(0.19 * u, 0.00 * u, 0.034 * u, 0.030 * u, s, outline, lw * 0.8);
+      break;
+    }
+
+    case 'puaPig': {
+      ctx.strokeStyle = a; ctx.lineWidth = lw * 1.2;
+      ctx.beginPath(); ctx.arc(-0.27 * u, 0.02 * u, 0.035 * u, 0.3, Math.PI * 1.8); ctx.stroke();
+      for (const lx of [-0.16, -0.08, 0.08, 0.16]) {
+        mRRect(lx * u - 0.028 * u, 0.14 * u, 0.056 * u, 0.13 * u, 0.024 * u, p, outline);
+        mRRect(lx * u - 0.028 * u, 0.23 * u, 0.056 * u, 0.04 * u, 0.012 * u, '#2B2628', outline, lw * 0.8);
+      }
+      mOval(-0.03 * u, 0.06 * u, 0.23 * u, 0.16 * u, p, outline);
+      mOval(-0.02 * u, 0.13 * u, 0.15 * u, 0.065 * u, a);
+      mOval(-0.13 * u, -0.01 * u, 0.085 * u, 0.055 * u, s);
+      mOval(0.02 * u, 0.03 * u, 0.048 * u, 0.038 * u, s);
+
+      mPoly([[0.04 * u, -0.17 * u], [-0.07 * u, -0.30 * u], [-0.12 * u, -0.16 * u]], s, outline);
+      mPoly([[0.02 * u, -0.18 * u], [-0.06 * u, -0.26 * u], [-0.09 * u, -0.17 * u]], a);
+      mOval(0.13 * u, -0.06 * u, 0.165 * u, 0.155 * u, p, outline);
+      mOval(0.06 * u, -0.14 * u, 0.065 * u, 0.05 * u, s);
+      mPoly([[0.08 * u, -0.17 * u], [-0.02 * u, -0.31 * u], [0.16 * u, -0.23 * u]], p, outline);
+      mPoly([[0.08 * u, -0.19 * u], [0.01 * u, -0.28 * u], [0.13 * u, -0.22 * u]], a);
+
+      mOval(0.11 * u, -0.09 * u, 0.032 * u, 0.036 * u, '#2B1B14');
+      mOval(0.22 * u, -0.09 * u, 0.028 * u, 0.032 * u, '#2B1B14');
+      mOval(0.118 * u, -0.10 * u, 0.010 * u, 0.010 * u, '#FFFFFF');
+      mOval(0.226 * u, -0.10 * u, 0.009 * u, 0.009 * u, '#FFFFFF');
+      mOval(0.22 * u, -0.02 * u, 0.072 * u, 0.052 * u, a, outline);
+      mOval(0.20 * u, -0.02 * u, 0.013 * u, 0.020 * u, '#9E4B5A');
+      mOval(0.242 * u, -0.02 * u, 0.013 * u, 0.020 * u, '#9E4B5A');
+      ctx.strokeStyle = '#7A2E3A'; ctx.lineWidth = lw * 0.85;
+      ctx.beginPath(); ctx.arc(0.18 * u, 0.03 * u, 0.035 * u, 0.2, Math.PI - 0.3); ctx.stroke();
+      break;
+    }
+
+    case 'heiheiRooster': {
+      mLine(-0.03 * u, 0.12 * u, -0.05 * u, 0.34 * u + step, '#C8A24B', lw * 1.3);
+      mLine(0.05 * u, 0.12 * u, 0.07 * u, 0.34 * u - step, '#C8A24B', lw * 1.3);
+      mLine(-0.10 * u, 0.34 * u + step, 0.01 * u, 0.34 * u + step, '#C8A24B', lw * 1.1);
+      mLine(0.02 * u, 0.34 * u - step, 0.13 * u, 0.34 * u - step, '#C8A24B', lw * 1.1);
+
+      for (const [ang, col] of [[0.55, '#0D5C54'], [0.25, p], [-0.05, '#22B094']]) {
+        ctx.beginPath();
+        ctx.moveTo(-0.08 * u, 0.02 * u);
+        ctx.quadraticCurveTo((-0.24 - ang * 0.18) * u, (-0.22 - ang * 0.15) * u, -0.34 * u, (-0.05 + ang * 0.26) * u);
+        ctx.quadraticCurveTo(-0.22 * u, 0.04 * u, -0.08 * u, 0.08 * u);
+        ctx.closePath();
+        ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = outline; ctx.lineWidth = lw * 0.9; ctx.stroke();
+      }
+      mOval(0.01 * u, 0.06 * u, 0.15 * u, 0.12 * u, p, outline);
+      mOval(-0.01 * u, 0.06 * u, 0.10 * u, 0.07 * u, '#24A68E', outline, lw * 0.85);
+      mPoly([[0.04 * u, -0.20 * u], [0.15 * u, -0.20 * u], [0.19 * u, 0.01 * u], [0.10 * u, -0.03 * u], [0.02 * u, 0.02 * u]], a, outline);
+      mRRect(0.065 * u, -0.32 * u, 0.065 * u, 0.15 * u, 0.03 * u, s, outline);
+      mPoly([[0.06 * u, -0.35 * u], [0.03 * u, -0.47 * u], [0.09 * u, -0.42 * u], [0.12 * u, -0.49 * u], [0.15 * u, -0.40 * u], [0.19 * u, -0.45 * u], [0.15 * u, -0.33 * u]], s, outline);
+      mOval(0.105 * u, -0.32 * u, 0.068 * u, 0.062 * u, s, outline);
+      mPoly([[0.16 * u, -0.33 * u], [0.27 * u, -0.30 * u], [0.16 * u, -0.27 * u]], '#F5C332', outline);
+      mOval(0.145 * u, -0.24 * u, 0.024 * u, 0.040 * u, '#D62828', outline, lw * 0.8);
+      mOval(0.075 * u, -0.33 * u, 0.044 * u, 0.046 * u, '#FFF6CC', outline);
+      mOval(0.155 * u, -0.33 * u, 0.044 * u, 0.046 * u, '#FFF6CC', outline);
+      mOval(0.058 * u, -0.342 * u, 0.014 * u, 0.014 * u, '#181414');
+      mOval(0.172 * u, -0.315 * u, 0.014 * u, 0.014 * u, '#181414');
+      break;
+    }
+
+    case 'simeaSister': {
+      mOval(-0.04 * u, -0.44 * u, 0.095 * u, 0.085 * u, '#1E1512', outline);
+      mOval(-0.11 * u, -0.42 * u, 0.065 * u, 0.060 * u, '#1E1512', outline);
+      mOval(-0.02 * u, -0.38 * u, 0.032 * u, 0.018 * u, p, outline, lw * 0.7);
+      mRRect(-0.09 * u, 0.16 * u, 0.07 * u, 0.16 * u + step, 0.03 * u, s, outline);
+      mRRect(0.025 * u, 0.16 * u, 0.07 * u, 0.16 * u - step, 0.03 * u, s, outline);
+      mOval(-0.045 * u, 0.32 * u + step, 0.048 * u, 0.024 * u, s, outline);
+      mOval(0.07 * u, 0.32 * u - step, 0.048 * u, 0.024 * u, s, outline);
+      for (const dx of [0.035, 0.06, 0.085]) mOval(dx * u, 0.28 * u - step, 0.010 * u, 0.010 * u, '#FFF8EE', outline, lw * 0.5);
+      mLine(-0.10 * u, -0.06 * u, -0.19 * u, -0.15 * u, s, 0.058 * u);
+      mLine(0.10 * u, -0.06 * u, 0.19 * u, 0.03 * u, s, 0.058 * u);
+      mRRect(-0.105 * u, -0.11 * u, 0.21 * u, 0.16 * u, 0.05 * u, s, outline);
+      mPoly([[-0.115 * u, 0.03 * u], [0.115 * u, 0.03 * u], [0.15 * u, 0.20 * u], [-0.15 * u, 0.20 * u]], a, outline);
+      mRRect(-0.12 * u, 0.015 * u, 0.24 * u, 0.042 * u, 0.02 * u, p, outline);
+      mRRect(-0.108 * u, -0.10 * u, 0.216 * u, 0.09 * u, 0.028 * u, p, outline);
+      mOval(0.01 * u, -0.25 * u, 0.15 * u, 0.14 * u, s, outline);
+      mOval(-0.025 * u, -0.25 * u, 0.030 * u, 0.034 * u, '#FFFFFF', outline, lw * 0.65);
+      mOval(0.065 * u, -0.25 * u, 0.030 * u, 0.034 * u, '#FFFFFF', outline, lw * 0.65);
+      mOval(-0.018 * u, -0.25 * u, 0.018 * u, 0.022 * u, '#3B2014');
+      mOval(0.072 * u, -0.25 * u, 0.018 * u, 0.022 * u, '#3B2014');
+      ctx.beginPath(); ctx.arc(0.025 * u, -0.195 * u, 0.044 * u, 0.1, Math.PI - 0.1); ctx.closePath();
+      ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.strokeStyle = '#7A281E'; ctx.lineWidth = lw * 0.8; ctx.stroke();
+      break;
+    }
+
+    case 'kakamora': {
+      mRRect(-0.09 * u, 0.15 * u, 0.055 * u, 0.12 * u + step, 0.02 * u, '#5E381E', outline);
+      mRRect(0.035 * u, 0.15 * u, 0.055 * u, 0.12 * u - step, 0.02 * u, '#5E381E', outline);
+      mRRect(-0.095 * u, 0.20 * u, 0.065 * u, 0.025 * u, 0.01 * u, '#4E9A44');
+      mRRect(0.03 * u, 0.20 * u, 0.065 * u, 0.025 * u, 0.01 * u, '#4E9A44');
+      mLine(-0.18 * u, 0.01 * u, -0.25 * u, -0.06 * u, '#5E381E', 0.05 * u);
+      mLine(0.18 * u, 0.01 * u, 0.25 * u, -0.05 * u, '#5E381E', 0.05 * u);
+      mLine(0.25 * u, -0.26 * u, 0.25 * u, 0.25 * u, '#8C5A2B', lw * 1.4);
+      mPoly([[0.25 * u, -0.34 * u], [0.22 * u, -0.24 * u], [0.28 * u, -0.24 * u]], '#D8D2C5', outline, true, lw * 0.8);
+      mPoly([[-0.03 * u, -0.31 * u], [0, -0.39 * u], [0.03 * u, -0.31 * u]], '#E8E0CE', outline, true, lw * 0.8);
+      mPoly([[-0.08 * u, -0.26 * u], [-0.04 * u, -0.19 * u], [0.04 * u, -0.19 * u], [0.08 * u, -0.26 * u]], '#4E9A44', outline, true, lw * 0.8);
+      mOval(0, -0.02 * u, 0.20 * u, 0.21 * u, p, outline);
+      mOval(0.02 * u, -0.03 * u, 0.155 * u, 0.135 * u, s, outline, lw * 0.85);
+      mLine(-0.08 * u, -0.11 * u, -0.01 * u, -0.07 * u, a, lw * 1.7);
+      mLine(0.12 * u, -0.11 * u, 0.05 * u, -0.07 * u, a, lw * 1.7);
+      mOval(-0.035 * u, -0.04 * u, 0.026 * u, 0.028 * u, '#1A120E');
+      mOval(0.075 * u, -0.04 * u, 0.026 * u, 0.028 * u, '#1A120E');
+      mPoly([[-0.06 * u, 0.04 * u], [-0.02 * u, 0.02 * u], [0.02 * u, 0.05 * u], [0.06 * u, 0.02 * u], [0.10 * u, 0.04 * u]], null, a, false, lw * 1.4);
+      break;
+    }
+
+    case 'motunuiTurtle': {
+      mLine(-0.22 * u, 0.20 * u, -0.14 * u, -0.22 * u, '#5A7D36', lw * 1.5);
+      ctx.beginPath();
+      ctx.moveTo(-0.14 * u, -0.22 * u);
+      ctx.quadraticCurveTo(0.06 * u, -0.36 * u, 0.28 * u, -0.20 * u);
+      ctx.quadraticCurveTo(0.06 * u, -0.18 * u, -0.14 * u, -0.22 * u);
+      ctx.fillStyle = '#4B9E48'; ctx.fill(); ctx.strokeStyle = outline; ctx.lineWidth = lw * 0.85; ctx.stroke();
+      mOval(-0.15 * u, 0.17 * u, 0.08 * u, 0.035 * u, p, outline);
+      mOval(0.08 * u, 0.18 * u, 0.095 * u, 0.042 * u, p, outline);
+      ctx.beginPath(); ctx.arc(-0.04 * u, 0.13 * u, 0.18 * u, Math.PI, 0); ctx.closePath();
+      ctx.fillStyle = s; ctx.fill(); ctx.strokeStyle = outline; ctx.lineWidth = lw; ctx.stroke();
+      mOval(-0.04 * u, 0.04 * u, 0.07 * u, 0.04 * u, '#9C734B', outline, lw * 0.7);
+      mOval(0.19 * u, 0.08 * u, 0.085 * u, 0.072 * u, p, outline);
+      mOval(0.215 * u, 0.065 * u, 0.024 * u, 0.026 * u, '#1E1512');
+      mOval(0.222 * u, 0.057 * u, 0.008 * u, 0.008 * u, '#FFFFFF');
+      break;
+    }
+
+    case 'mauiDemigod': {
+      mOval(-0.04 * u, -0.24 * u, 0.22 * u, 0.19 * u, '#1A1412', outline);
+      mOval(-0.18 * u, -0.17 * u, 0.11 * u, 0.13 * u, '#1A1412', outline);
+      mRRect(-0.15 * u, 0.18 * u, 0.11 * u, 0.19 * u + step, 0.045 * u, p, outline);
+      mRRect(0.04 * u, 0.18 * u, 0.11 * u, 0.19 * u - step, 0.045 * u, p, outline);
+      mOval(-0.09 * u, 0.37 * u + step, 0.07 * u, 0.03 * u, p, outline);
+      mOval(0.10 * u, 0.37 * u - step, 0.07 * u, 0.03 * u, p, outline);
+      mPoly([[-0.24 * u, -0.16 * u], [0.24 * u, -0.16 * u], [0.18 * u, 0.09 * u], [-0.18 * u, 0.09 * u]], p, outline);
+      for (const ty of [-0.12, -0.08, -0.04]) mLine(-0.21 * u, ty * u, -0.06 * u, (ty + 0.02) * u, '#2A333B', lw * 0.9);
+      mOval(-0.10 * u, -0.09 * u, 0.016 * u, 0.016 * u, '#2A333B');
+      mLine(-0.10 * u, -0.07 * u, -0.10 * u, -0.02 * u, '#2A333B', lw * 0.8);
+      for (let lf = -3; lf <= 3; lf++) {
+        const lx = lf * 0.052 * u;
+        mPoly([[lx - 0.038 * u, 0.06 * u], [lx + 0.038 * u, 0.06 * u], [lx + 0.022 * u, 0.24 * u], [lx - 0.022 * u, 0.24 * u]], (lf % 2 === 0) ? s : '#2C6030', outline, true, lw * 0.8);
+      }
+      mRRect(-0.19 * u, 0.045 * u, 0.38 * u, 0.042 * u, 0.018 * u, '#C9A76A', outline);
+      for (const tx of [-0.08, -0.04, 0, 0.04, 0.08]) {
+        mPoly([[tx * u - 0.012 * u, -0.06 * u], [tx * u + 0.012 * u, -0.06 * u], [tx * u, -0.025 * u]], '#FFF9EB', outline, true, lw * 0.55);
+      }
+      mRRect(-0.11 * u, -0.37 * u, 0.23 * u, 0.21 * u, 0.08 * u, p, outline);
+      mOval(-0.10 * u, -0.36 * u, 0.06 * u, 0.05 * u, '#1A1412');
+      mOval(0.01 * u, -0.38 * u, 0.08 * u, 0.045 * u, '#1A1412');
+      mOval(0.11 * u, -0.35 * u, 0.055 * u, 0.05 * u, '#1A1412');
+      mOval(-0.025 * u, -0.285 * u, 0.018 * u, 0.020 * u, '#24140E');
+      mOval(0.065 * u, -0.285 * u, 0.018 * u, 0.020 * u, '#24140E');
+      ctx.beginPath(); ctx.arc(0.02 * u, -0.22 * u, 0.052 * u, 0.1, Math.PI - 0.1); ctx.closePath();
+      ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.strokeStyle = outline; ctx.lineWidth = lw * 0.8; ctx.stroke();
+
+      mOval(-0.26 * u, -0.05 * u, 0.07 * u, 0.11 * u, p, outline);
+      ctx.beginPath();
+      ctx.moveTo(0.22 * u, 0.16 * u); ctx.lineTo(0.22 * u, -0.18 * u);
+      ctx.bezierCurveTo(0.22 * u, -0.44 * u, 0.46 * u, -0.42 * u, 0.40 * u, -0.18 * u);
+      ctx.bezierCurveTo(0.37 * u, -0.08 * u, 0.29 * u, -0.12 * u, 0.32 * u, -0.22 * u);
+      ctx.lineTo(0.35 * u, -0.20 * u);
+      ctx.bezierCurveTo(0.35 * u, -0.32 * u, 0.28 * u, -0.32 * u, 0.28 * u, -0.18 * u);
+      ctx.lineTo(0.28 * u, 0.16 * u); ctx.closePath();
+      ctx.fillStyle = a; ctx.fill(); ctx.strokeStyle = outline; ctx.lineWidth = lw; ctx.stroke();
+      mRRect(0.205 * u, 0.02 * u, 0.09 * u, 0.06 * u, 0.015 * u, '#8C5830', outline, lw * 0.8);
+      mOval(0.24 * u, -0.03 * u, 0.07 * u, 0.095 * u, p, outline);
+      break;
+    }
+
+    case 'oceanWave': {
+      mOval(0, 0.32 * u, 0.28 * u, 0.065 * u, '#78E8FF', '#1888A8', lw * 0.9);
+      ctx.beginPath();
+      ctx.moveTo(-0.20 * u, 0.32 * u);
+      ctx.bezierCurveTo(-0.22 * u, 0.05 * u, -0.18 * u, -0.32 * u, 0.04 * u, -0.36 * u);
+      ctx.bezierCurveTo(0.20 * u, -0.38 * u, 0.25 * u, -0.22 * u, 0.14 * u, -0.15 * u);
+      ctx.bezierCurveTo(0.05 * u, -0.11 * u, 0.02 * u, 0.08 * u, 0.16 * u, 0.32 * u);
+      ctx.closePath();
+      ctx.fillStyle = p; ctx.fill(); ctx.strokeStyle = '#107896'; ctx.lineWidth = lw; ctx.stroke();
+      for (const [fx, fy, fr] of [[0.14, -0.33, 0.038], [0.20, -0.27, 0.030], [0.07, -0.37, 0.032], [-0.18, 0.30, 0.035], [0.14, 0.30, 0.035]]) {
+        mOval(fx * u, fy * u, fr * u, fr * u, '#FFFFFF');
+      }
+      mOval(0.22 * u, -0.16 * u, 0.065 * u, 0.065 * u, 'rgba(76, 245, 155, 0.35)');
+      mOval(0.22 * u, -0.16 * u, 0.038 * u, 0.044 * u, a, '#0F6E48', lw * 0.9);
+      ctx.strokeStyle = '#0B4F33'; ctx.lineWidth = lw * 0.7;
+      ctx.beginPath(); ctx.arc(0.22 * u, -0.16 * u, 0.018 * u, 0, Math.PI * 1.6); ctx.stroke();
+      break;
+    }
+
+    case 'voyagerCanoe': {
+      mLine(-0.02 * u, 0.14 * u, -0.02 * u, -0.40 * u, '#6E3F1D', lw * 1.6);
+      ctx.beginPath();
+      ctx.moveTo(-0.02 * u, -0.38 * u);
+      ctx.quadraticCurveTo(0.24 * u, -0.24 * u, 0.28 * u, -0.02 * u);
+      ctx.quadraticCurveTo(0.10 * u, 0.04 * u, -0.02 * u, 0.08 * u);
+      ctx.closePath();
+      ctx.fillStyle = s; ctx.fill(); ctx.strokeStyle = outline; ctx.lineWidth = lw; ctx.stroke();
+      ctx.strokeStyle = a; ctx.lineWidth = lw * 1.4;
+      ctx.beginPath(); ctx.arc(0.11 * u, -0.13 * u, 0.055 * u, 0, Math.PI * 1.75); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0.11 * u, -0.13 * u, 0.026 * u, Math.PI * 0.2, Math.PI * 1.9); ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(-0.36 * u, 0.08 * u);
+      ctx.quadraticCurveTo(-0.30 * u, 0.24 * u, 0, 0.24 * u);
+      ctx.quadraticCurveTo(0.30 * u, 0.24 * u, 0.38 * u, 0.05 * u);
+      ctx.lineTo(0.32 * u, 0.14 * u); ctx.lineTo(-0.28 * u, 0.14 * u); ctx.closePath();
+      ctx.fillStyle = p; ctx.fill(); ctx.strokeStyle = outline; ctx.lineWidth = lw; ctx.stroke();
+      mRRect(-0.18 * u, 0.11 * u, 0.36 * u, 0.045 * u, 0.015 * u, '#B9824C', outline, lw * 0.85);
+      mOval(-0.04 * u, 0.28 * u, 0.22 * u, 0.032 * u, '#A46838', outline, lw * 0.85);
+      break;
+    }
+
+    case 'tamatoaCrab': {
+      for (const sgn of [-1, 1]) {
+        for (const ly of [0.06, 0.14, 0.22]) {
+          mPoly([[sgn * 0.16 * u, ly * u], [sgn * 0.32 * u, (ly + 0.02) * u], [sgn * 0.38 * u, (ly + 0.11) * u]], null, p, false, lw * 2.0);
+        }
+      }
+      mPoly([[-0.24 * u, -0.02 * u], [-0.18 * u, -0.26 * u], [-0.04 * u, -0.34 * u], [0.10 * u, -0.30 * u], [0.22 * u, -0.18 * u], [0.24 * u, -0.02 * u]], s, outline);
+      mOval(-0.08 * u, -0.22 * u, 0.045 * u, 0.045 * u, '#FFF066', '#B8860B', lw * 0.7);
+      mOval(0.06 * u, -0.20 * u, 0.040 * u, 0.040 * u, '#FF4D6D', outline, lw * 0.7);
+      mOval(0.14 * u, -0.12 * u, 0.035 * u, 0.035 * u, '#4DF0FF', outline, lw * 0.7);
+      mOval(0, 0.05 * u, 0.25 * u, 0.15 * u, p, outline);
+      mLine(-0.08 * u, -0.08 * u, -0.10 * u, -0.20 * u, p, lw * 2.2);
+      mLine(0.08 * u, -0.08 * u, 0.10 * u, -0.20 * u, p, lw * 2.2);
+      mOval(-0.10 * u, -0.22 * u, 0.042 * u, 0.045 * u, '#FFEE55', outline);
+      mOval(0.10 * u, -0.22 * u, 0.042 * u, 0.045 * u, '#FFEE55', outline);
+      mOval(-0.095 * u, -0.22 * u, 0.020 * u, 0.022 * u, '#1D70B8');
+      mOval(0.105 * u, -0.22 * u, 0.015 * u, 0.017 * u, '#1D70B8');
+      ctx.beginPath(); ctx.arc(0, 0.05 * u, 0.12 * u, 0.15, Math.PI - 0.15); ctx.closePath();
+      ctx.fillStyle = '#FFFDF5'; ctx.fill(); ctx.strokeStyle = outline; ctx.lineWidth = lw * 0.9; ctx.stroke();
+      for (const sgn of [-1, 1]) {
+        mPoly([
+          [sgn * 0.20 * u, -0.05 * u], [sgn * 0.34 * u, -0.08 * u], [sgn * 0.38 * u, -0.04 * u],
+          [sgn * 0.27 * u, -0.01 * u], [sgn * 0.37 * u, 0.03 * u], [sgn * 0.32 * u, 0.07 * u],
+          [sgn * 0.19 * u, 0.04 * u]
+        ], a, outline);
+      }
+      break;
+    }
+
+    case 'spiritManta': {
+      ctx.strokeStyle = p; ctx.lineWidth = lw * 1.6;
+      ctx.beginPath(); ctx.moveTo(-0.18 * u, 0.04 * u); ctx.quadraticCurveTo(-0.34 * u, 0.14 * u, -0.44 * u, 0.06 * u); ctx.stroke();
+      mPoly([[-0.22 * u, 0.02 * u], [0.02 * u, -0.32 * u], [0.32 * u, -0.03 * u], [0.38 * u, -0.07 * u], [0.34 * u, 0.01 * u], [0.38 * u, 0.08 * u], [0.30 * u, 0.05 * u], [0.02 * u, 0.30 * u]], p, '#0A6E8A');
+      mPoly([[-0.14 * u, 0.02 * u], [0.02 * u, -0.22 * u], [0.24 * u, 0.01 * u], [0.02 * u, 0.21 * u]], a);
+      ctx.strokeStyle = s; ctx.lineWidth = lw * 1.1;
+      ctx.beginPath(); ctx.arc(0.03 * u, -0.08 * u, 0.055 * u, 0, Math.PI * 1.65); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0.03 * u, 0.09 * u, 0.055 * u, Math.PI * 0.35, Math.PI * 2.0); ctx.stroke();
+      mLine(-0.08 * u, 0.01 * u, 0.22 * u, 0.01 * u, s, lw * 1.1);
+      break;
+    }
+
+    case 'teFiti': {
+      ctx.beginPath();
+      ctx.moveTo(-0.34 * u, 0.32 * u);
+      ctx.bezierCurveTo(-0.38 * u, -0.10 * u, -0.22 * u, -0.44 * u, 0, -0.44 * u);
+      ctx.bezierCurveTo(0.22 * u, -0.44 * u, 0.36 * u, -0.10 * u, 0.34 * u, 0.32 * u);
+      ctx.closePath();
+      ctx.fillStyle = '#1E7D3E'; ctx.fill(); ctx.strokeStyle = '#104A23'; ctx.lineWidth = lw; ctx.stroke();
+      mPoly([[-0.24 * u, 0.32 * u], [-0.18 * u, 0], [0.18 * u, 0], [0.24 * u, 0.32 * u]], p, '#104A23');
+      mOval(0, 0.14 * u, 0.075 * u, 0.075 * u, 'rgba(114, 237, 136, 0.40)');
+      ctx.strokeStyle = '#B8FFD0'; ctx.lineWidth = lw * 1.3;
+      ctx.beginPath(); ctx.arc(0, 0.14 * u, 0.038 * u, 0, Math.PI * 1.75); ctx.stroke();
+      mOval(0, -0.16 * u, 0.15 * u, 0.16 * u, p, '#104A23');
+      ctx.strokeStyle = '#0D3B1C'; ctx.lineWidth = lw;
+      ctx.beginPath(); ctx.arc(-0.055 * u, -0.17 * u, 0.032 * u, 0.2, Math.PI - 0.2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0.055 * u, -0.17 * u, 0.032 * u, 0.2, Math.PI - 0.2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, -0.10 * u, 0.040 * u, 0.2, Math.PI - 0.2); ctx.stroke();
+      for (const [fx, fy, col] of [[-0.12, -0.28, a], [-0.04, -0.32, '#FFB3C6'], [0.04, -0.32, a], [0.12, -0.28, '#FFB3C6']]) {
+        mOval(fx * u, fy * u, 0.040 * u, 0.038 * u, col, '#104A23', lw * 0.7);
+        mOval(fx * u, fy * u, 0.013 * u, 0.013 * u, '#FFE066');
+      }
+      break;
+    }
+  }
+}
+
+function drawCatKidCharacter(sp, u, phase, facingRight = true) {
+  const { p, s, a, arch } = sp;
+  const ink = '#181414';
+  const lw = Math.max(1.4, 0.028 * u);
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+
+  const inkedOval = (cx, cy, rx, ry, fill, stroke = ink, w = lw) => {
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, Math.max(0.5, rx), Math.max(0.5, ry), 0, 0, Math.PI * 2);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = w; ctx.stroke(); }
+  };
+  const inkedRRect = (x, y, w, h, r, fill, stroke = ink, sw = lw) => {
+    const rr = Math.min(r, Math.abs(w) * 0.5, Math.abs(h) * 0.5);
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, rr);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = sw; ctx.stroke(); }
+  };
+  const inkedPoly = (pts, fill, stroke = ink, close = true, sw = lw) => {
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    if (close) ctx.closePath();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = sw; ctx.stroke(); }
+  };
+  const inkLine = (x1, y1, x2, y2, col = ink, w = lw) => {
+    ctx.strokeStyle = col; ctx.lineWidth = w;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  };
+  const pilkeyEye = (x, y, h = 0.048 * u) => {
+    inkLine(x, y - h * 0.5, x, y + h * 0.5, ink, Math.max(1.8, 0.026 * u));
+  };
+  const drawLabelUpright = (text, x, y, fontPx, color) => {
+    ctx.save();
+    ctx.translate(x, y);
+    if (!facingRight) ctx.scale(-1, 1);
+    ctx.fillStyle = color;
+    ctx.font = `900 ${Math.max(7, Math.round(fontPx))}px system-ui, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, 0, 0);
+    ctx.restore();
+  };
+
+  const drawBabyFrogBase = (bodyCol, opts = {}) => {
+    const fstep = Math.sin(phase) * 0.025 * u;
+    for (const [fx, st] of [[-0.10, fstep], [0.10, -fstep]]) {
+      inkedPoly([
+        [fx * u - 0.03 * u, 0.16 * u], [fx * u - 0.08 * u, 0.28 * u + st],
+        [fx * u - 0.04 * u, 0.25 * u + st], [fx * u, 0.29 * u + st],
+        [fx * u + 0.04 * u, 0.25 * u + st], [fx * u + 0.08 * u, 0.28 * u + st],
+        [fx * u + 0.03 * u, 0.16 * u]
+      ], bodyCol);
+    }
+    if (opts.raiseHand) {
+      inkLine(-0.18 * u, 0.02 * u, -0.26 * u, 0.10 * u, ink, lw * 1.3);
+      inkLine(0.17 * u, -0.04 * u, 0.26 * u, -0.26 * u, ink, lw * 1.3);
+      for (const ang of [-0.4, -0.15, 0.1, 0.35]) {
+        inkLine(0.26 * u, -0.26 * u, (0.26 + Math.sin(ang) * 0.06) * u, -0.32 * u, ink, lw * 0.9);
+      }
+    } else {
+      inkLine(-0.18 * u, 0.01 * u, -0.27 * u, 0.09 * u, ink, lw * 1.3);
+      inkLine(0.18 * u, 0.01 * u, 0.27 * u, 0.07 * u, ink, lw * 1.3);
+    }
+    inkedOval(0, 0, 0.21 * u, 0.20 * u, bodyCol);
+    inkedOval(-0.075 * u, -0.13 * u, 0.068 * u, 0.072 * u, '#FFFFFF');
+    inkedOval(0.075 * u, -0.13 * u, 0.068 * u, 0.072 * u, '#FFFFFF');
+    inkedOval(-0.062 * u, -0.125 * u, 0.024 * u, 0.028 * u, ink, null);
+    inkedOval(0.085 * u, -0.125 * u, 0.024 * u, 0.028 * u, ink, null);
+    if (opts.eyelashes) {
+      for (const [ex, dir] of [[-0.13, -1], [0.13, 1]]) {
+        inkLine(ex * u, -0.17 * u, (ex + dir * 0.04) * u, -0.20 * u, ink, lw * 0.95);
+        inkLine(ex * u, -0.14 * u, (ex + dir * 0.045) * u, -0.16 * u, ink, lw * 0.95);
+      }
+    }
+    if (opts.freckleCol) {
+      for (const [fx, fy] of [[-0.13, -0.02], [-0.10, 0.01], [-0.14, 0.02], [0.13, -0.02], [0.10, 0.01], [0.14, 0.02]]) {
+        inkedOval(fx * u, fy * u, 0.011 * u, 0.011 * u, opts.freckleCol, null);
+      }
+    }
+    ctx.strokeStyle = ink; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.arc(0.01 * u, 0, 0.11 * u, 0.18, Math.PI - 0.18); ctx.stroke();
+  };
+
+  const step = Math.sin(phase) * 0.03 * u;
+
+  switch (arch) {
+    case 'mollyTadpole': {
+      const pulse = 0.55 + 0.35 * Math.sin(phase * 2.2);
+      ctx.strokeStyle = `rgba(168, 110, 232, ${pulse.toFixed(2)})`; ctx.lineWidth = lw * 0.95;
+      ctx.beginPath(); ctx.arc(0.02 * u, -0.05 * u, 0.30 * u, -0.8, 0.8); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0.02 * u, -0.05 * u, 0.36 * u, 2.4, 3.9); ctx.stroke();
+      const wag = Math.sin(phase * 2.0) * 0.04 * u;
+      ctx.beginPath();
+      ctx.moveTo(-0.12 * u, -0.04 * u);
+      ctx.quadraticCurveTo(-0.30 * u, -0.13 * u + wag, -0.40 * u, wag);
+      ctx.quadraticCurveTo(-0.28 * u, 0.12 * u + wag, -0.12 * u, 0.06 * u);
+      ctx.closePath();
+      ctx.fillStyle = s; ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = lw; ctx.stroke();
+      inkedOval(0.04 * u, -0.02 * u, 0.19 * u, 0.18 * u, p);
+      inkedOval(-0.02 * u, -0.09 * u, 0.058 * u, 0.064 * u, '#FFFFFF');
+      inkedOval(0.11 * u, -0.09 * u, 0.058 * u, 0.064 * u, '#FFFFFF');
+      inkedOval(-0.008 * u, -0.088 * u, 0.021 * u, 0.025 * u, ink, null);
+      inkedOval(0.122 * u, -0.088 * u, 0.021 * u, 0.025 * u, ink, null);
+      inkLine(-0.07 * u, -0.13 * u, -0.105 * u, -0.155 * u, ink, lw * 0.9);
+      inkLine(0.16 * u, -0.13 * u, 0.195 * u, -0.155 * u, ink, lw * 0.9);
+      ctx.strokeStyle = ink; ctx.lineWidth = lw;
+      ctx.beginPath(); ctx.arc(0.05 * u, 0.01 * u, 0.085 * u, 0.15, Math.PI - 0.15); ctx.stroke();
+      inkedRRect(0.24 * u, 0.06 * u, 0.14 * u, 0.036 * u, 0.01 * u, '#FFD43B');
+      inkedPoly([[0.38 * u, 0.06 * u], [0.43 * u, 0.078 * u], [0.38 * u, 0.096 * u]], '#F5CBA7');
+      inkedRRect(0.21 * u, 0.06 * u, 0.032 * u, 0.036 * u, 0.008 * u, '#F78FB3');
+      break;
+    }
+    case 'naomiFrog': {
+      drawBabyFrogBase(p, { eyelashes: true });
+      inkedRRect(0.20 * u, -0.04 * u, 0.14 * u, 0.17 * u, 0.018 * u, '#FFFFFF');
+      inkLine(0.23 * u, 0.01 * u, 0.31 * u, 0.01 * u, ink, lw * 0.7);
+      inkLine(0.23 * u, 0.05 * u, 0.31 * u, 0.05 * u, ink, lw * 0.7);
+      inkLine(0.23 * u, 0.09 * u, 0.29 * u, 0.09 * u, s, lw * 0.8);
+      break;
+    }
+    case 'melvinFrog': {
+      drawBabyFrogBase(p, { freckleCol: a, raiseHand: true });
+      inkedPoly([[-0.10 * u, 0.11 * u], [0, 0.16 * u], [-0.10 * u, 0.21 * u]], s);
+      inkedPoly([[0.10 * u, 0.11 * u], [0, 0.16 * u], [0.10 * u, 0.21 * u]], s);
+      inkedOval(0, 0.16 * u, 0.026 * u, 0.026 * u, s);
+      break;
+    }
+    case 'poppyFrog': {
+      drawBabyFrogBase(p, { eyelashes: true, freckleCol: s });
+      inkedRRect(0.20 * u, -0.03 * u, 0.14 * u, 0.16 * u, 0.018 * u, '#FFFFFF');
+      inkedOval(0.27 * u, 0.04 * u, 0.034 * u, 0.030 * u, '#F2F4F8', ink, lw * 0.65);
+      inkedOval(0.26 * u, 0.038 * u, 0.008 * u, 0.008 * u, ink, null);
+      inkedOval(0.282 * u, 0.038 * u, 0.008 * u, 0.008 * u, ink, null);
+      break;
+    }
+    case 'starlaFrog': {
+      drawBabyFrogBase(p, { eyelashes: true, freckleCol: s });
+      inkLine(0.24 * u, 0.08 * u, 0.30 * u, -0.04 * u, '#7A3E18', lw * 0.9);
+      inkedPoly([[0.30 * u, -0.13 * u], [0.36 * u, -0.07 * u], [0.33 * u, 0], [0.26 * u, -0.01 * u], [0.24 * u, -0.08 * u]], a);
+      break;
+    }
+    case 'kipFrog': {
+      drawBabyFrogBase(p, { freckleCol: s });
+      inkedPoly([[0.15 * u, 0.12 * u], [0.32 * u, 0.12 * u], [0.36 * u, 0], [0.21 * u, 0]], a);
+      inkLine(0.13 * u, 0.12 * u, 0.33 * u, 0.12 * u, ink, lw * 1.2);
+      break;
+    }
+    case 'catKidPresident': {
+      inkedPoly([[-0.08 * u, -0.06 * u], [-0.30 * u, 0.10 * u], [-0.26 * u, 0.25 * u], [-0.02 * u, 0.18 * u]], s);
+      inkedOval(-0.06 * u, 0.28 * u + step, 0.05 * u, 0.03 * u, p);
+      inkedOval(0.06 * u, 0.28 * u - step, 0.05 * u, 0.03 * u, p);
+      inkedRRect(-0.10 * u, 0.04 * u, 0.20 * u, 0.22 * u, 0.07 * u, p);
+      inkLine(-0.07 * u, 0.12 * u, 0.07 * u, 0.12 * u, ink, lw * 1.15);
+      inkLine(-0.075 * u, 0.18 * u, 0.075 * u, 0.18 * u, ink, lw * 1.15);
+      inkedPoly([[-0.15 * u, -0.22 * u], [-0.18 * u, -0.42 * u], [-0.03 * u, -0.30 * u]], p);
+      inkedPoly([[0.03 * u, -0.30 * u], [0.18 * u, -0.42 * u], [0.15 * u, -0.22 * u]], p);
+      inkedOval(0, -0.14 * u, 0.19 * u, 0.175 * u, p);
+      inkedRRect(-0.15 * u, -0.22 * u, 0.30 * u, 0.11 * u, 0.05 * u, ink);
+      inkedOval(-0.06 * u, -0.165 * u, 0.042 * u, 0.036 * u, '#FFFFFF', null);
+      inkedOval(0.065 * u, -0.165 * u, 0.042 * u, 0.036 * u, '#FFFFFF', null);
+      pilkeyEye(-0.058 * u, -0.165 * u, 0.042 * u);
+      pilkeyEye(0.067 * u, -0.165 * u, 0.042 * u);
+      inkedOval(0.01 * u, -0.095 * u, 0.022 * u, 0.016 * u, ink, null);
+      ctx.strokeStyle = ink; ctx.lineWidth = lw * 0.9;
+      ctx.beginPath(); ctx.arc(0.01 * u, -0.065 * u, 0.06 * u, 0.15, Math.PI - 0.15); ctx.stroke();
+      inkedRRect(0.12 * u, -0.02 * u, 0.22 * u, 0.052 * u, 0.012 * u, a);
+      inkedPoly([[0.34 * u, -0.02 * u], [0.41 * u, 0.006 * u], [0.34 * u, 0.032 * u]], '#F5CBA7');
+      inkedRRect(0.08 * u, -0.02 * u, 0.042 * u, 0.052 * u, 0.01 * u, '#F78FB3');
+      break;
+    }
+    case 'flippyDad': {
+      inkedPoly([[-0.22 * u, 0], [-0.36 * u, -0.13 * u], [-0.32 * u, 0], [-0.36 * u, 0.13 * u]], s);
+      inkedPoly([[-0.08 * u, -0.16 * u], [-0.02 * u, -0.28 * u], [0.06 * u, -0.17 * u]], p);
+      ctx.beginPath(); ctx.ellipse(0, 0, 0.23 * u, 0.18 * u, 0, Math.PI * 0.5, Math.PI * 1.5); ctx.closePath();
+      ctx.fillStyle = s; ctx.fill();
+      ctx.beginPath(); ctx.ellipse(0, 0, 0.23 * u, 0.18 * u, 0, -Math.PI * 0.5, Math.PI * 0.5); ctx.closePath();
+      ctx.fillStyle = p; ctx.fill();
+      ctx.beginPath(); ctx.ellipse(0, 0, 0.23 * u, 0.18 * u, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = ink; ctx.lineWidth = lw; ctx.stroke();
+      inkLine(0, -0.18 * u, 0, 0.18 * u, ink, lw);
+      inkedOval(-0.10 * u, -0.06 * u, 0.020 * u, 0.020 * u, '#5EC8E8', ink, lw * 0.7);
+      inkedOval(-0.10 * u, 0.05 * u, 0.020 * u, 0.020 * u, '#5EC8E8', ink, lw * 0.7);
+      inkedOval(0.10 * u, -0.05 * u, 0.048 * u, 0.052 * u, '#FFFFFF');
+      inkedOval(0.115 * u, -0.05 * u, 0.018 * u, 0.022 * u, ink, null);
+      inkedOval(0.23 * u, 0.03 * u, 0.036 * u, 0.024 * u, '#F78FB3');
+      inkedOval(0.23 * u, 0.065 * u, 0.036 * u, 0.024 * u, '#F78FB3');
+      inkLine(-0.04 * u, 0.13 * u, 0.16 * u, 0.22 * u, '#8A99AD', lw * 1.8);
+      inkedOval(0.24 * u, 0.22 * u, 0.13 * u, 0.032 * u, '#FFFFFF');
+      inkedPoly([[0.17 * u, 0.21 * u], [0.31 * u, 0.21 * u], [0.24 * u, 0.12 * u]], a);
+      break;
+    }
+    case 'monsterCheese': {
+      for (const side of [-1, 1]) {
+        for (let k = 0; k < 4; k++) {
+          const ly = (-0.06 + k * 0.065) * u, wag = Math.sin(phase * 1.8 + k) * 0.02 * u;
+          inkedPoly([[side * 0.18 * u, ly], [side * 0.33 * u, ly - 0.04 * u + wag], [side * 0.39 * u, ly + 0.09 * u + wag]], null, s, false, lw * 2.2);
+          inkedPoly([[side * 0.18 * u, ly], [side * 0.33 * u, ly - 0.04 * u + wag], [side * 0.39 * u, ly + 0.09 * u + wag]], null, ink, false, lw * 0.75);
+        }
+      }
+      inkedRRect(-0.21 * u, -0.14 * u, 0.42 * u, 0.30 * u, 0.06 * u, '#B87328');
+      inkedPoly([[-0.22 * u, -0.05 * u], [0.22 * u, -0.05 * u], [0.24 * u, 0.08 * u], [0.14 * u, 0.18 * u], [0.04 * u, 0.11 * u], [-0.06 * u, 0.19 * u], [-0.18 * u, 0.12 * u], [-0.24 * u, 0.05 * u]], s);
+      inkedRRect(-0.20 * u, -0.18 * u, 0.40 * u, 0.27 * u, 0.065 * u, p);
+      inkedOval(-0.08 * u, -0.07 * u, 0.065 * u, 0.068 * u, a);
+      inkedOval(0.08 * u, -0.07 * u, 0.065 * u, 0.068 * u, a);
+      inkedOval(-0.07 * u, -0.07 * u, 0.022 * u, 0.025 * u, ink, null);
+      inkedOval(0.09 * u, -0.07 * u, 0.022 * u, 0.025 * u, ink, null);
+      inkedRRect(-0.14 * u, 0.01 * u, 0.28 * u, 0.10 * u, 0.03 * u, '#5A1818');
+      for (const fx of [-0.10, -0.03, 0.04, 0.11]) {
+        inkedPoly([[fx * u - 0.02 * u, 0.01 * u], [fx * u + 0.02 * u, 0.01 * u], [fx * u, 0.065 * u]], '#FFFFFF');
+      }
+      break;
+    }
+    case 'frogzilla': {
+      for (const [sy, sx] of [[-0.26, -0.14], [-0.14, -0.21], [-0.01, -0.22], [0.12, -0.19]]) {
+        inkedPoly([[sx * u, (sy - 0.05) * u], [(sx - 0.12) * u, sy * u], [sx * u, (sy + 0.05) * u]], s);
+      }
+      inkedPoly([[-0.14 * u, 0.18 * u], [-0.32 * u, 0.26 * u], [-0.14 * u, 0.27 * u]], p);
+      inkedOval(-0.06 * u, 0.30 * u, 0.09 * u, 0.04 * u, p);
+      inkedOval(0.11 * u, 0.30 * u, 0.09 * u, 0.04 * u, p);
+      inkedOval(-0.01 * u, 0.03 * u, 0.21 * u, 0.26 * u, p);
+      inkedOval(0.05 * u, 0.07 * u, 0.12 * u, 0.17 * u, a, null);
+      inkedOval(-0.05 * u, -0.23 * u, 0.062 * u, 0.066 * u, '#FFFFFF');
+      inkedOval(0.09 * u, -0.23 * u, 0.062 * u, 0.066 * u, '#FFFFFF');
+      inkedOval(-0.035 * u, -0.23 * u, 0.022 * u, 0.026 * u, ink, null);
+      inkedOval(0.105 * u, -0.23 * u, 0.022 * u, 0.026 * u, ink, null);
+      inkedRRect(0.01 * u, -0.13 * u, 0.19 * u, 0.09 * u, 0.025 * u, '#7A1E24');
+      for (const tx of [0.04, 0.10, 0.16]) {
+        inkedPoly([[tx * u - 0.018 * u, -0.13 * u], [tx * u + 0.018 * u, -0.13 * u], [tx * u, -0.09 * u]], '#FFFFFF');
+      }
+      inkLine(0.14 * u, -0.01 * u, 0.26 * u, -0.06 * u, ink, lw * 1.6);
+      inkedRRect(0.22 * u, 0.14 * u, 0.11 * u, 0.18 * u, 0.01 * u, s);
+      drawLabelUpright('BOX', 0.275 * u, 0.23 * u, 0.055 * u, ink);
+      break;
+    }
+    case 'fluffyCloud': {
+      for (const [rx, col] of [[-0.08, '#FF8FAB'], [0, '#FFD166'], [0.08, a]]) {
+        inkLine(rx * u, 0.14 * u, (rx - 0.03) * u, 0.28 * u, col, lw * 1.8);
+      }
+      ctx.beginPath();
+      ctx.moveTo(-0.16 * u, 0.125 * u);
+      ctx.arc(-0.16 * u, 0.02 * u, 0.105 * u, Math.PI * 0.5, Math.PI * 1.45);
+      ctx.arc(-0.07 * u, -0.10 * u, 0.12 * u, Math.PI * 0.95, Math.PI * 1.85);
+      ctx.arc(0.08 * u, -0.09 * u, 0.125 * u, Math.PI * 1.15, Math.PI * 1.95);
+      ctx.arc(0.18 * u, 0.02 * u, 0.105 * u, -Math.PI * 0.35, Math.PI * 0.5);
+      ctx.closePath();
+      ctx.fillStyle = p; ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = lw; ctx.stroke();
+      inkedOval(-0.11 * u, 0.02 * u, 0.036 * u, 0.022 * u, s, null);
+      inkedOval(0.12 * u, 0.02 * u, 0.036 * u, 0.022 * u, s, null);
+      pilkeyEye(-0.055 * u, -0.03 * u, 0.055 * u);
+      pilkeyEye(0.065 * u, -0.03 * u, 0.055 * u);
+      ctx.strokeStyle = ink; ctx.lineWidth = lw;
+      ctx.beginPath(); ctx.arc(0.005 * u, 0.01 * u, 0.05 * u, 0.15, Math.PI - 0.15); ctx.stroke();
+      break;
+    }
+    case 'mechaMolly': {
+      inkedOval(-0.10 * u, 0.33 * u, 0.04 * u, 0.055 * u, '#62D4F5', ink, lw * 0.8);
+      inkedOval(0.10 * u, 0.33 * u, 0.04 * u, 0.055 * u, '#62D4F5', ink, lw * 0.8);
+      inkedRRect(-0.14 * u, 0.14 * u, 0.08 * u, 0.13 * u, 0.02 * u, s);
+      inkedRRect(0.06 * u, 0.14 * u, 0.08 * u, 0.13 * u, 0.02 * u, s);
+      inkedRRect(-0.16 * u, 0.24 * u, 0.12 * u, 0.06 * u, 0.02 * u, p);
+      inkedRRect(0.04 * u, 0.24 * u, 0.12 * u, 0.06 * u, 0.02 * u, p);
+      inkLine(-0.20 * u, -0.02 * u, -0.31 * u, 0.05 * u, s, lw * 2.4);
+      inkLine(-0.20 * u, -0.02 * u, -0.31 * u, 0.05 * u, ink, lw * 0.8);
+      inkLine(0.20 * u, -0.02 * u, 0.31 * u, -0.08 * u, s, lw * 2.4);
+      inkLine(0.20 * u, -0.02 * u, 0.31 * u, -0.08 * u, ink, lw * 0.8);
+      ctx.strokeStyle = ink; ctx.lineWidth = lw * 1.2;
+      ctx.beginPath(); ctx.arc(-0.33 * u, 0.07 * u, 0.036 * u, 0.4, Math.PI * 1.6); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0.33 * u, -0.10 * u, 0.036 * u, -0.6, Math.PI * 0.9); ctx.stroke();
+      inkedPoly([[-0.14 * u, -0.25 * u], [-0.18 * u, -0.36 * u], [-0.07 * u, -0.28 * u]], p);
+      inkedPoly([[0.07 * u, -0.28 * u], [0.18 * u, -0.36 * u], [0.14 * u, -0.25 * u]], p);
+      inkedRRect(-0.20 * u, -0.10 * u, 0.40 * u, 0.26 * u, 0.07 * u, p);
+      inkedRRect(-0.13 * u, 0.02 * u, 0.26 * u, 0.10 * u, 0.03 * u, s);
+      inkedOval(0, -0.15 * u, 0.17 * u, 0.15 * u, 'rgba(195, 240, 255, 0.78)');
+      inkedOval(0.01 * u, -0.14 * u, 0.095 * u, 0.085 * u, a);
+      inkedOval(-0.02 * u, -0.17 * u, 0.026 * u, 0.028 * u, '#FFFFFF');
+      inkedOval(0.045 * u, -0.17 * u, 0.026 * u, 0.028 * u, '#FFFFFF');
+      inkedOval(-0.015 * u, -0.17 * u, 0.010 * u, 0.012 * u, ink, null);
+      inkedOval(0.05 * u, -0.17 * u, 0.010 * u, 0.012 * u, ink, null);
+      ctx.strokeStyle = ink; ctx.lineWidth = lw * 0.8;
+      ctx.beginPath(); ctx.arc(0.015 * u, -0.125 * u, 0.038 * u, 0.15, Math.PI - 0.15); ctx.stroke();
+      break;
+    }
+  }
+}
+
 function drawArchetype(sp, u, phase, facingRight = true) {
   if (sp.biome === 'dogMan') {
     drawDogManCharacter(sp, u, phase, facingRight);
+    return;
+  }
+  if (sp.biome === 'moana') {
+    drawMoanaCharacter(sp, u, phase);
+    return;
+  }
+  if (sp.biome === 'catKidClub') {
+    drawCatKidCharacter(sp, u, phase, facingRight);
     return;
   }
   const { p, s, a, arch } = sp;
@@ -2378,6 +3139,17 @@ function drawWeatherHaze(style, intensity, w, h, clock) {
   } else if (style === 'comicChaosCloud') {
     ctx.fillStyle = `rgba(214, 207, 194, ${(0.56 * intensity).toFixed(2)})`; ctx.fillRect(0, 0, w, h);
     drawClouds(w, h, `rgba(255, 255, 255, ${(0.50 * intensity).toFixed(2)})`, clock, 50);
+  } else if (style === 'tropicalSquall') {
+    ctx.fillStyle = `rgba(40, 120, 140, ${(0.54 * intensity).toFixed(2)})`; ctx.fillRect(0, 0, w, h);
+    drawClouds(w, h, `rgba(184, 242, 250, ${(0.45 * intensity).toFixed(2)})`, clock, 54);
+  } else if (style === 'paperAirplaneStorm') {
+    ctx.fillStyle = `rgba(234, 226, 204, ${(0.54 * intensity).toFixed(2)})`; ctx.fillRect(0, 0, w, h);
+    drawClouds(w, h, `rgba(255, 255, 255, ${(0.48 * intensity).toFixed(2)})`, clock, 46);
+    ctx.fillStyle = `rgba(255, 255, 255, ${(0.76 * intensity).toFixed(2)})`;
+    for (let pg = 0; pg < 12; pg++) {
+      const px = (clock * 160 + pg * 97) % w, py = h * (0.10 + (pg % 6) * 0.14);
+      ctx.fillRect(px, py, 22, 16);
+    }
   }
 }
 

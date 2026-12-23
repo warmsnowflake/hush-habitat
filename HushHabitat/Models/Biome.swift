@@ -35,7 +35,7 @@ enum HabitatZone: String, Codable {
     case skyOrCanopy // Upper canopy / soaring bird / broomstick / Charizard / Supa Copter
 }
 
-// MARK: - Creature Visual Archetype (132 Distinct Archetypes across 11 Biomes)
+// MARK: - Creature Visual Archetype (156 Distinct Archetypes across 13 Biomes)
 
 enum CreatureArchetype: String, Codable {
     // 1. Savanna (12)
@@ -92,6 +92,16 @@ enum CreatureArchetype: String, Codable {
     case dogManHero, lilPetey, eightyHD, chief, zuzu, reporter
     case petey, barkKnight, catKid, lightningDude
     case flippy, supaCopter
+
+    // 12. Moana Lagoon (12)
+    case moanaHero, puaPig, heiheiRooster, simeaSister, kakamora, motunuiTurtle
+    case mauiDemigod, oceanWave, voyagerCanoe, tamatoaCrab
+    case spiritManta, teFiti
+
+    // 13. Cat Kid Comic Club (12)
+    case mollyTadpole, naomiFrog, melvinFrog, poppyFrog, starlaFrog, kipFrog
+    case catKidPresident, flippyDad, monsterCheese, frogzilla
+    case fluffyCloud, mechaMolly
 }
 
 // MARK: - Creature Species Definition
@@ -128,9 +138,11 @@ enum WeatherHazeStyle: String, Codable {
     case autumnGust           // Thanksgiving Harvest: blustery amber wind & swirling leaves
     case tallGrassRustle      // Pokémon Meadow: crackling electric static & rustling leaves
     case comicChaosCloud      // Dog Man Patrol: swirling cartoon dust clouds
+    case tropicalSquall       // Moana Lagoon: blowing ocean sea-spray squall
+    case paperAirplaneStorm   // Cat Kid Comic Club: swirling comic pages & paper airplanes
 }
 
-// MARK: - Eleven Polished Biomes
+// MARK: - Thirteen Polished Biomes
 
 enum BiomeType: String, Codable, CaseIterable, Identifiable {
     case savanna = "savanna"
@@ -144,6 +156,8 @@ enum BiomeType: String, Codable, CaseIterable, Identifiable {
     case thanksgiving = "thanksgiving"
     case pokemon = "pokemon"
     case dogMan = "dogMan"
+    case moana = "moana"
+    case catKidClub = "catKidClub"
 
     var id: String { rawValue }
 
@@ -160,6 +174,8 @@ enum BiomeType: String, Codable, CaseIterable, Identifiable {
         case .thanksgiving: return "Thanksgiving Harvest"
         case .pokemon: return "Pokémon Meadow"
         case .dogMan: return "Dog Man Patrol"
+        case .moana: return "Moana Lagoon"
+        case .catKidClub: return "Cat Kid Comic Club"
         }
     }
 
@@ -176,6 +192,8 @@ enum BiomeType: String, Codable, CaseIterable, Identifiable {
         case .thanksgiving: return "Turkeys, pumpkins, acorns & falling autumn leaves"
         case .pokemon: return "Pikachu, Eevee, Snorlax & shy pocket monsters"
         case .dogMan: return "Dog Man, Li'l Petey, 80-HD & the Supa Buddies"
+        case .moana: return "Moana, Maui, Pua, Heihei & spirit manta rays"
+        case .catKidClub: return "Cat Kid, Molly, Flippy & baby frogs making comics"
         }
     }
 
@@ -192,6 +210,8 @@ enum BiomeType: String, Codable, CaseIterable, Identifiable {
         case .thanksgiving: return "carrot.fill"
         case .pokemon: return "bolt.circle.fill"
         case .dogMan: return "shield.lefthalf.filled"
+        case .moana: return "sailboat.fill"
+        case .catKidClub: return "paintbrush.pointed.fill"
         }
     }
 
@@ -208,6 +228,8 @@ enum BiomeType: String, Codable, CaseIterable, Identifiable {
         case .thanksgiving: return .autumnGust
         case .pokemon: return .tallGrassRustle
         case .dogMan: return .comicChaosCloud
+        case .moana: return .tropicalSquall
+        case .catKidClub: return .paperAirplaneStorm
         }
     }
 
@@ -224,6 +246,8 @@ enum BiomeType: String, Codable, CaseIterable, Identifiable {
         case .thanksgiving: return "A blustery autumn gust swirled the leaves… calm voices keep the harvest cozy."
         case .pokemon: return "The tall grass is rustling too loudly… stay quiet like a trainer so Pokémon appear!"
         case .dogMan: return "A loud comic ruckus stirred up dust… keep the city calm for Dog Man & Li'l Petey!"
+        case .moana: return "An ocean squall splashed across the lagoon… calm the breeze so Moana & Pua return!"
+        case .catKidClub: return "Comic pages are flying everywhere… whisper softly so Cat Kid & the baby frogs can draw!"
         }
     }
 
@@ -240,6 +264,8 @@ enum BiomeType: String, Codable, CaseIterable, Identifiable {
         case .thanksgiving: return Color(hex: 0xC4652D)
         case .pokemon: return Color(hex: 0x348CE8)
         case .dogMan: return Color(hex: 0x2876F0)
+        case .moana: return Color(hex: 0x0E84B8)
+        case .catKidClub: return Color(hex: 0x4BA8E8)
         }
     }
 
@@ -256,6 +282,8 @@ enum BiomeType: String, Codable, CaseIterable, Identifiable {
         case .thanksgiving: return Color(hex: 0xF7D488)
         case .pokemon: return Color(hex: 0xBDE8FA)
         case .dogMan: return Color(hex: 0x8ED2FF)
+        case .moana: return Color(hex: 0x8CF0E8)
+        case .catKidClub: return Color(hex: 0xFFF3C4)
         }
     }
 
@@ -272,6 +300,8 @@ enum BiomeType: String, Codable, CaseIterable, Identifiable {
         case .thanksgiving: return Color(hex: 0x7D552E)
         case .pokemon: return Color(hex: 0x56B559)
         case .dogMan: return Color(hex: 0x56A649)
+        case .moana: return Color(hex: 0xEAD096)
+        case .catKidClub: return Color(hex: 0x66B554)
         }
     }
 
@@ -280,13 +310,14 @@ enum BiomeType: String, Codable, CaseIterable, Identifiable {
     }
 }
 
-// MARK: - Complete 132-Creature Catalog (12 per Biome across 11 Biomes)
+// MARK: - Complete 156-Creature Catalog (12 per Biome across 13 Biomes)
 
 enum BiomeCatalog {
     static let allSpecies: [CreatureSpecies] =
         savannaSpecies + reefSpecies + forestSpecies + spaceSpecies +
         prehistoricSpecies + mythicalSpecies + christmasSpecies +
-        halloweenSpecies + thanksgivingSpecies + pokemonSpecies + dogManSpecies
+        halloweenSpecies + thanksgivingSpecies + pokemonSpecies +
+        dogManSpecies + moanaSpecies + catKidClubSpecies
 
     static func species(for biome: BiomeType) -> [CreatureSpecies] {
         switch biome {
@@ -301,6 +332,8 @@ enum BiomeCatalog {
         case .thanksgiving: return thanksgivingSpecies
         case .pokemon: return pokemonSpecies
         case .dogMan: return dogManSpecies
+        case .moana: return moanaSpecies
+        case .catKidClub: return catKidClubSpecies
         }
     }
 
@@ -478,6 +511,38 @@ enum BiomeCatalog {
         CreatureSpecies(id: "dgm_lightning", name: "Lightning Dude (80-HD)", biome: .dogMan, rarity: .uncommon, zone: .midWater, archetype: .lightningDude, scale: 1.14, primaryHex: 0xF5F7FA, secondaryHex: 0xF28029, accentHex: 0xE03131, cozyFact: "Wearing Li'l Petey's handmade Flip-O-Rama paper mask, Lightning Dude hovers silently over calm rooms."),
         CreatureSpecies(id: "dgm_flippy", name: "Flippy the Bionic Fish", biome: .dogMan, rarity: .rare, zone: .skyOrCanopy, archetype: .flippy, scale: 1.04, primaryHex: 0x9E6BC9, secondaryHex: 0xB8C6D4, accentHex: 0x5EC8E8, cozyFact: "Thanks to Li'l Petey's kind comics, cybernetic Flippy uses his floating mind-powers for peaceful good deeds!"),
         CreatureSpecies(id: "dgm_copter", name: "Supa Doghouse Copter", biome: .dogMan, rarity: .rare, zone: .skyOrCanopy, archetype: .supaCopter, scale: 1.32, primaryHex: 0xC97D3E, secondaryHex: 0xE03A3A, accentHex: 0xFFD43B, cozyFact: "Whirring in whisper-quiet stealth mode overhead—only the calmest Supa Buddies spot the flying Dogmobile!")
+    ]
+
+    // 12. Moana Lagoon (12)
+    static let moanaSpecies: [CreatureSpecies] = [
+        CreatureSpecies(id: "moa_moana", name: "Moana", biome: .moana, rarity: .common, zone: .ground, archetype: .moanaHero, scale: 1.04, primaryHex: 0xD94832, secondaryHex: 0x9C5E3C, accentHex: 0xF2DFB6, cozyFact: "With the glowing Heart of Te Fiti and her carved wayfinder oar, Moana listens quietly to the ocean breeze."),
+        CreatureSpecies(id: "moa_pua", name: "Pua", biome: .moana, rarity: .common, zone: .ground, archetype: .puaPig, scale: 0.80, primaryHex: 0xF6F4F2, secondaryHex: 0x585860, accentHex: 0xF4A6B0, cozyFact: "Moana's loyal spotted piglet Pua loves cozy naps on warm Motunui sand far from crashing waves."),
+        CreatureSpecies(id: "moa_heihei", name: "Heihei", biome: .moana, rarity: .common, zone: .ground, archetype: .heiheiRooster, scale: 0.80, primaryHex: 0x168572, secondaryHex: 0xE6482E, accentHex: 0xF5C332, cozyFact: "Wide-eyed rooster Heihei wanders calmly onto the beach whenever nobody startles him!"),
+        CreatureSpecies(id: "moa_simea", name: "Simea", biome: .moana, rarity: .common, zone: .ground, archetype: .simeaSister, scale: 0.78, primaryHex: 0xE86F88, secondaryHex: 0x9C5E3C, accentHex: 0xF5E6C4, cozyFact: "Moana's bubbly little sister Simea waves barefoot from the shore with her shell anklet."),
+        CreatureSpecies(id: "moa_kakamora", name: "Kakamora Pirate", biome: .moana, rarity: .common, zone: .ground, archetype: .kakamora, scale: 0.76, primaryHex: 0x7C4D2B, secondaryHex: 0xEAD8B8, accentHex: 0xD94832, cozyFact: "Armored in a painted coconut shell, this pint-sized Kakamora tiptoes peacefully when the sea is calm."),
+        CreatureSpecies(id: "moa_turtle", name: "Baby Sea Turtle", biome: .moana, rarity: .common, zone: .ground, archetype: .motunuiTurtle, scale: 0.76, primaryHex: 0x5BA86B, secondaryHex: 0x6E4E32, accentHex: 0xA8E090, cozyFact: "Shaded beneath a green palm frond just like toddler Moana held, this tiny turtle paddles gently to sea."),
+        CreatureSpecies(id: "moa_maui", name: "Maui", biome: .moana, rarity: .uncommon, zone: .ground, archetype: .mauiDemigod, scale: 1.22, primaryHex: 0x9A5B3A, secondaryHex: 0x3B7A3E, accentHex: 0xF5EDD6, cozyFact: "Resting his giant magical fishhook on his shoulder, Maui and Mini Maui enjoy a peaceful island breeze—you're welcome!"),
+        CreatureSpecies(id: "moa_ocean", name: "The Ocean Spirit", biome: .moana, rarity: .uncommon, zone: .midWater, archetype: .oceanWave, scale: 1.06, primaryHex: 0x23B5D8, secondaryHex: 0xA8F5FF, accentHex: 0x4CF59B, cozyFact: "Rising as a friendly cresting wave, the sentient Ocean gently cradles the glowing green Heart of Te Fiti."),
+        CreatureSpecies(id: "moa_canoe", name: "Voyaging Outrigger Canoe", biome: .moana, rarity: .uncommon, zone: .midWater, archetype: .voyagerCanoe, scale: 1.22, primaryHex: 0x8C552F, secondaryHex: 0xEFE0BE, accentHex: 0xC83E2B, cozyFact: "Its woven tan crab-claw sail carries the red spiral emblem of Motunui smoothly across glass-calm waters."),
+        CreatureSpecies(id: "moa_tamatoa", name: "Tamatoa", biome: .moana, rarity: .uncommon, zone: .ground, archetype: .tamatoaCrab, scale: 1.24, primaryHex: 0x7B3FA0, secondaryHex: 0xFFD43B, accentHex: 0xE06B3A, cozyFact: "Piled high with glittering gold treasure, giant coconut crab Tamatoa sparkles quietly in the sun—so shiny!"),
+        CreatureSpecies(id: "moa_talaray", name: "Spirit Manta Ray", biome: .moana, rarity: .rare, zone: .midWater, archetype: .spiritManta, scale: 1.30, primaryHex: 0x12B8D4, secondaryHex: 0x8CF9FF, accentHex: 0x0B4368, cozyFact: "Gramma Tala's glowing turquoise manta ray glides silently through calm waters trailing starry light."),
+        CreatureSpecies(id: "moa_tefiti", name: "Te Fiti", biome: .moana, rarity: .rare, zone: .skyOrCanopy, archetype: .teFiti, scale: 1.32, primaryHex: 0x2FA855, secondaryHex: 0x72ED88, accentHex: 0xFF7AA8, cozyFact: "Crowned with pink island hibiscus blossoms, serene mother island Te Fiti blooms when harmony fills the room!")
+    ]
+
+    // 13. Cat Kid Comic Club (12)
+    static let catKidClubSpecies: [CreatureSpecies] = [
+        CreatureSpecies(id: "ckc_molly", name: "Molly the Tadpole", biome: .catKidClub, rarity: .common, zone: .midWater, archetype: .mollyTadpole, scale: 0.84, primaryHex: 0x9EE07E, secondaryHex: 0xC8F4B2, accentHex: 0xA86EE8, cozyFact: "Comic Club Vice President Molly floats a pencil with her gentle psychokinetic tadpole mind-powers!"),
+        CreatureSpecies(id: "ckc_naomi", name: "Naomi", biome: .catKidClub, rarity: .common, zone: .ground, archetype: .naomiFrog, scale: 0.80, primaryHex: 0xF7D838, secondaryHex: 0xE04878, accentHex: 0xFFFFFF, cozyFact: "Ambitious yellow baby frog Naomi directs her newest comic script whenever the studio stays peaceful."),
+        CreatureSpecies(id: "ckc_melvin", name: "Melvin the Frog", biome: .catKidClub, rarity: .common, zone: .ground, archetype: .melvinFrog, scale: 0.80, primaryHex: 0xF28D35, secondaryHex: 0x32C5E8, accentHex: 0xB85418, cozyFact: "Wearing his dapper cyan bowtie, freckled orange frog Melvin raises his hand politely instead of shouting!"),
+        CreatureSpecies(id: "ckc_poppy", name: "Poppy", biome: .catKidClub, rarity: .common, zone: .ground, archetype: .poppyFrog, scale: 0.80, primaryHex: 0x56B4E9, secondaryHex: 0x2B76A8, accentHex: 0xFFFFFF, cozyFact: "Sweet blue freckled frog Poppy shares happy Skelopup comics that remind everyone to be themselves."),
+        CreatureSpecies(id: "ckc_starla", name: "Starla", biome: .catKidClub, rarity: .common, zone: .ground, archetype: .starlaFrog, scale: 0.80, primaryHex: 0xA575E8, secondaryHex: 0x6B3FA8, accentHex: 0xF28524, cozyFact: "Left-handed purple frog Starla collects colorful autumn leaves for peaceful nature photo-comics with Summer."),
+        CreatureSpecies(id: "ckc_kip", name: "Kip", biome: .catKidClub, rarity: .common, zone: .ground, archetype: .kipFrog, scale: 0.80, primaryHex: 0xE84A42, secondaryHex: 0x9E241E, accentHex: 0x5EC8E8, cozyFact: "Computer-wizard red frog Kip codes and letters digital comics quietly by Flippy's pond."),
+        CreatureSpecies(id: "ckc_president", name: "Cat Kid (Club President)", biome: .catKidClub, rarity: .uncommon, zone: .ground, archetype: .catKidPresident, scale: 0.90, primaryHex: 0xF79433, secondaryHex: 0xE03131, accentHex: 0xFFD43B, cozyFact: "Holding his oversized #2 pencil, Club President Cat Kid inspires twenty-one baby frogs during quiet drawing time!"),
+        CreatureSpecies(id: "ckc_flippydad", name: "Flippy (Comic Club Dad)", biome: .catKidClub, rarity: .uncommon, zone: .midWater, archetype: .flippyDad, scale: 1.04, primaryHex: 0x9E6BC9, secondaryHex: 0xB8C6D4, accentHex: 0xF7C242, cozyFact: "Adoptive frog dad Flippy brings out a warm plate of Muenster cheese sandwiches when the class works calmly."),
+        CreatureSpecies(id: "ckc_cheese", name: "Monster Cheese Sandwich", biome: .catKidClub, rarity: .uncommon, zone: .ground, archetype: .monsterCheese, scale: 0.96, primaryHex: 0xD9933D, secondaryHex: 0xFFA024, accentHex: 0xFFF04D, cozyFact: "Straight out of Naomi's hit comic—eight orange cheese-spider legs, two big yellow eyes, and a goofy grin!"),
+        CreatureSpecies(id: "ckc_frogzilla", name: "Frogzilla", biome: .catKidClub, rarity: .uncommon, zone: .ground, archetype: .frogzilla, scale: 1.12, primaryHex: 0x48A84C, secondaryHex: 0xC89B54, accentHex: 0xA8E68E, cozyFact: "Curly and Gilbert's cardboard-spiked kaiju Frogzilla tiptoes carefully around tiny shoebox skyscrapers!"),
+        CreatureSpecies(id: "ckc_cloud", name: "Cute Fluffy Cloud", biome: .catKidClub, rarity: .rare, zone: .skyOrCanopy, archetype: .fluffyCloud, scale: 1.08, primaryHex: 0xFFFFFF, secondaryHex: 0xFFB3C6, accentHex: 0x62D4F5, cozyFact: "From Poppy's beloved comic, this rosy-cheeked fluffy cloud drifts across quiet skies trailing pastel rainbows!"),
+        CreatureSpecies(id: "ckc_mechamolly", name: "Mecha Molly", biome: .catKidClub, rarity: .rare, zone: .skyOrCanopy, archetype: .mechaMolly, scale: 1.18, primaryHex: 0xF28C28, secondaryHex: 0xB8C6D4, accentHex: 0x9EE07E, cozyFact: "Piloting her repurposed orange robo-suit from its bubble dome, Mecha Molly hovers silently over calm comic creators!")
     ]
 }
 

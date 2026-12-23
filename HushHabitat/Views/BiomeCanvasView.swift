@@ -140,13 +140,25 @@ struct BiomeCanvasView: View {
                 ctx.stroke(aurora, with: .color(auroraColor), style: StrokeStyle(lineWidth: 28, lineCap: .round))
             }
 
-        case .pokemon, .dogMan:
+        case .pokemon, .dogMan, .catKidClub:
             // Fluffy bright daytime clouds
             for c in 0..<3 {
                 let cx = CGFloat((clock * 10.0 + Double(c) * 280.0).truncatingRemainder(dividingBy: Double(size.width + 200))) - 100
                 let cy = size.height * (0.14 + Double(c) * 0.08)
                 ctx.fill(Path(ellipseIn: CGRect(x: cx, y: cy, width: 130, height: 42)), with: .color(.white.opacity(0.65)))
                 ctx.fill(Path(ellipseIn: CGRect(x: cx + 26, y: cy - 14, width: 76, height: 40)), with: .color(.white.opacity(0.72)))
+            }
+
+        case .moana:
+            let sunR = min(size.width, size.height) * 0.12
+            ctx.fill(
+                Path(ellipseIn: CGRect(x: size.width * 0.78 - sunR, y: size.height * 0.22 - sunR, width: sunR * 2, height: sunR * 2)),
+                with: .color(Color(hex: 0xFFF4B8, opacity: 0.78))
+            )
+            for c in 0..<2 {
+                let cx = CGFloat((clock * 8.0 + Double(c) * 340.0).truncatingRemainder(dividingBy: Double(size.width + 220))) - 110
+                let cy = size.height * (0.15 + Double(c) * 0.09)
+                ctx.fill(Path(ellipseIn: CGRect(x: cx, y: cy, width: 140, height: 38)), with: .color(.white.opacity(0.62)))
             }
         }
     }
@@ -192,6 +204,15 @@ struct BiomeCanvasView: View {
                     with: .color(Color(hex: 0x3D6BA8, opacity: 0.48))
                 )
             }
+        } else if biome == .moana {
+            // Turquoise Polynesian ocean horizon + emerald Motunui peak behind beach
+            ctx.fill(Path(CGRect(x: 0, y: h * 0.48, width: w, height: h * 0.20)), with: .color(Color(hex: 0x1098B8, opacity: 0.85)))
+            var peak = Path()
+            peak.move(to: CGPoint(x: w * 0.58, y: h * 0.56))
+            peak.addQuadCurve(to: CGPoint(x: w * 0.76, y: h * 0.32), control: CGPoint(x: w * 0.68, y: h * 0.34))
+            peak.addQuadCurve(to: CGPoint(x: w * 0.94, y: h * 0.56), control: CGPoint(x: w * 0.84, y: h * 0.38))
+            peak.closeSubpath()
+            ctx.fill(peak, with: .color(Color(hex: 0x2A854E, opacity: 0.88)))
         }
 
         // Rolling ground contour
@@ -362,6 +383,44 @@ struct BiomeCanvasView: View {
             ctx.fill(Path(ellipseIn: CGRect(x: dx + 33, y: dy - 20, width: 12, height: 14)), with: .color(Color(hex: 0xF5CE42)))
             // Red park fire hydrant on right
             ctx.fill(Path(roundedRect: CGRect(x: w * 0.85, y: h * 0.59, width: 16, height: 28), cornerRadius: 5), with: .color(Color(hex: 0xE03A3A)))
+
+        case .moana:
+            // Shimmering turquoise Motunui lagoon cove + curved coconut palm tree
+            let cove = CGRect(x: w * 0.48, y: h * 0.70, width: w * 0.44, height: h * 0.14)
+            ctx.fill(Path(ellipseIn: cove), with: .color(Color(hex: 0x1CC8D8, opacity: 0.78)))
+            var palmTrunk = Path()
+            palmTrunk.move(to: CGPoint(x: w * 0.12, y: h * 0.65))
+            palmTrunk.addQuadCurve(to: CGPoint(x: w * 0.18, y: h * 0.34), control: CGPoint(x: w * 0.11, y: h * 0.48))
+            ctx.stroke(palmTrunk, with: .color(Color(hex: 0x7A4E2D)), style: StrokeStyle(lineWidth: 11, lineCap: .round))
+            let crownX = w * 0.18, crownY = h * 0.34
+            for ang in [-2.4, -1.6, -0.7, 0.2, 0.9] {
+                let fx = crownX + CGFloat(cos(ang)) * 52
+                let fy = crownY + CGFloat(sin(ang)) * 24 + 8
+                var frond = Path()
+                frond.move(to: CGPoint(x: crownX, y: crownY))
+                frond.addQuadCurve(to: CGPoint(x: fx, y: fy), control: CGPoint(x: (crownX + fx) * 0.5, y: min(crownY, fy) - 16))
+                ctx.stroke(frond, with: .color(Color(hex: 0x2E8F46)), style: StrokeStyle(lineWidth: 8, lineCap: .round))
+            }
+            ctx.fill(Path(ellipseIn: CGRect(x: crownX - 8, y: crownY, width: 10, height: 10)), with: .color(Color(hex: 0x5C381E)))
+            ctx.fill(Path(ellipseIn: CGRect(x: crownX + 2, y: crownY + 2, width: 10, height: 10)), with: .color(Color(hex: 0x5C381E)))
+
+        case .catKidClub:
+            // Flippy's lily-pad Pond + silver/teal Camper Trailer + Time-Out Rock!
+            let frogPond = CGRect(x: w * 0.50, y: h * 0.72, width: w * 0.38, height: h * 0.12)
+            ctx.fill(Path(ellipseIn: frogPond), with: .color(Color(hex: 0x45B6DB, opacity: 0.78)))
+            ctx.fill(Path(ellipseIn: CGRect(x: w * 0.58, y: h * 0.76, width: 34, height: 13)), with: .color(Color(hex: 0x44A84E)))
+            ctx.fill(Path(ellipseIn: CGRect(x: w * 0.73, y: h * 0.78, width: 38, height: 14)), with: .color(Color(hex: 0x44A84E)))
+            // Flippy's retro camper trailer by the pond
+            let cx = w * 0.10, cy = h * 0.49
+            let camperRect = CGRect(x: cx, y: cy, width: 92, height: 56)
+            ctx.fill(Path(roundedRect: camperRect, cornerRadius: 16), with: .color(Color(hex: 0xF4F6F8)))
+            ctx.fill(Path(CGRect(x: cx + 2, y: cy + 28, width: 88, height: 16)), with: .color(Color(hex: 0x38A3C7)))
+            ctx.stroke(Path(roundedRect: camperRect, cornerRadius: 16), with: .color(Color(hex: 0x181414)), lineWidth: 2.5)
+            ctx.fill(Path(roundedRect: CGRect(x: cx + 18, y: cy + 10, width: 24, height: 16), cornerRadius: 4), with: .color(Color(hex: 0xFFF099)))
+            ctx.fill(Path(ellipseIn: CGRect(x: cx + 36, y: cy + 46, width: 20, height: 20)), with: .color(Color(hex: 0x2B2D33)))
+            // Famous Time-Out Rock on right bank
+            ctx.fill(Path(ellipseIn: CGRect(x: w * 0.84, y: h * 0.60, width: 44, height: 26)), with: .color(Color(hex: 0x8B929E)))
+            ctx.stroke(Path(ellipseIn: CGRect(x: w * 0.84, y: h * 0.60, width: 44, height: 26)), with: .color(Color(hex: 0x181414)), lineWidth: 2)
         }
     }
 
@@ -381,6 +440,8 @@ struct BiomeCanvasView: View {
         case .thanksgiving: bladeColor = Color(hex: 0xBA7830, opacity: 0.58)
         case .pokemon: bladeColor = Color(hex: 0x2E8C40, opacity: 0.65)
         case .dogMan: bladeColor = Color(hex: 0x3B8532, opacity: 0.55)
+        case .moana: bladeColor = Color(hex: 0x2E9E5B, opacity: 0.52)
+        case .catKidClub: bladeColor = Color(hex: 0x3E9438, opacity: 0.58)
         case .deepSpace: return
         }
 
@@ -464,6 +525,19 @@ struct BiomeCanvasView: View {
         case .comicChaosCloud:
             ctx.fill(Path(rect), with: .color(Color(hex: 0xD6CFC2, opacity: 0.56 * intensity)))
             drawDriftingClouds(in: &ctx, size: size, color: .white.opacity(0.50 * intensity), clock: clock, speed: 50)
+
+        case .tropicalSquall:
+            ctx.fill(Path(rect), with: .color(Color(hex: 0x28788C, opacity: 0.54 * intensity)))
+            drawDriftingClouds(in: &ctx, size: size, color: Color(hex: 0xB8F2FA, opacity: 0.45 * intensity), clock: clock, speed: 54)
+
+        case .paperAirplaneStorm:
+            ctx.fill(Path(rect), with: .color(Color(hex: 0xEAE2CC, opacity: 0.54 * intensity)))
+            drawDriftingClouds(in: &ctx, size: size, color: .white.opacity(0.48 * intensity), clock: clock, speed: 46)
+            for pg in 0..<12 {
+                let px = CGFloat((clock * 160 + Double(pg * 97)).truncatingRemainder(dividingBy: Double(size.width)))
+                let py = size.height * CGFloat(0.10 + Double(pg % 6) * 0.14)
+                ctx.fill(Path(roundedRect: CGRect(x: px, y: py, width: 22, height: 16), cornerRadius: 2), with: .color(.white.opacity(0.75 * intensity)))
+            }
         }
     }
 

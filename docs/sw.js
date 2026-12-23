@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hush-habitat-v5';
+const CACHE_NAME = 'hush-habitat-v6';
 const ASSETS = [
   './',
   './index.html',
